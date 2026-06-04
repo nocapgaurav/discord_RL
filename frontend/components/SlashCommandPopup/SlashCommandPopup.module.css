@@ -1,0 +1,192 @@
+.popup {
+  display: flex;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  background-color: var(--menu-bg);
+  box-shadow: 0 8px 16px var(--elevation-low);
+  overflow: hidden;
+}
+
+/* Left category rail (Recents / Built-In) — slightly darker than the main panel. */
+.rail {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 44px;
+  padding: 8px 6px;
+  gap: 4px;
+  background-color: var(--bg-primary);
+}
+.railBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  color: var(--interactive-normal);
+  background: none;
+  cursor: pointer;
+}
+.railBtn:hover { color: var(--interactive-hover); background-color: var(--bg-modifier-hover); }
+.railBtnActive {
+  color: var(--text-normal);
+  background-color: var(--bg-modifier-selected, rgba(78, 80, 88, 0.6));
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px 6px;
+}
+.sectionHeaderIcon {
+  color: var(--header-secondary);
+}
+.sectionHeaderLabel {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--header-primary);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% - 16px);
+  padding: 8px 12px;
+  margin: 2px 8px;
+  border-radius: 4px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-normal);
+}
+.row:hover,
+.rowActive {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.rowSlashIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.row:hover .rowSlashIcon,
+.rowActive .rowSlashIcon {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Recently-used rows get the Discord slash-command badge SVG instead of the
+ * `/` text marker. Matches the dump's 32×32 icon flush at the top of the row. */
+.rowBadgeIcon {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+.row:hover .rowBadgeIcon,
+.rowActive .rowBadgeIcon {
+  color: var(--header-primary);
+}
+
+/* Two-line cell: top → name + (params on hover); bottom → description. */
+.rowBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.rowTopLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.rowName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--header-primary);
+  white-space: nowrap;
+}
+/* Params only appear on hover/active — Discord behavior. */
+.rowParams {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+.row:hover .rowParams,
+.rowActive .rowParams {
+  display: inline-flex;
+}
+.rowParamChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-normal);
+  background-color: var(--bg-tertiary);
+  white-space: nowrap;
+}
+.rowOptional {
+  position: relative;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: help;
+}
+.rowOptional:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-normal);
+  background-color: var(--bg-floating);
+  white-space: nowrap;
+  z-index: 10;
+  pointer-events: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+.rowDesc {
+  font-size: 12px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rowBadge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: rgba(255, 255, 255, 0.06);
+}

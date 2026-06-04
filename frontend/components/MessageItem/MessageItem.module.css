@@ -1,0 +1,749 @@
+.row {
+  position: relative;
+  padding: 2px 48px 2px 16px;
+  /* Extra top padding for the first message of a group; controlled by the
+     "Space Between Message Groups" accessibility setting. */
+  margin-top: var(--message-group-gap, 16px);
+}
+.row:first-child { margin-top: 0; }
+.row:hover,
+.row.focused { background-color: var(--bg-modifier-hover); }
+
+/* Keyboard-focused message (↑/↓ navigation only — NOT plain hover) — Discord
+   draws a bright blue rounded box around the row. Rendered as an inset
+   box-shadow ring so it never shifts the row's layout the way a border would. */
+.row.keyboardFocused {
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px var(--text-link, #00a8fc);
+}
+.grouped {
+  padding-top: 1px;
+  padding-bottom: 1px;
+  margin-top: 0;
+}
+
+/* ── Chat Message Display: Compact (IRC-style) ───────────────────────────── */
+/* Density only — do NOT zero margin-top here, or it would override the
+   group-leader's `--message-group-gap` and break "Space Between Message Groups"
+   in compact mode. Continuation rows still collapse to 0 via `.grouped`. */
+.compact {
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+.compact .body {
+  gap: 0;
+  align-items: baseline;
+}
+/* Inline left-aligned timestamp column — fixed width so author names line up
+   across consecutive compact messages, like Discord. */
+.compact .gutterTime {
+  opacity: 1;
+  width: 56px;
+  flex-shrink: 0;
+  padding-top: 0;
+  margin-right: 4px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.375;
+  color: var(--text-muted);
+}
+.compact .main {
+  flex: 1;
+  min-width: 0;
+}
+/* Author sits inline before the message text (which is rendered inline via
+   MessageContent's `compact` prop). */
+.compactAuthor {
+  display: inline;
+  font-size: var(--chat-font-size, 16px);
+  font-weight: 600;
+  color: var(--header-primary);
+  margin-right: 6px;
+}
+
+/* Jump-to-message highlight lives in globals.css (`.message-jump-flash`) and is
+   applied by lib/jumpToMessage.ts — shared across reply-chain / pin / Mod View jumps. */
+
+/* ── Reply / forward reference ───────────────────────────────────────────── */
+.reference {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 56px;
+  margin-bottom: 2px;
+  font-size: 14px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  background: none;
+  border: none;
+  cursor: pointer;
+  max-width: calc(100% - 72px);
+}
+.reference:hover .refAuthor,
+.reference:hover .refContent { color: var(--interactive-hover); }
+.refSpine {
+  width: 28px;
+  height: 10px;
+  margin-left: -28px;
+  border-left: 2px solid var(--interactive-muted);
+  border-top: 2px solid var(--interactive-muted);
+  border-top-left-radius: 6px;
+  align-self: flex-end;
+}
+.refIcon { color: var(--interactive-muted); flex-shrink: 0; }
+.refAuthor { color: var(--header-secondary); font-weight: 600; }
+.refContent { overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Forwarded card (Discord-style "↗ Forwarded …  channel · time ›") ──── */
+.forwardCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 2px 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--background-modifier-accent, rgba(255, 255, 255, 0.08));
+  max-width: 520px;
+}
+.forwardLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--text-muted, #949ba4);
+}
+.forwardLabelIcon {
+  color: var(--text-muted, #949ba4);
+}
+.forwardFooter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-link, #00a8fc);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  width: fit-content;
+}
+.forwardFooter:hover {
+  text-decoration: underline;
+}
+.forwardFooterDot {
+  color: var(--text-muted, #87898c);
+}
+.forwardFooterTime {
+  color: var(--text-muted, #87898c);
+}
+.forwardFooterChevron {
+  color: currentcolor;
+}
+
+/* ── Body ────────────────────────────────────────────────────────────────── */
+.body { display: flex; gap: 16px; }
+.gutterTime {
+  width: 40px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0;
+  line-height: 1.375;
+  padding-top: 4px;
+  white-space: nowrap;
+  cursor: default;
+}
+.row:hover .gutterTime,
+.row.focused .gutterTime { opacity: 1; }
+.main { flex: 1; min-width: 0; }
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.author { font-size: 16px; font-weight: 600; color: var(--header-primary); }
+
+/* Forum "OP" badge beside the original poster's name. */
+.opBadge {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  padding: 0 4.4px;
+  background-color: var(--op-badge-bg);
+  color: var(--op-badge-text);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  text-transform: uppercase;
+}
+.timestamp { font-size: 12px; color: var(--text-muted); cursor: default; }
+.edited { font-size: 10px; color: var(--text-muted); }
+
+.editBox {
+  width: 100%;
+  min-height: 40px;
+  margin: 4px 0;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--channel-textarea);
+  color: var(--text-normal);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  resize: none;
+  outline: none;
+}
+
+/* ── Attachments ─────────────────────────────────────────────────────────── */
+.attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.imageWrap {
+  display: inline-block;
+  max-width: 400px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.spoilerWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  cursor: pointer;
+}
+.spoilered { filter: blur(44px); }
+
+/* Hard-block placeholder rendered in place of an attachment classified mature
+ * or graphic when the user's preference for that bucket is "block". */
+.sensitiveBlocked {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  max-width: 400px;
+  min-height: 120px;
+  padding: 24px;
+  background-color: var(--bg-tertiary);
+  border: 1px dashed var(--divider);
+  border-radius: 8px;
+}
+.sensitiveBlockedLabel {
+  color: var(--header-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.spoilerLabel {
+  position: absolute;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background-color: var(--bg-tertiary);
+  color: var(--header-primary);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+.image {
+  max-width: 400px;
+  max-height: 350px;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+}
+.video {
+  max-width: 400px;
+  max-height: 350px;
+  border-radius: 8px;
+  background-color: var(--black);
+}
+
+/* GIF-style attachment — looks like an image, behaves like a one-shot GIF. */
+.gifAttachment {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--bg-tertiary);
+  cursor: pointer;
+}
+.gifAttachmentVideo {
+  display: block;
+  max-width: 400px;
+  max-height: 350px;
+  pointer-events: none;
+}
+.gifAttachmentVideo::-webkit-media-controls,
+.gifAttachmentVideo::-webkit-media-controls-panel,
+.gifAttachmentVideo::-webkit-media-controls-play-button,
+.gifAttachmentVideo::-webkit-media-controls-start-playback-button,
+.gifAttachmentVideo::-webkit-media-controls-overlay-play-button,
+.gifAttachmentVideo::-webkit-media-controls-enclosure {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+}
+.gifReplayBadge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+}
+.fileCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 400px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--divider);
+  background-color: var(--bg-secondary);
+  text-decoration: none;
+}
+.fileIcon { color: var(--interactive-normal); flex-shrink: 0; }
+.fileMeta { display: flex; flex-direction: column; min-width: 0; }
+.fileName { font-size: 14px; color: var(--text-link); overflow: hidden; text-overflow: ellipsis; }
+.fileSize { font-size: 12px; color: var(--text-muted); }
+
+/* ── Thread starter (system line + inline card) ──────────────────────────── */
+/* Standalone system row: indent content to the message gutter so the thread
+   icon (positioned at left:-52px) sits where an avatar would. */
+.threadStarterRow { padding-left: 72px; }
+.threadStarterRow .threadBlock { margin-top: 0; }
+.threadBlock { position: relative; margin-top: 6px; }
+/* L-shaped connector from the thread icon down to the inline card. */
+.threadConnector {
+  position: absolute;
+  left: -44px;
+  top: 22px;
+  width: 44px;
+  height: 28px;
+  border-left: 2px solid var(--interactive-muted);
+  border-bottom: 2px solid var(--interactive-muted);
+  border-bottom-left-radius: 8px;
+  pointer-events: none;
+}
+.threadStarterLine {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+.threadStarterIcon {
+  position: absolute;
+  left: -52px;
+  color: var(--interactive-muted);
+}
+.threadStarterText { line-height: 22px; }
+.threadStarterName { color: var(--header-primary); font-weight: 500; }
+/* Inline links in the header line (thread name + "threads") — Discord renders
+ * these in the link blue, not muted/white, so the eye reads them as actions. */
+.threadStarterLink {
+  color: var(--text-link);
+  font-weight: 500;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.threadStarterLink:hover { text-decoration: underline; }
+.threadStarterTime {
+  margin-left: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.threadCard {
+  display: block;
+  margin-top: 2px;
+  max-width: min(100%, 480px);
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid var(--app-frame-border);
+  background-color: var(--bg-secondary);
+  text-align: left;
+  cursor: pointer;
+}
+.threadCard:hover { border-color: var(--interactive-muted); }
+.threadCardTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.threadName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-link);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.threadCount { font-size: 14px; font-weight: 600; color: var(--text-link); flex-shrink: 0; }
+.threadPreview {
+  display: block;
+  font-size: 14px;
+  color: var(--header-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── System rows (user_join, poll_result) ────────────────────────────────── */
+/* Standalone system rows share a left gutter that lines the icon up where
+   an avatar would otherwise sit (left:-52px from the line's container). */
+.systemRow {
+  padding: 4px 48px 4px 72px;
+}
+.systemLine {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 22px;
+}
+.systemText { line-height: 22px; }
+.systemAuthor {
+  color: var(--header-primary);
+  font-weight: 500;
+}
+.systemTime {
+  margin-left: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: default;
+}
+
+/* user_join: green right-arrow + Wave-to-say-hi sticker button. */
+.joinArrow {
+  position: absolute;
+  left: -52px;
+  color: var(--status-online);
+}
+
+/* group_name_change: muted pencil in the avatar gutter + inline "Edit Group" link. */
+.systemPencil {
+  position: absolute;
+  left: -52px;
+  color: var(--text-muted);
+}
+.editGroupLink {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--text-link);
+  cursor: pointer;
+}
+.editGroupLink:hover {
+  text-decoration: underline;
+}
+
+/* Wave-reply mini-header — Discord's "<name> is here." reply chrome rendered
+   above the sticker. Lives in the same horizontal slot as a normal reply
+   header (.reference). Layout: small gray ┌-shape connector + green join
+   arrow icon + the resolved join line, on one row.
+   Discord source: see TOON paste's `.s2 / .s3 / .s4 / .s5` block. */
+.waveRefHeader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 56px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--header-secondary);
+  max-width: calc(100% - 72px);
+  white-space: nowrap;
+  /* No overflow: hidden — the .waveConnector below has marginLeft:-40px to
+     sit in the avatar gutter, which would get clipped by overflow:hidden.
+     Ellipsis-on-overflow lives on .waveRefText itself instead. */
+}
+/* The ┌-shape: top + left borders only with a rounded top-left corner.
+   Discord uses 33×12px at top: 8.75px / left: -36px. Color uses --text-muted
+   (#80848e) — Discord's actual gray; --interactive-muted is too dark to read
+   against the channel feed's background. */
+.waveConnector {
+  position: relative;
+  flex-shrink: 0;
+  width: 36px;
+  height: 14px;
+  margin-left: -40px;
+  margin-right: 6px;
+  padding: 0;
+  border: 0;
+  border-top: 2px solid var(--text-muted);
+  border-left: 2px solid var(--text-muted);
+  border-top-left-radius: 6px;
+  background: none;
+  cursor: pointer;
+  align-self: flex-end;
+}
+.waveConnector:hover {
+  border-top-color: var(--interactive-hover);
+  border-left-color: var(--interactive-hover);
+}
+.waveRefArrow {
+  color: var(--status-online);
+  flex-shrink: 0;
+}
+.waveRefText {
+  color: var(--header-primary);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.waveButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--divider);
+  background-color: var(--bg-secondary);
+  color: var(--header-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.waveButton:hover {
+  background-color: var(--bg-modifier-hover);
+  border-color: var(--interactive-muted);
+}
+.waveSticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+.waveLabel { white-space: nowrap; }
+
+/* poll_result: orange-tinted row + winning-answer card. */
+.pollResultRow {
+  background-color: color-mix(in srgb, var(--yellow-300) 6%, transparent);
+  border-left: 3px solid var(--yellow-300);
+}
+.pollResultRow:hover {
+  background-color: color-mix(in srgb, var(--yellow-300) 10%, transparent);
+}
+.pollResultIcon {
+  position: absolute;
+  left: -52px;
+  color: var(--interactive-muted);
+}
+.pollResultPossessive { color: var(--text-muted); }
+.pollResultQuestion {
+  color: var(--header-primary);
+  font-weight: 700;
+}
+.pollResultCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  max-width: min(100%, 540px);
+}
+.pollResultAnswer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.pollResultEmoji { font-size: 16px; }
+.pollResultAnswerText {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--header-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pollResultCheck {
+  color: var(--status-online);
+  flex-shrink: 0;
+}
+.pollResultMeta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.pollResultViewBtn {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--divider);
+  background-color: var(--bg-tertiary);
+  color: var(--header-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pollResultViewBtn:hover {
+  background-color: var(--bg-modifier-hover);
+  border-color: var(--interactive-muted);
+}
+
+/* ── Reactions ───────────────────────────────────────────────────────────── */
+.reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.reaction {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background-color: var(--bg-secondary);
+  cursor: pointer;
+}
+.reaction:hover { border-color: var(--interactive-muted); }
+.reactionMe { background-color: var(--brand-500-alpha-15); border-color: var(--brand-500); }
+.reactionCount { font-size: 13px; font-weight: 600; color: var(--header-secondary); }
+.reactionMe .reactionCount { color: var(--text-link); }
+.reactionAdd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 24px;
+  border-radius: 8px;
+  background-color: var(--bg-secondary);
+  color: var(--interactive-normal);
+  cursor: pointer;
+  opacity: 0;
+}
+.row:hover .reactionAdd,
+.row.focused .reactionAdd { opacity: 1; }
+.reactionAdd:hover { color: var(--interactive-hover); }
+
+/* ── Hover action bar — floats above the top-right of the row, Discord-style. */
+.actions {
+  position: absolute;
+  top: -16px;
+  right: 16px;
+  display: none;
+  align-items: center;
+  height: 32px;
+  padding: 0 2px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--elevation-low);
+  z-index: 5;
+}
+.row:hover .actions,
+.row.focused .actions { display: flex; }
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  margin: 0 1px;
+  border-radius: 4px;
+  color: var(--interactive-normal);
+  background: none;
+  cursor: pointer;
+}
+.action:hover { color: var(--interactive-hover); background-color: var(--bg-modifier-hover); }
+.action:first-child { border-radius: 8px 0 0 8px; }
+.action:last-child { border-radius: 0 8px 8px 0; }
+
+/* Search/Mod-View variant: a single "Jump" text button replacing the toolbar. */
+.jumpBtn {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--interactive-normal);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.jumpBtn:hover { color: var(--interactive-hover); background-color: var(--bg-modifier-hover); }
+/* Vertical separator between the destructive-or-read-state group and the
+   thread/react/reply/forward/delete group in the Shift-held extended bar.
+   Mirrors TOON `.s4` — a 1px-wide pill in muted white. */
+.actionsSeparator {
+  display: inline-block;
+  width: 1px;
+  height: 24px;
+  margin: 0 4px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+  pointer-events: none;
+}
+/* Red tint on Delete / Report in the extended bar — only on hover, so the
+   bar reads as a neutral row at rest. */
+.actionDanger { color: var(--interactive-normal); }
+.actionDanger:hover {
+  color: var(--text-danger, #f23f43);
+  background-color: rgba(242, 63, 67, 0.1);
+}
+
+/* ── Quick-reactions row at the top of the context menu (right-click / more) */
+.menuQuickReactions {
+  display: grid;
+  grid-template-columns: repeat(4, 44px);
+  grid-template-rows: 44px;
+  gap: 4px;
+  padding: 4px 0 0;
+}
+.menuQuickReact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: rgba(151, 151, 159, 0.08);
+  color: var(--interactive-normal);
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+.menuQuickReact:hover { background-color: rgba(151, 151, 159, 0.18); }
+
+/* Clickable author avatar / name → opens the user-profile popout. */
+.avatarClickable { cursor: pointer; display: inline-flex; }
+.authorClickable { cursor: pointer; }
+.authorClickable:hover { text-decoration: underline; }

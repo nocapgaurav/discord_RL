@@ -1,0 +1,145 @@
+/* ── Dark Discord surface (NOT a translucent overlay) ─────────────────── */
+.surface {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 24px;
+  gap: 12px;
+  background-color: var(--background-tertiary, #1e1f22);
+}
+
+/* ── Top header row ───────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  flex-shrink: 0;
+}
+.authorBlock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.authorMeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.authorName {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--header-primary, #fff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.authorTime {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--text-muted, #949ba4);
+}
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* ── Action pill (Zoom / Forward / Open in Browser / More) ────────────── */
+.actionPill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background-color: var(--background-secondary, #2b2d31);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pillBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--interactive-normal, #b5bac1);
+  cursor: pointer;
+  text-decoration: none;
+}
+.pillBtn:hover:not(:disabled) {
+  color: var(--interactive-hover, #dbdee1);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.pillBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ── Close button — separate pill on the far right ────────────────────── */
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--background-secondary, #2b2d31);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--interactive-normal, #b5bac1);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.closeBtn:hover {
+  color: var(--interactive-hover, #dbdee1);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Image area ────────────────────────────────────────────────────────
+ *  - .imageWrap centers + clips. Empty space inside it (around the image)
+ *    closes the viewer because it does NOT stopPropagation.
+ *  - .imageInner carries the pan + zoom transform; clicking it cycles
+ *    zoom (and stops propagation so the close-on-empty-area behavior
+ *    only fires when you actually clicked off the image).
+ *  - .image is the rendered raster, sized to fit the inner box.
+ */
+.imageWrap {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 0;
+}
+.imageInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+  user-select: none;
+}
+.imageInnerZoomed {
+  cursor: grab;
+}
+.imageInnerPanning {
+  cursor: grabbing;
+  transition: none;
+}
+.image {
+  max-width: 90vw;
+  max-height: calc(100vh - 9rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+

@@ -1,0 +1,105 @@
+/* Centred modal opened when a Ban row is clicked. Layout + pixel values
+   mirror the design toon (component (18).toon). */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  /* Above the fullscreen Settings shell content (z-index 1200). */
+  z-index: 1300;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px;
+}
+
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 480px;
+  max-width: 100%;
+  max-height: min(800px, 100%);
+  padding-top: 8px;
+  padding-bottom: 16px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+  color: var(--text-normal);
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 24px 8px;
+  flex-shrink: 0;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.close {
+  flex-shrink: 0;
+  margin: -16px -16px 0 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.close:hover {
+  color: var(--interactive-hover);
+}
+
+.body {
+  padding: 16px 24px 8px;
+  flex-shrink: 0;
+}
+
+.fieldLabel {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--white);
+}
+
+.fieldValue {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 8px;
+  padding: 16px 24px 8px;
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  flex: 1 1 0;
+  min-width: 100px;
+  min-height: 40px;
+}

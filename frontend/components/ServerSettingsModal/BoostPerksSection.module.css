@@ -1,0 +1,166 @@
+/* ════════════ Boost Perks section ════════════
+   Mapped 1:1 from the reference toon (LVL badge + perk row + placeholder card).
+   Most colors/spacing reuse tokens from globals.css; pixel-exact widths and
+   paddings come straight from the toon's .s347/.s348/.s349/.s360/.s361/.s378/.s379. */
+
+/* Override the modal's default 560px mainColumn ceiling — this section needs
+   the two-up perk row (314 + 32 + 314 = 660px). */
+.boostColumn {
+  max-width: 660px;
+  gap: 24px;
+}
+
+/* ── "Show Boost progress bar" row ────────────────────────────────── */
+.toggleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+.toggleLabelGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+  max-width: 242px;
+}
+.toggleLabel {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+.toggleHelper {
+  margin: 0;
+  color: var(--text-normal);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+/* ── Two-column perk row (LVL 2 / LVL 1) ──────────────────────────── */
+.perkRow {
+  display: flex;
+  gap: 32px;
+  align-items: stretch;
+}
+.perkInfo {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── LVL badge (shield icon + "LVL n") ────────────────────────────── */
+.perkHeading {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  color: var(--white);
+  font-weight: 500;
+  line-height: 20px;
+}
+.levelBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 2px;
+  background-color: rgba(151, 151, 159, 0.16);
+  border-radius: 16px;
+}
+.levelBadgeIcon {
+  flex-shrink: 0;
+  color: var(--white);
+}
+.levelBadgeText {
+  margin: 0 4px;
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.24px;
+}
+
+/* ── Perk text content ────────────────────────────────────────────── */
+.perkDescription {
+  margin: 0 0 8px;
+  color: var(--text-normal);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.perkLearnMore {
+  margin: 0 0 16px;
+  color: var(--text-normal);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.learnMoreLink {
+  color: var(--brand-500);
+  text-decoration: none;
+  cursor: pointer;
+}
+.learnMoreLink:hover {
+  text-decoration: underline;
+}
+
+/* ── "Unlock with Boosting" disabled button (blurple outline) ─────── */
+.perkAction {
+  margin-top: auto;
+}
+.unlockBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 201px;
+  min-height: 40px;
+  padding: 7px 15px;
+  background-color: transparent;
+  color: var(--brand-500);
+  border: 1px solid var(--brand-500);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+.unlockBtn:disabled {
+  /* keep the bordered look — the button stays interactive-shaped but inert. */
+  cursor: not-allowed;
+}
+
+/* ── Placeholder "no image set" card ──────────────────────────────── */
+.placeholderCard {
+  position: relative;
+  flex: 0 0 314px;
+  min-height: 182px;
+  background-color: #4f505a;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.placeholderIcon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--white);
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  opacity: 0.5;
+  box-shadow:
+    rgba(255, 255, 255, 0.08) 0 0 0 1px,
+    rgba(0, 0, 0, 0.14) 0 1px 4px 0;
+}
+
+/* ── Full-width LVL 3 row (Vanity URL) ────────────────────────────── */
+.fullPerk {
+  display: flex;
+  flex-direction: column;
+}

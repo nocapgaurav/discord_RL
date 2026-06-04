@@ -1,0 +1,15 @@
+{
+  "session_id": "079ea8a3-a33c-44da-8849-85949e9d81db",
+  "started_at": "2026-06-02T10:20:36.452Z",
+  "last_touched": "2026-06-02T10:24:14.118Z",
+  "files": [
+    "frontend/components/ServerSettingsModal/sections/Roles/RoleEditDetail.tsx",
+    "frontend/components/ServerSettingsModal/sections/Roles/RoleEditView.tsx",
+    "frontend/components/ServerSettingsModal/sections/Roles/RoleListRow.tsx",
+    "frontend/components/ServerSettingsModal/sections/Roles/RoleMembersTab.module.css",
+    "frontend/components/ServerSettingsModal/sections/Roles/RoleMembersTab.tsx",
+    "frontend/components/ServerSettingsModal/sections/Roles/RoleMoreMenu.tsx",
+    "frontend/components/ServerSettingsModal/sections/Roles/RolesSection.module.css",
+    "frontend/components/ServerSettingsModal/sections/Roles/RolesSection.tsx"
+  ]
+}

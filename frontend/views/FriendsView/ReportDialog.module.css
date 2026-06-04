@@ -1,0 +1,412 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.dialog {
+  position: relative;
+  width: min(440px, 100%);
+  max-width: calc(100vw - 48px);
+  min-height: 220px;
+  max-height: min(720px, calc(100vh - 48px));
+  background-color: var(--bg-card-raised, #393a41);
+  border-radius: 12px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--header-secondary);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.close:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--header-primary, #ffffff);
+}
+
+.body {
+  padding: 24px 24px 8px;
+  overflow-y: auto;
+  flex: 1;
+}
+.footer {
+  padding: 16px 24px 20px;
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ── Headers + section labels ───────────────────────────────────────── */
+.headerBlock {
+  margin-bottom: 16px;
+  /* Reserve space for the absolutely-positioned close button. */
+  padding-right: 32px;
+}
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--header-primary, #ffffff);
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+.subtitle {
+  font-size: 13px;
+  color: var(--header-secondary);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.sectionLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--header-primary, #ffffff);
+  margin: 16px 0 8px;
+}
+
+/* ── Selected-user card (intro step) ─────────────────────────────────── */
+.userCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background-color: var(--bg-tertiary);
+  border-radius: 8px;
+}
+.userCardName {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--header-primary, #ffffff);
+}
+.userCardSub {
+  font-size: 12px;
+  color: var(--header-secondary);
+}
+
+/* ── Disabled "Learn More" card (intro step) ─────────────────────────── */
+.learnMoreCard {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: var(--bg-tertiary);
+  border: 0;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: left;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.externalArrow {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ── "What are you reporting?" checkbox list ─────────────────────────── */
+.checkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.checkRow {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 4px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+/* No hover highlight — rows stay transparent. */
+.checkbox {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 2px solid var(--bg-mod-strong);
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  color: var(--white);
+}
+.checkboxOn {
+  background-color: var(--brand-500);
+  border-color: var(--brand-500);
+}
+.checkBody {
+  flex: 1;
+  min-width: 0;
+}
+.checkTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--header-primary, #ffffff);
+}
+.checkDesc {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--header-secondary);
+}
+
+/* ── Generic choice list (happening / sub / sub-sub) ─────────────────── */
+.choiceList {
+  list-style: none;
+  margin: 8px 4px 16px;
+  padding: 0;
+  background-color: #484950;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.choiceRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--header-primary, #ffffff);
+  font-size: 14px;
+  transition: background-color 0.12s ease;
+}
+/* No hover highlight — rows stay transparent. */
+.choiceLabel {
+  flex: 1;
+  min-width: 0;
+}
+.choiceChevron {
+  flex-shrink: 0;
+  color: var(--interactive-normal);
+}
+
+/* ── Info banner (threat / minor sub-sub steps) ─────────────────────── */
+.infoBanner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  background-color: rgba(88, 101, 242, 0.08);
+  border: 1px solid var(--brand-500);
+  border-radius: 8px;
+}
+.infoBannerIcon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: rgba(88, 101, 242, 0.18);
+  color: var(--brand-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.infoBannerBody {
+  flex: 1;
+  font-size: 12px;
+  color: var(--header-primary, #ffffff);
+  line-height: 1.4;
+}
+
+/* ── Summary step ────────────────────────────────────────────────────── */
+.summaryLink {
+  color: var(--text-link);
+}
+.summaryHeading {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--header-primary, #ffffff);
+  margin: 16px 0 8px;
+}
+.summaryTrail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.summaryItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  position: relative;
+}
+.summaryDot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--brand-500);
+  position: relative;
+  z-index: 1;
+}
+/* Vertical connector line linking the dots. */
+.summaryItem::before {
+  content: "";
+  position: absolute;
+  left: 2.5px;
+  top: 50%;
+  bottom: -50%;
+  width: 1px;
+  background-color: var(--brand-500);
+  opacity: 0.5;
+}
+.summaryItem:last-child::before { display: none; }
+.summaryLabel {
+  font-size: 13px;
+  color: var(--header-primary, #ffffff);
+  line-height: 1.4;
+}
+
+/* ── Report Submitted (success) step ─────────────────────────────────── */
+.submittedHero {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 24px;
+}
+.submittedThanks {
+  font-size: 14px;
+  color: var(--header-primary, #ffffff);
+  margin: 0 0 18px;
+}
+.submittedSectionLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--header-primary, #ffffff);
+  margin-bottom: 10px;
+}
+.submittedActions {
+  margin: 0 4px;
+  display: flex;
+  flex-direction: column;
+}
+.submittedActionCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: #3c3d46;
+}
+.submittedActionCard:first-child {
+  border-radius: 8px 8px 0 0;
+}
+.submittedActionCard:last-child {
+  border-radius: 0 0 8px 8px;
+}
+/* No divider between adjacent cards — they sit as a flat list. */
+.submittedActionBody {
+  flex: 1;
+  min-width: 0;
+}
+.submittedActionTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--header-primary, #ffffff);
+}
+.submittedActionDesc {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--header-secondary);
+}
+.submittedActionBtn {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  color: var(--white);
+}
+.submittedActionBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.submittedActionBtnNeutral {
+  background-color: var(--bg-mod-strong);
+}
+.submittedActionBtnNeutral:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+.submittedActionBtnDanger {
+  background-color: var(--red-400);
+}
+.submittedActionBtnDanger:hover:not(:disabled) {
+  background-color: var(--red-500, #c93a3d);
+}
+
+/* ── Footer buttons ──────────────────────────────────────────────────── */
+.footerBtn {
+  height: 34px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.footerFullWidth { flex: 1; }
+.footerSecondary {
+  background-color: transparent;
+  color: var(--header-primary, #ffffff);
+}
+.footerSecondary:hover {
+  background-color: var(--bg-modifier-hover);
+}
+.footerPrimary {
+  background-color: var(--brand-500);
+  color: var(--white);
+}
+.footerPrimary:hover:not(:disabled) {
+  background-color: var(--brand-560);
+}
+.footerPrimary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.footerDanger {
+  background-color: var(--red-400);
+  color: var(--white);
+}
+.footerDanger:hover {
+  background-color: var(--red-500, #c93a3d);
+}
+.footerBtn + .footerBtn:not(.footerFullWidth) {
+  flex: 1;
+}

@@ -1,0 +1,268 @@
+/* Quick Switcher — "Find or start a conversation" / ⌘-K jump bar.
+   Colors taken verbatim (oklab) from the Discord reference TOON capture. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 56px 24px;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: 680px;
+  max-width: 100%;
+  min-height: 398px;
+  padding: 8px 0 16px;
+  background-color: oklab(0.26239 0.00252313 -0.00890189);
+  color: oklab(0.952693 0.000792831 -0.00253612);
+  border: 1px solid oklab(0.678923 0.00325415 -0.0111644 / 0.121569);
+  border-radius: 12px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0 12px 24px 0;
+  font-size: 16px;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 20px 0;
+}
+
+/* ── Input ─────────────────────────────────────────────────────────────── */
+.input {
+  width: 100%;
+  height: 70px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  background-color: oklab(0 0 0 / 0.121569);
+  color: oklab(0.952693 0.000792831 -0.00253612);
+  border: 1px solid oklab(0.678923 0.00325415 -0.0111644 / 0.2);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 22px;
+  outline: none;
+}
+
+.input::placeholder {
+  color: oklab(0.654736 0.00175616 -0.0102025);
+}
+
+/* ── Results ───────────────────────────────────────────────────────────── */
+.resultsWrap {
+  position: relative;
+}
+
+.results {
+  margin-top: 16px;
+  max-height: 236px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.results::-webkit-scrollbar {
+  width: 8px;
+}
+.results::-webkit-scrollbar-thumb {
+  background-color: oklab(0 0 0 / 0.3);
+  border-radius: 4px;
+}
+.results::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sectionHeader {
+  padding: 0 10px;
+}
+
+.sectionLabel {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 30px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: oklab(0.745443 0.00131971 -0.00849813);
+}
+
+/* ── Row ───────────────────────────────────────────────────────────────── */
+.row {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 3px;
+  font-weight: 500;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.rowMuted {
+  color: oklab(0.745443 0.00131971 -0.00849813);
+}
+
+/* Unread / mentioned channels render bright. */
+.rowActive {
+  color: oklab(0.988078 0.0000451207 0.0000197291);
+}
+
+.rowSelected {
+  background-color: oklab(0.678923 0.00325415 -0.0111644 / 0.2);
+}
+
+.glyphWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 5px;
+  flex-shrink: 0;
+}
+
+.channelGlyph {
+  width: 16px;
+  height: 16px;
+  color: currentColor;
+}
+
+.guildGlyph {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.middle {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  column-gap: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.username {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: oklab(0.745443 0.00131971 -0.00849813);
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 3px 6px;
+  background-color: #da3e44;
+  color: var(--white);
+  border-radius: 3px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0 1px 0 0, rgba(255, 255, 255, 0.16) 0 1px 0 0 inset;
+  font-size: 12px;
+  line-height: 12px;
+  text-transform: uppercase;
+}
+
+.category {
+  flex-shrink: 0;
+  margin-top: 1px;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: oklab(0.677774 0.00174385 -0.0101101);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+
+.serverName {
+  flex-shrink: 0;
+  align-self: center;
+  margin-left: 8px;
+  max-width: 140px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: oklab(0.745443 0.00131971 -0.00849813);
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+/* ── Presence dot (user rows) ──────────────────────────────────────────── */
+.presenceDot {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid oklab(0.26239 0.00252313 -0.00890189);
+  box-sizing: content-box;
+}
+.dotOnline {
+  background-color: var(--status-online);
+}
+.dotIdle {
+  background-color: var(--status-idle);
+}
+/* DND = red disk with a centered horizontal bar cut out (cutout color matches
+   the dot's ring/background). */
+.dotDnd {
+  position: relative;
+  background-color: var(--status-dnd);
+}
+.dotDnd::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 1.5px;
+  border-radius: 1px;
+  background-color: oklab(0.26239 0.00252313 -0.00890189);
+}
+.dotOffline {
+  background-color: var(--text-muted);
+}
+
+/* ── Protip footer ─────────────────────────────────────────────────────── */
+.protip {
+  padding: 10px 20px 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: oklab(0.952693 0.000792831 -0.00253612);
+}
+
+.protipLabel {
+  margin-right: 3px;
+  color: oklab(0.700303 -0.107017 0.0561689);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.kbd {
+  padding: 2px 5px;
+  background-color: oklab(0.183087 0.00112148 -0.00387992);
+  border-radius: 4px;
+  font-family: "gg mono", "Source Code Pro", Consolas, Monaco, "Courier New", monospace;
+  font-size: 12px;
+}
+
+.learnMore {
+  color: oklab(0.667018 -0.040119 -0.144886);
+  cursor: pointer;
+  text-decoration: none;
+}
+.learnMore:hover {
+  text-decoration: underline;
+}

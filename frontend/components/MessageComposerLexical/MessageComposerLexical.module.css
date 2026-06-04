@@ -1,0 +1,32 @@
+.wrap {
+  flex-shrink: 0;
+  padding: 0 16px 24px;
+}
+.shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background-color: var(--channel-textarea);
+}
+.editable {
+  flex: 1;
+  min-height: 22px;
+  padding: 11px 0;
+  font-size: 16px;
+  font-family: var(--font-sans);
+  line-height: 1.375;
+  color: var(--text-normal);
+  outline: none;
+}
+.placeholder {
+  position: absolute;
+  left: 16px;
+  top: 11px;
+  font-size: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.paragraph { margin: 0; }

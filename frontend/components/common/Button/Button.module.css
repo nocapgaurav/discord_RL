@@ -1,0 +1,53 @@
+.button {
+  min-width: 60px;
+  min-height: 32px;
+  padding: 3px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+  cursor: pointer;
+}
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary {
+  background-color: var(--brand-500);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.primary:hover:not(:disabled) { background-color: var(--brand-560); }
+
+.secondary {
+  background-color: var(--button-secondary-bg);
+  color: #ffffff;
+}
+.secondary:hover:not(:disabled) { background-color: var(--button-secondary-bg-hover); }
+
+.danger {
+  background-color: var(--button-secondary-bg);
+  color: var(--button-danger-text);
+}
+.danger:hover:not(:disabled) { background-color: var(--button-secondary-bg-hover); }
+
+.positive {
+  background-color: var(--button-positive);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3px 11px;
+}
+.positive:hover:not(:disabled) { background-color: var(--button-positive-hover); }
+.positive:disabled { opacity: 0.6; }
+
+/* Solid red — destructive confirmations ("Discard", "Delete server", …) */
+.destructive {
+  background-color: var(--text-danger);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.destructive:hover:not(:disabled) { background-color: var(--button-danger-hover-bg, #c03537); }

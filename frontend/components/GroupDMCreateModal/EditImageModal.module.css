@@ -1,0 +1,182 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1300;
+}
+.modal {
+  width: 480px;
+  max-width: 90vw;
+  border-radius: 8px;
+  background-color: var(--bg-secondary, #2b2d31);
+  color: var(--text-normal);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 8px;
+}
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--header-primary);
+}
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.closeBtn:hover { color: var(--interactive-hover); }
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px 16px;
+}
+.media {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  overflow: hidden;
+  background-color: var(--bg-floating, #1e1f22);
+  border-radius: 4px;
+  cursor: grab;
+  touch-action: none;
+}
+.media:active { cursor: grabbing; }
+.mediaInner {
+  position: absolute;
+  /* PADDING = 30 — leaves a visible margin between the stage edge and the
+     image. The whole image is rendered via `contain` so non-square assets
+     show their full extent (letterboxed) instead of being pre-cropped — the
+     user can pan to bring any region under the centered crop circle. */
+  inset: 30px;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  object-fit: contain;
+  transform-origin: center;
+  pointer-events: none;
+  /* No transition on transform — drag must track the cursor frame-perfect;
+     a transform tween makes the image trail the pointer and feels broken. */
+}
+/* Fixed crop selector. The huge box-shadow is clipped by `.media`'s
+   overflow:hidden, so it acts as a scrim dimming everything outside the
+   circle. The 2px border traces the selector. The selector itself is purely
+   decorative — pointer events pass through to the draggable `.media` surface. */
+.crop {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+.smallIcon,
+.largeIcon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--interactive-normal);
+}
+.smallIcon { font-size: 14px; }
+.largeIcon { font-size: 18px; }
+.slider {
+  flex: 1;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  outline: none;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+.rotateBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--bg-floating, #1e1f22);
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.rotateBtn:hover { color: var(--interactive-hover); }
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 16px;
+  background-color: var(--bg-primary);
+}
+.footerActions { display: flex; gap: 8px; }
+.resetBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-link);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.resetBtn:hover { text-decoration: underline; }
+.cancelBtn,
+.applyBtn {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.cancelBtn {
+  background: none;
+  color: var(--header-primary);
+}
+.cancelBtn:hover { text-decoration: underline; }
+.applyBtn {
+  background-color: rgb(88, 101, 242);
+  color: #fff;
+}
+.applyBtn:hover { background-color: rgb(71, 82, 196); }

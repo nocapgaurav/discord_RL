@@ -1,0 +1,211 @@
+/* Discord-style "Pinned Messages" popover — tooltip-style chrome anchored to
+   the channel-header pin button, three vertical zones:
+     ┌──────────────────────────┐
+     │ 📌  Pinned Messages       │  header (bg, bottom-border)
+     ├──────────────────────────┤
+     │ pin cards / empty state   │  body (scrollable)
+     ├──────────────────────────┤
+     │ PROTIP: …                 │  protip footer (lighter shade)
+     └──────────────────────────┘
+*/
+
+.popover {
+  position: fixed;
+  z-index: 1100;
+  width: 420px;
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  /* Solid #393A41 surface with a soft tooltip-grade shadow. `overflow:
+     visible` so the arrow can poke out of the top edge — corner clipping
+     is handled per-child via border-radius on `.header` + `.protip`. */
+  background-color: #393a41;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36);
+}
+
+/* Tooltip-style arrow on the top edge of the popover, offset toward the
+   right so it points back at the pin button in the channel header. */
+.arrow {
+  position: absolute;
+  top: -7px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid #393a41;
+  filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.1));
+}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  background-color: #393a41;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px 8px 0 0;
+  flex-shrink: 0;
+}
+.headerIcon {
+  color: var(--interactive-normal);
+  flex-shrink: 0;
+}
+.headerTitle {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--header-primary);
+}
+
+/* ── Body (scroll container; holds either pin cards or the empty state) ── */
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px;
+  background-color: #393a41;
+}
+.loading {
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Empty state — large illustration + centered two-line copy. */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px 32px;
+}
+.emptyIllustration {
+  width: 120px;
+  height: 120px;
+}
+.emptyText {
+  margin: 20px 0 0;
+  max-width: 220px;
+  text-align: center;
+  white-space: pre-line;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+/* ── Pin card ─────────────────────────────────────────────────────────── */
+.card {
+  position: relative;
+  margin-bottom: 8px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.card:last-child { margin-bottom: 0; }
+.card:hover { background-color: rgba(0, 0, 0, 0.32); }
+
+.cardBody {
+  position: relative;
+  padding: 16px 16px 16px 72px;
+  min-height: 72px;
+}
+
+/* `.cardAvatar` overrides Avatar's own `position: relative` — both are
+   single-class selectors (specificity 0,1,0), so the parent-prefixed form
+   here lifts us to 0,2,0 and always wins regardless of CSS load order. */
+.cardBody .cardAvatar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.cardHead {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 22px;
+  margin-bottom: 4px;
+  line-height: 22px;
+}
+.cardAuthor {
+  font-size: 16px;
+  font-weight: 500;
+  /* Discord renders the pin-popover author name in green regardless of
+     the user's role color — matches the reference screenshot's behavior. */
+  color: var(--text-positive, #45a366);
+}
+.cardTime {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.cardContent {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--header-primary);
+  word-break: break-word;
+}
+.editedTag {
+  margin-left: 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Jump button — only revealed on hover, top-right corner of the card. */
+.jumpButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 4px 14px;
+  border-radius: 6px;
+  border: 0;
+  background-color: var(--brand-500);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease-out, background-color 120ms ease-out;
+}
+.card:hover .jumpButton {
+  opacity: 1;
+  pointer-events: auto;
+}
+.jumpButton:hover { background-color: var(--brand-560, #4752c4); }
+.jumpButton:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  outline: 2px solid var(--brand-500);
+  outline-offset: 2px;
+}
+
+/* Jump-to-message highlight lives in globals.css (`.message-jump-flash`) and is
+   applied by lib/jumpToMessage.ts — shared across reply-chain / pin / Mod View jumps. */
+
+/* ── Protip footer ────────────────────────────────────────────────────── */
+.protip {
+  padding: 12px 16px;
+  /* Lighter sibling shade sits on top of #393A41 so the two zones read
+     distinctly without a divider. */
+  background-color: #404148;
+  border-radius: 0 0 8px 8px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.protipLabel {
+  color: var(--text-positive, #45a366);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+.protipText {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--text-normal);
+}

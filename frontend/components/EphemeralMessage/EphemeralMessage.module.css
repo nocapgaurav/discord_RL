@@ -1,0 +1,138 @@
+.root {
+  position: relative;
+  display: block;
+  margin: 17px 0;
+  padding: 8px 24px 8px 72px;
+  min-height: 44px;
+  background-color: #35394d;
+  border-radius: 0 4px 4px 0;
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background-color: var(--accent-blue, #5865f2);
+  pointer-events: none;
+}
+
+.avatar {
+  position: absolute;
+  left: 16px;
+  top: 2px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: transparent;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+}
+
+.name {
+  font-family: var(--font-display, var(--font-sans));
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary, #f2f3f5);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 15px;
+  padding: 0 4.4px;
+  border-radius: 4px;
+  background: var(--accent-blue, #5865f2);
+  vertical-align: top;
+  margin-left: 4px;
+  position: relative;
+  top: 2px;
+}
+
+.badgeText {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.time {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-muted, #949ba4);
+  margin-left: 4px;
+}
+
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.375;
+  color: var(--ink-primary, #dbdee1);
+  word-wrap: break-word;
+  background: transparent;
+}
+
+.bold {
+  font-weight: 700;
+  color: var(--header-primary, #f2f3f5);
+}
+
+/* Footer — inline on the row's blurple bg, no separate chip. Per the dump:
+ * 4 px gap below the body, 12 px text, 16 px eye icon, dismiss link in
+ * Discord's muted-blue link color. */
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 12px;
+  color: var(--text-muted, #949ba4);
+}
+
+.footerIcon {
+  color: var(--text-muted, #949ba4);
+  flex-shrink: 0;
+}
+
+.footerText {
+  color: var(--text-muted, #949ba4);
+}
+
+.dot {
+  color: var(--text-muted, #949ba4);
+}
+
+.dismiss {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--accent-blue, #00a8fc);
+  cursor: pointer;
+}
+
+.dismiss:hover {
+  text-decoration: underline;
+}

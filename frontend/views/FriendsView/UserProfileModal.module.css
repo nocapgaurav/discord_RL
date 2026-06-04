@@ -1,0 +1,452 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal {
+  position: relative;
+  display: grid;
+  /* Narrower modal, taller. Left col fits the (narrower) profile pill;
+     right col is wider for the tab area. */
+  grid-template-columns: 470px 1fr;
+  width: min(880px, 100%);
+  max-width: calc(100vw - 48px);
+  height: min(740px, 100vh - 48px);
+  background-color: var(--bg-secondary, #2b2d31);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #424349;
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.close:hover { background-color: #4e5058; }
+
+/* ── Left column ─────────────────────────────────────────────────────────── */
+.leftCol {
+  position: relative;
+  /* No inner padding — the banner spans full width and the inner profile
+     card uses its own margins for the visible gutter. Flex column so the
+     inner card can `flex: 1` and fill to the bottom of the modal. */
+  padding: 0;
+  background-color: var(--bg-primary, #323339);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.banner {
+  height: 160px;
+  /* Lives INSIDE the profileCard and extends to its inner edges by negating
+     the card's horizontal padding. Card's `overflow: hidden` + 12px radius
+     clips the banner to the card's rounded top corners. */
+  margin: 0 -16px 0;
+}
+
+/* Inner profile pill — wraps the banner + avatar + names + actions + meta
+   into one card. Outer leftCol color shows as top + left/right gutters; the
+   card itself stretches to the bottom of the modal (no bottom margin) so the
+   note textbox sits inside the card area. */
+.profileCard {
+  position: relative;
+  /* Top margin matches .tabBar padding-top so the card's top edge lines up
+     with where the tabs begin — and both sit below a uniform 56px band at
+     the top of the modal that's reserved for the close button. Horizontal
+     margins are wider here to make the card narrower per the spec. */
+  margin: 56px 36px 0;
+  padding: 0 16px 16px;
+  background-color: var(--bg-card-raised);
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+}
+
+.avatarWrap {
+  position: relative;
+  /* Avatar overlaps the top edge of the profileCard, extending up into
+     the banner above. -82px = ~half the avatar height so the avatar's
+     vertical center lands on the banner/card boundary. */
+  margin-top: -82px;
+  width: 140px;
+  height: 140px;
+}
+.avatar {
+  border: 8px solid var(--bg-card-raised);
+  border-radius: 50%;
+  background-color: var(--bg-card-raised);
+}
+/* Presence dot — colored by the appropriate `.dot{State}` class. The ring
+   matches the profileCard color so it punches through the avatar's edge. */
+.statusDot {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 6px solid var(--bg-card-raised);
+  box-sizing: content-box;
+  background-color: var(--status-offline);
+  overflow: hidden;
+}
+.dotOnline { background-color: var(--status-online); }
+/* Idle = crescent moon — see FriendsView.module.css for the technique. */
+.dotIdle {
+  background-color: var(--status-idle);
+}
+.dotIdle::before {
+  content: "";
+  position: absolute;
+  width: 75%;
+  height: 75%;
+  top: -8%;
+  left: -15%;
+  border-radius: 50%;
+  background-color: var(--bg-card-raised);
+}
+/* DND = red disk with a centered horizontal bar cut out (Discord's "do not
+   disturb" mark). Bigger dot (28px) → proportionally bigger bar. */
+.dotDnd {
+  background-color: var(--status-dnd);
+}
+.dotDnd::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 5px;
+  border-radius: 2.5px;
+  background-color: var(--bg-card-raised);
+}
+/* Offline = donut — see FriendsView.module.css for the technique.
+   Bigger dot → bigger inset ring (4px reads similarly thick at 28px as
+   2px does at 12px). */
+.dotOffline {
+  background-color: var(--bg-card-raised);
+  box-shadow: inset 0 0 0 4px var(--status-offline);
+}
+
+.namesBlock { margin-top: 12px; }
+.displayName {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--header-primary, #ffffff);
+  line-height: 1.2;
+}
+.username {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--header-secondary, #b5bac1);
+}
+
+/* ── Pending-request banner (incoming = Accept/Ignore, sent = Cancel) ────── */
+.requestBlock {
+  margin-top: 14px;
+  padding: 12px;
+  background-color: var(--bg-pill);
+  border-radius: 8px;
+}
+.requestText {
+  font-size: 12px;
+  color: var(--header-primary, #ffffff);
+  line-height: 1.4;
+  margin: 0;
+}
+.requestText strong {
+  font-weight: 700;
+}
+.requestActions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+.requestAccept,
+.requestIgnore {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 11px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+/* Accept + Ignore share the same neutral grey theme — Discord's friend-
+   request panel doesn't distinguish them with primary/secondary intent. */
+.requestAccept,
+.requestIgnore {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--header-primary, #ffffff);
+}
+.requestAccept:hover:not(:disabled),
+.requestIgnore:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--header-primary, #ffffff);
+}
+.requestAccept:disabled,
+.requestIgnore:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.actions {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.messageBtn {
+  /* Discord renders the Message button compact, not full-width; the kebab
+     icon sits to its right with a small gap. */
+  flex: 0 0 auto;
+  min-width: 110px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  background-color: var(--brand-500, #5865f2);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.messageBtn:hover { background-color: var(--brand-560, #4752c4); }
+.messageIcon { font-size: 12px; line-height: 1; }
+.iconBtn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-pill);
+  color: var(--interactive-normal, #b5bac1);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.iconBtn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--interactive-hover, #dbdee1);
+}
+
+.metaBlock { margin-top: 14px; }
+.metaLabel {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--header-primary, #ffffff);
+}
+.metaValue {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--header-primary, #ffffff);
+}
+/* Personal note textarea — persisted to localStorage by user_id. Reads as
+   plain text (transparent) when idle, lifts to a visible input slot when
+   focused. Enter (without Shift) commits and blurs; Shift+Enter inserts
+   a newline. */
+.noteInput {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+  background-color: transparent;
+  color: var(--header-primary, #ffffff);
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  resize: none;
+  outline: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.noteInput:focus {
+  background-color: #2c2d32;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+.noteInput::placeholder {
+  color: var(--text-muted, #80848e);
+}
+
+/* ── Right column ────────────────────────────────────────────────────────── */
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary, #323339);
+  min-height: 0;
+}
+
+.tabBar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  /* Top padding matches .profileCard's margin-top so the tab row and the
+     inner card both start at the same y — with a uniform 56px band above
+     reserved for the close button. */
+  padding: 56px 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.tab {
+  position: relative;
+  padding: 12px 0;
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--interactive-normal, #b5bac1);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.tab:hover { color: var(--interactive-hover, #dbdee1); }
+.tabActive { color: var(--header-primary, #ffffff); font-weight: 600; }
+.tabActive::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--header-primary, #ffffff);
+  border-radius: 2px;
+}
+
+.tabPanel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+/* List variant of the tab panel — top-aligned, scrollable rows. */
+.tabPanelList {
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 8px;
+}
+
+.mutualList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.mutualRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  color: var(--header-primary, #ffffff);
+}
+.mutualRow:hover {
+  background-color: var(--background-modifier-hover, rgba(78, 80, 88, 0.3));
+}
+
+.mutualGuildIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.mutualGuildIconFallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--bg-pill, #5865f2);
+  color: #ffffff;
+}
+
+.mutualName {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--header-primary, #ffffff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.emptyState {
+  text-align: center;
+  max-width: 360px;
+}
+.emptyTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--header-primary, #ffffff);
+}
+.emptyDesc {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--header-secondary, #b5bac1);
+  line-height: 1.45;
+}
+.emptyCta {
+  margin-top: 18px;
+  height: 32px;
+  padding: 0 14px;
+  background-color: var(--bg-pill);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.15s ease;
+}
+.emptyCta:hover { background-color: #2b2d31; }
+
+@media (max-width: 720px) {
+  .modal {
+    grid-template-columns: 1fr;
+    height: auto;
+    max-height: calc(100vh - 48px);
+  }
+  .leftCol { padding-bottom: 12px; }
+}

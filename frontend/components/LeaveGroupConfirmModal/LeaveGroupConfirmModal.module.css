@@ -1,0 +1,19 @@
+/* "Leave without notifying other members" checkbox row in the leave-group
+   confirmation. Sits between the body text and the footer buttons. */
+.notifyRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--text-normal);
+  font-size: 16px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.checkbox {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--brand-500, #5865f2);
+  cursor: pointer;
+}

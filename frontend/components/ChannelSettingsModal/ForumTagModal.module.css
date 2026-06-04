@@ -1,0 +1,247 @@
+/* Forum Create/Edit Tag dialog — centered modal over the settings shell. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  max-height: min(800px, calc(100vh - 64px));
+  padding-top: 8px;
+  padding-bottom: 16px;
+  background-color: var(--bg-secondary, #313338);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.header {
+  flex-shrink: 0;
+  padding: 16px 24px 8px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  color: var(--white, #f2f3f5);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.close {
+  margin-top: -16px;
+  margin-right: -16px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--interactive-normal, #b5bac1);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--interactive-hover, #dbdee1);
+}
+
+.subtitle {
+  margin: 8px 0 0 0;
+  color: var(--header-secondary, #b5bac1);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+/* ── Body ───────────────────────────────────────────────────────────────── */
+.main {
+  padding: 16px 24px 8px;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 8px 0 4px;
+  background-color: rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(151, 153, 159, 0.2);
+  border-radius: 8px;
+}
+
+.inputRow:focus-within {
+  border-color: var(--brand-500, #5865f2);
+}
+
+.emojiPickerWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.emojiButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: var(--interactive-normal, #b5bac1);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.emojiButton:hover {
+  color: var(--interactive-hover, #dbdee1);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text-normal, #dbdee1);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.input::placeholder {
+  color: var(--text-muted, #87898c);
+  opacity: 1;
+}
+
+.clearEmoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--interactive-normal, #b5bac1);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.clearEmoji:hover {
+  color: var(--interactive-hover, #dbdee1);
+}
+
+/* ── Moderated checkbox ─────────────────────────────────────────────────── */
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  color: var(--header-secondary, #b5bac1);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--brand-500, #5865f2);
+  cursor: pointer;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 24px 8px;
+  flex-shrink: 0;
+}
+
+.footerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.removeButton,
+.cancelButton,
+.saveButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  height: 38px;
+  padding: 7px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.removeButton {
+  color: var(--text-danger, #f23f43);
+  background-color: rgba(152, 152, 158, 0.08);
+  border: 1px solid rgba(151, 153, 159, 0.04);
+}
+
+.removeButton:hover {
+  background-color: rgba(152, 152, 158, 0.16);
+}
+
+.cancelButton {
+  color: var(--white, #fbfbfb);
+  background-color: rgba(152, 152, 158, 0.08);
+  border: 1px solid rgba(151, 153, 159, 0.04);
+}
+
+.cancelButton:hover {
+  background-color: rgba(152, 152, 158, 0.16);
+}
+
+.saveButton {
+  color: var(--white, #ffffff);
+  background-color: var(--brand-500, #5865f2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.saveButton:hover {
+  background-color: var(--brand-560, #4752c4);
+}
+
+.saveButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.removeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}

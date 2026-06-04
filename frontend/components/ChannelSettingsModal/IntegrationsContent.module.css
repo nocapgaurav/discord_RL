@@ -1,0 +1,115 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  /* Grow to fill the parent `.contentInner` flex column so the illustration
+     below can be pushed to the very bottom of the visible content area
+     via `margin-top: auto`, regardless of how tall the user's viewport is. */
+  flex: 1 1 auto;
+}
+
+.heading {
+  font-family: var(--font-display, var(--font-sans));
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary, #f2f3f5);
+  margin: 0 0 8px 0;
+}
+
+.subhead {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-secondary, #b5bac1);
+  margin: 0 0 24px 0;
+}
+
+.linkLike {
+  color: var(--accent-blue, #00a8fc);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(78, 80, 88, 0.48);
+  margin-bottom: 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--bg-secondary, #2b2d31);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.rowIcon {
+  flex-shrink: 0;
+  color: var(--ink-secondary, #b5bac1);
+}
+
+.rowText {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary, #f2f3f5);
+}
+
+.rowMeta {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-secondary, #b5bac1);
+}
+
+.primaryBtn {
+  background: var(--accent-blue, #5865f2);
+  color: #fff;
+  border: 0;
+  padding: 8px 18px;
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.primaryBtn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.primaryBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.illustrationWrap {
+  /* `margin-top: auto` pushes the illustration to the bottom of the `.root`
+     flex column. The negative bottom + horizontal margins cancel out
+     `.contentInner`'s 80px / 40px padding so the image bottoms-out flush
+     against the actual browser viewport edge — "at the very end of the
+     browser". `padding-top: 48px` keeps the 48px breathing room when the
+     viewport is short enough that `auto` resolves to 0. */
+  margin-top: auto;
+  margin-right: -40px;
+  margin-bottom: -80px;
+  margin-left: -40px;
+  padding-top: 48px;
+  display: flex;
+  justify-content: center;
+}
+
+.illustration {
+  width: 100%;
+  max-width: 660px;
+  height: auto;
+}

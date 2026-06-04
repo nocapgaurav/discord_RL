@@ -1,0 +1,182 @@
+.wrap {
+  padding-bottom: 60px;
+}
+
+/* ── Info banner ─────────────────────────────────────────────────────────── */
+.infoBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: transparent;
+  border: 1px solid var(--brand-500, #5865f2);
+  border-radius: 6px;
+  margin-bottom: 32px;
+}
+
+.infoIcon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--brand-500, #5865f2);
+  margin-top: 1px;
+}
+
+.infoBannerText {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-normal);
+}
+
+.infoBannerLink {
+  color: var(--text-link, #00b0f4);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.infoBannerLink:hover {
+  text-decoration: none;
+}
+
+/* ── Groups container ────────────────────────────────────────────────────── */
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ── Group fieldset ──────────────────────────────────────────────────────── */
+.kbGroup {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.kbGroupLegend {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary);
+  padding: 0;
+  margin-bottom: 8px;
+  float: left;
+  width: 100%;
+}
+
+.kbGroupSubtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+  clear: both;
+}
+
+.kbGroupBody {
+  clear: both;
+  background: var(--bg-secondary, #2b2d31);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.kbGroupRows {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Row ─────────────────────────────────────────────────────────────────── */
+.kbRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  min-height: 48px;
+}
+
+.kbDivider {
+  height: 1px;
+  background: var(--background-modifier-accent, rgba(255,255,255,0.06));
+  margin: 0 16px;
+}
+
+/* Remove divider after the last row */
+.kbGroupRows > .kbDivider:last-child {
+  display: none;
+}
+
+.kbLabel {
+  font-size: 15px;
+  color: var(--text-normal);
+  flex: 1;
+  min-width: 0;
+  padding-right: 16px;
+}
+
+/* ── Key combos column ───────────────────────────────────────────────────── */
+.kbCombos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.kbCombo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Individual key badges ───────────────────────────────────────────────── */
+
+/* Modifier key (⌘ ⌥ ⇧) — slightly wider pill */
+.kbMod {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 23px;
+  padding: 0 5px;
+  background: var(--bg-floating, #111214);
+  border: 1px solid var(--background-modifier-accent, rgba(255,255,255,0.12));
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+}
+
+/* Regular single-char key (e, r, f, ▲, ▼ …) */
+.kbKey {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 4px;
+  background: var(--bg-floating, #111214);
+  border: 1px solid var(--background-modifier-accent, rgba(255,255,255,0.12));
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+}
+
+/* Multi-char word keys (ESC, PAGE UP, SPACEBAR, ANY KEY …) */
+.kbWord {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 23px;
+  padding: 0 6px;
+  background: var(--bg-floating, #111214);
+  border: 1px solid var(--background-modifier-accent, rgba(255,255,255,0.12));
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+
+/* ── Spacer at the bottom ────────────────────────────────────────────────── */
+.spacer {
+  height: 40px;
+}

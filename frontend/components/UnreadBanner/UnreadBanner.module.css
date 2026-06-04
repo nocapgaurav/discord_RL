@@ -1,0 +1,41 @@
+.banner {
+  position: sticky;
+  /* Cancel the scroll container's 20px top headroom so the banner sits flush
+     against the channel header (no gap above it). */
+  top: -20px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 16px;
+  background-color: var(--brand-500);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  /* Pull up out of the scroll container's 20px top padding so it's flush. */
+  margin: -20px 0 0;
+  min-height: 28px;
+}
+.text {
+  line-height: 1.4;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+  background: none;
+  padding: 2px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.action:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.actionIcon {
+  color: currentColor;
+}

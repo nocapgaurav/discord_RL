@@ -1,0 +1,377 @@
+/* ── Overlay backdrop ──────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background-color: var(--modal-backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* ── Modal card (962 × 674 per toon) ──────────────────────────────── */
+.modal {
+  position: relative;
+  width: 962px;
+  height: 674px;
+  max-width: 100%;
+  max-height: calc(100vh - 32px);
+  background-color: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+}
+
+/* ── Header bits (absolutely positioned over the body) ────────────── */
+.headerIconBtn {
+  position: absolute;
+  top: 20px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.headerIconBtn:hover:not(:disabled) {
+  background-color: var(--bg-modifier-hover);
+  color: var(--white);
+}
+.headerIconBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.headerClose { left: 20px; }
+/* Reset lives at the top-right of the *editor pane*, not the modal — its
+   button right-edge sits ~22px before the sidebar divider (sidebar = 288px). */
+.headerReset { right: 308px; }
+
+.title {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  text-align: center;
+  color: var(--white);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 40px; /* match the 40px header buttons for vertical centring */
+  pointer-events: none;
+}
+
+/* ── Body ──────────────────────────────────────────────────────────── */
+.body {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Left editor pane ──────────────────────────────────────────────── */
+.editor {
+  position: relative;
+  flex: 1 1 auto;
+  background-color: var(--bg-tertiary);
+  /* Checkered transparency pattern (16×16 cell). Two staggered linear-gradients
+     paint the alternating quadrants — pure CSS, no external asset. */
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.04) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.04) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Image stage — 288×288 anchor centred in the pane. NOT overflow-hidden, so
+   the image keeps rendering past the frame at higher zoom levels (then dimmed
+   by `.frameOverlay`). */
+.stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 288px;
+  height: 288px;
+  margin: -144px 0 0 -144px;
+  pointer-events: none;
+}
+
+.cropImg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 288px;
+  height: 288px;
+  object-fit: contain;
+  user-select: none;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+/* Giant outset shadow — dims everything outside the centred 288×288 area. */
+.frameOverlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 288px;
+  height: 288px;
+  margin: -144px 0 0 -144px;
+  pointer-events: none;
+  box-shadow: 0 0 0 9999px rgba(30, 31, 34, 0.7);
+  z-index: 1;
+}
+
+/* White outline on top of the dimmed area — the crop frame border. */
+.frameBorder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 288px;
+  height: 288px;
+  margin: -144px 0 0 -144px;
+  pointer-events: none;
+  outline: 1.78px solid #ffffff;
+  outline-offset: 0;
+  z-index: 2;
+}
+
+.repositionHint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 78px; /* clear the toolbar (24 bottom + 30 toolbar + 24 gap) */
+  margin: 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ── Floating toolbar (bottom of editor pane) ─────────────────────── */
+.toolbar {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  z-index: 3;
+}
+
+.toolbarBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #c5c6ca;
+  cursor: pointer;
+}
+.toolbarBtn:hover:not(:disabled) {
+  background-color: var(--bg-modifier-hover);
+  color: var(--white);
+}
+.toolbarBtnActive {
+  background-color: rgba(88, 101, 242, 0.25);
+  color: var(--white);
+}
+
+.toolbarDivider {
+  display: inline-block;
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.toolbarIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: #c5c6ca;
+}
+
+.zoomSlider {
+  width: 140px;
+  accent-color: var(--brand-500);
+  cursor: pointer;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────────────── */
+.sidebar {
+  flex: 0 0 288px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 80px 24px 24px;
+  background-color: var(--bg-secondary);
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.previewBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.previewLabel {
+  margin: 0;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.previewRow {
+  display: flex;
+  gap: 16px;
+}
+
+.previewTile {
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  background-color: var(--bg-tertiary);
+  border-radius: 8px;
+}
+
+/* Reaction-pill preview: small frame inside a chip with a count. */
+.reactionPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  background-color: rgba(151, 151, 159, 0.08);
+  border-radius: 8px;
+}
+
+.reactionFrame {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+}
+
+.reactionCount {
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+/* Large standalone preview: 48 × 48 emoji centred. */
+.previewFrameLg {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+}
+
+/* Outer wrappers carry a downscale `transform: scale(...)` so the inner
+   288×288 image can keep using the editor's pan/zoom/rotate transform stack
+   as-is. CSS transforms compose: outer scale × inner translate/rotate/scale. */
+.previewScaleSm {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 288px;
+  height: 288px;
+  margin: -144px 0 0 -144px;
+  transform: scale(calc(20 / 288));
+  transform-origin: center;
+}
+
+.previewScaleLg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 288px;
+  height: 288px;
+  margin: -144px 0 0 -144px;
+  transform: scale(calc(48 / 288));
+  transform-origin: center;
+}
+
+/* ── Name block ────────────────────────────────────────────────────── */
+.nameBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nameLabel {
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.requiredStar {
+  color: var(--text-danger);
+}
+
+.nameInputWrap {
+  display: flex;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+}
+
+.nameInput {
+  flex: 1 1 auto;
+  height: 40px;
+  padding: 0 12px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 400;
+}
+.nameInput:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+/* ── Error + Finish ────────────────────────────────────────────────── */
+.errorMsg {
+  margin: 0;
+  color: var(--text-danger);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.finishWrap {
+  margin-top: auto;
+  display: flex;
+}
+.finishWrap > button {
+  width: 100%;
+  min-height: 38px;
+}

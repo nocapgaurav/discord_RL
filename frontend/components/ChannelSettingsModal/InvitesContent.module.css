@@ -1,0 +1,145 @@
+.root {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  font-family: var(--font-display, var(--font-sans));
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary, #f2f3f5);
+  margin: 0 0 8px 0;
+}
+
+.subhead {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-secondary, #b5bac1);
+  margin: 0 0 20px 0;
+}
+
+.inlineLink {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--accent-blue, #00a8fc);
+  font: inherit;
+  cursor: pointer;
+}
+
+.inlineLink:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.inlineLink:disabled {
+  cursor: not-allowed;
+}
+
+.pauseBtn {
+  align-self: flex-start;
+  background: var(--text-danger, #f23f43);
+  color: #fff;
+  border: 0;
+  padding: 8px 16px;
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 24px;
+}
+
+.pauseBtn:hover {
+  filter: brightness(1.08);
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.headerRow,
+.row {
+  display: grid;
+  grid-template-columns: 1.5fr 1.3fr 0.6fr 0.8fr 0.8fr 32px;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(78, 80, 88, 0.32);
+}
+
+.headerRow {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--header-primary, #f2f3f5);
+  border-bottom: 1px solid rgba(78, 80, 88, 0.48);
+}
+
+.row {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-primary, #dbdee1);
+}
+
+.colInviter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.inviterName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.colCode {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.codeText {
+  font-family: var(--font-mono, "Consolas", "Menlo", monospace);
+  font-size: 13px;
+  color: var(--ink-secondary, #b5bac1);
+}
+
+.colUses,
+.colExpires,
+.colRoles {
+  color: var(--ink-secondary, #b5bac1);
+}
+
+.colAction {
+  width: 32px;
+}
+
+.revokeBtn {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  border: 0;
+  color: var(--ink-secondary, #b5bac1);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.revokeBtn:hover {
+  background: var(--text-danger, #f23f43);
+  color: #fff;
+}
+
+.empty {
+  padding: 32px 0;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-secondary, #b5bac1);
+}

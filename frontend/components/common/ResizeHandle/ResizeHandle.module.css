@@ -1,0 +1,30 @@
+/* Docked on the right edge of a left-side panel. The element is 6px wide for a
+   comfortable hit target but renders a 1px divider on its right edge; the
+   divider thickens / tints on hover and while dragging. */
+.handle {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  width: 6px;
+  height: 100%;
+  z-index: 10;
+  cursor: ew-resize;
+  /* The visible divider line. */
+  background: transparent;
+}
+.handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 1px;
+  height: 100%;
+  background: transparent;
+  transition: background-color 120ms ease-out;
+}
+.handle:hover::after,
+.active::after {
+  background: var(--brand-500);
+  width: 2px;
+  right: 2px;
+}

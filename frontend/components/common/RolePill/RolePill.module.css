@@ -1,0 +1,46 @@
+/* Discord role chip — coloured dot + name, optional trailing remove. */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background-color: var(--bg-modifier-hover);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--text-normal);
+  max-width: 160px;
+  box-sizing: border-box;
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: var(--interactive-hover);
+}

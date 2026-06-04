@@ -1,0 +1,566 @@
+/* ── FriendsView wrapper ────────────────────────────────────────────────── */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+/* ── Top bar — 48px ─────────────────────────────────────────────────────── */
+.topBar {
+  height: 48px;
+  min-height: 48px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 1px 0 var(--divider);
+  flex-shrink: 0;
+  z-index: 1;
+}
+.tbIcon {
+  color: var(--header-secondary);
+  flex-shrink: 0;
+  margin-right: -4px;
+}
+.tbTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tbDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--interactive-normal);
+  flex-shrink: 0;
+}
+
+/* Tab buttons after the title */
+.tabs { display: flex; align-items: center; gap: 12px; }
+.tab {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--interactive-normal);
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.17s ease, background-color 0.17s ease;
+}
+.tab:hover { background: var(--bg-modifier-hover); color: var(--interactive-hover); }
+.tabActive { background: var(--bg-modifier-selected); color: var(--interactive-active); }
+.tabActive:hover { background: var(--bg-modifier-selected); color: var(--interactive-active); }
+
+/* "Add Friend" — solid blurple pill, turns ghost when active */
+.addFriendTab {
+  height: 32px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  background: var(--brand-500);
+  color: white;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.17s ease, color 0.17s ease, border-color 0.17s ease;
+}
+.addFriendTab:hover { background: var(--brand-560); }
+.addFriendTabActive {
+  background: var(--bg-tab-add-friend-active);
+  color: var(--text-tab-selected);
+  border: none;
+}
+.addFriendTabActive:hover {
+  background: var(--bg-tab-add-friend-active);
+  color: var(--text-tab-selected);
+}
+
+/* Right actions */
+.tbRight { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.tbAction {
+  width: 24px;
+  height: 24px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: color 0.17s ease, background-color 0.17s ease;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.tbAction:hover { color: var(--interactive-hover); }
+
+/* ── Body: main + right panel ───────────────────────────────────────────── */
+.body { display: flex; flex: 1; overflow: hidden; min-height: 0; }
+
+/* ── Scrollable main content ────────────────────────────────────────────── */
+.main {
+  flex: 1;
+  overflow-y: auto;
+  min-width: 0;
+  padding: clamp(16px, 3vw, 30px) clamp(16px, 3vw, 30px) 16px;
+}
+
+/* ── Add Friend content ─────────────────────────────────────────────────── */
+.addFriendBox {
+  position: relative;
+}
+.addFriendHeader {
+  margin-bottom: 16px;
+}
+.addFriendTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary);
+  margin-bottom: 8px;
+}
+.addFriendSub {
+  font-size: 16px;
+  color: var(--header-secondary);
+}
+.addFriendMascot {
+  position: absolute;
+  right: clamp(8px, 2vw, 16px);
+  bottom: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Input row */
+.inputRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 8px 8px 8px 20px;
+  gap: 12px;
+  margin-bottom: 12px;
+  border: 1px solid transparent;
+  transition: border-color 0.17s ease;
+}
+.inputRow:focus-within { border-color: var(--brand-500); }
+.inputRowSuccess,
+.inputRowSuccess:focus-within { border-color: var(--text-positive, #23a55a); }
+.inputRowError,
+.inputRowError:focus-within { border-color: var(--text-danger, #f23f43); }
+.friendInput {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: var(--text-normal);
+  min-width: 0;
+}
+.friendInput::placeholder { color: var(--input-placeholder); }
+.sendBtn {
+  height: 36px;
+  padding: 0 20px;
+  background: var(--brand-500);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.17s ease;
+}
+.sendBtn:hover { background: var(--brand-560); }
+.sendBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Other Places section ───────────────────────────────────────────────── */
+.otherSection { margin-top: 16px; }
+.otherDivider {
+  height: 1px;
+  background: var(--divider);
+  margin-bottom: 16px;
+}
+.otherTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary);
+  margin-bottom: 8px;
+}
+.otherDesc {
+  font-size: 16px;
+  color: var(--header-secondary);
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+.discoverCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 12px;
+  width: 100%;
+  max-width: 440px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.17s ease, background-color 0.17s ease, color 0.17s ease;
+}
+.discoverCard:hover {
+  background: var(--bg-surface-raised);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.discoverCard:hover .discoverChevron { color: var(--white); }
+.discoverIconBox {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--green-450);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.discoverCardLabel {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary);
+  line-height: 1.3;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.discoverChevron {
+  color: var(--interactive-normal);
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+
+/* ── Feedback line under input ──────────────────────────────────────────── */
+.feedback {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.feedbackSuccess { color: var(--text-positive, #23a55a); }
+.feedbackError { color: var(--text-danger, #f23f43); }
+
+/* ── Pending tab ────────────────────────────────────────────────────────── */
+.pendingWrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.searchRow {
+  position: relative;
+  margin-bottom: 16px;
+}
+.searchInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 40px;
+  background-color: var(--bg-input-elevated);
+  color: var(--text-normal, #dbdee1);
+  font-size: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  outline: none;
+}
+.searchInput:focus {
+  border-color: var(--brand-500);
+  box-shadow: inset 0 0 0 1px var(--brand-500);
+}
+.searchInput::placeholder { color: var(--input-placeholder, #80848e); }
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--interactive-normal, #b5bac1);
+  pointer-events: none;
+}
+.sectionHeading {
+  margin: 8px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--header-primary, #ffffff);
+  text-transform: uppercase;
+}
+.pendingList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.pendingRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 62px;
+  padding: 0 8px;
+  background-color: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+  overflow: hidden;
+}
+.pendingRow:hover {
+  background-color: var(--bg-modifier-hover, #393c41);
+}
+.pendingMeta { flex: 1; min-width: 0; }
+.pendingName {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary, #ffffff);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pendingSub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--header-secondary, #b5bac1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pendingActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.acceptBtn,
+.cancelBtn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+  color: var(--interactive-normal, #b5bac1);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+.pendingRow:hover .acceptBtn,
+.pendingRow:hover .cancelBtn {
+  background-color: var(--bg-tertiary);
+}
+.acceptBtn:hover {
+  color: var(--text-positive, #23a55a);
+}
+.cancelBtn:hover {
+  color: var(--text-danger, #f23f43);
+}
+
+/* ── Friends list placeholder ───────────────────────────────────────────── */
+.emptyList {
+  padding: 40px 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ── Responsive: hide Active Now on narrow viewports, shrink tabs/buttons ─ */
+@media (max-width: 1100px) {
+  /* ActiveNowPanel is the 2nd child of .body — hide it to give the main column the full width */
+  .body > :nth-child(2) { display: none; }
+}
+@media (max-width: 720px) {
+  .topBar { padding: 0 12px; gap: 12px; }
+  .tab { font-size: 14px; padding: 0 8px; }
+  .addFriendTab { font-size: 14px; padding: 0 12px; }
+  .sendBtn { padding: 0 12px; font-size: 13px; }
+  .addFriendTitle, .otherTitle { font-size: 18px; }
+  .addFriendSub, .otherDesc, .friendInput { font-size: 14px; }
+}
+@media (max-width: 520px) {
+  /* On very narrow widths, hide the mascot so it doesn't crowd the button */
+  .addFriendMascot { display: none; }
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+/* Narrow desktops / tablets: tighten main padding, smaller mascot,
+   make the input row stack the button under the input if there isn't room. */
+@media (max-width: 900px) {
+  .main { padding: 20px 16px 16px; }
+  .addFriendMascot { right: 8px; }
+}
+
+@media (max-width: 600px) {
+  .main { padding: 16px 12px 12px; }
+  .addFriendTitle, .otherTitle { font-size: 18px; }
+  .addFriendSub, .otherDesc { font-size: 14px; }
+  .inputRow {
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+  .friendInput { flex: 1 1 100%; padding: 8px 12px; }
+  .sendBtn { width: 100%; }
+  .addFriendMascot {
+    /* When the row wraps, the mascot would overlap the wrapped button.
+       Move it fully above the row to stay out of the way. */
+    bottom: calc(100% + 4px);
+    right: 4px;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   All / Online tab — friend list rows with presence dot + hover actions
+   ─────────────────────────────────────────────────────────────────────── */
+.allList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.allRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+  border-top: 1px solid var(--divider, rgba(255, 255, 255, 0.06));
+}
+.allRow:first-child {
+  border-top: 0;
+}
+.allRow:hover {
+  background-color: var(--bg-modifier-hover);
+}
+.allRow:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: -2px;
+}
+.allAvatarWrap {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+/* Status dot overlay — sits over the avatar's bottom-right corner. The
+   outer ring is the page background so it punches through the avatar's edge. */
+.statusDot {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 3px solid var(--bg-primary);
+  box-sizing: content-box;
+  overflow: hidden;
+}
+.dotOnline { background-color: var(--status-online); }
+/* Idle = crescent moon. Yellow disk + an offset ring-colored circular "bite"
+   at the upper-left clipped to the dot's circle by `overflow: hidden` above. */
+.dotIdle {
+  background-color: var(--status-idle);
+}
+.dotIdle::before {
+  content: "";
+  position: absolute;
+  width: 75%;
+  height: 75%;
+  top: -8%;
+  left: -15%;
+  border-radius: 50%;
+  background-color: var(--bg-primary);
+}
+/* DND = red disk with a centered horizontal bar cut out (Discord's "do not
+   disturb" mark). Same technique as UserSettingsModal's account dot. */
+.dotDnd {
+  background-color: var(--status-dnd);
+}
+.dotDnd::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--bg-primary);
+}
+/* Offline = donut. The dot's interior matches the surrounding row bg
+   (so the donut "hole" reads as a punch-through to the background), with
+   a gray ring drawn inside via inset box-shadow. */
+.dotOffline {
+  background-color: var(--bg-primary);
+  box-shadow: inset 0 0 0 2px var(--status-offline);
+}
+.allMeta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.allName {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary, #ffffff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.allUsername {
+  margin-left: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--header-primary, #ffffff);
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+.allRow:hover .allUsername,
+.allRow:focus-within .allUsername {
+  opacity: 1;
+}
+.allSub {
+  font-size: 13px;
+  color: var(--header-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.allActions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.allActionBtn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+  color: var(--interactive-normal);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.allRow:hover .allActionBtn {
+  background-color: var(--bg-tertiary);
+}
+.allActionBtn:hover {
+  color: var(--interactive-hover);
+}

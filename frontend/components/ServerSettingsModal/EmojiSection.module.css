@@ -1,0 +1,282 @@
+/* Override the shared mainColumn cap (560px) so the table can breathe at ~660px. */
+.column {
+  max-width: 660px;
+  gap: 24px;
+}
+
+/* ── Upload block ─────────────────────────────────────────────────── */
+.uploadBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 24px;
+  box-shadow: rgba(255, 255, 255, 0.04) 0 1px 0 0;
+}
+
+.uploadHelper {
+  margin: 0;
+  color: var(--text-normal);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+/* ── Section: title + slots badge ────────────────────────────────── */
+.tableSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tableHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tableTitle {
+  margin: 0;
+  color: var(--white);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.tableSlots {
+  margin: 0;
+  color: var(--text-normal);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* ── Table shell ──────────────────────────────────────────────────── */
+.table {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--divider-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ── Header row ───────────────────────────────────────────────────── */
+.tableHeadRow {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  background-color: rgba(151, 151, 159, 0.04);
+  border-bottom: 1px solid var(--divider-subtle);
+}
+
+.columnLabel {
+  color: var(--header-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+/* ── Body / rows ──────────────────────────────────────────────────── */
+.tableBody {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--divider-subtle);
+  border-radius: 8px;
+  transition: background-color 0.12s ease;
+}
+
+.row:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-bottom-color: transparent;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+/* ── Cell columns ─────────────────────────────────────────────────── */
+.cell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.cellImage {
+  flex: 0 0 60px;
+}
+
+.cellName {
+  flex: 1 1 50%;
+  min-width: 0;
+}
+
+.cellUploader {
+  flex: 1 1 50%;
+  min-width: 0;
+}
+
+.cellActions {
+  flex: 0 0 76px;
+  justify-content: flex-end;
+}
+
+/* ── Emoji thumb ──────────────────────────────────────────────────── */
+.emojiThumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.emojiImg {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* ── Name pill (inline-editable) ─────────────────────────────────── */
+/* Same shell whether viewing or editing — only the contents swap. The pill
+   carries a faint border by default; brightens on hover/focus to signal it's
+   clickable; switches to a brand-blue outline while the input is focused. */
+.namePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  height: 32px;
+  max-width: 100%;
+  padding: 0 10px;
+  background: transparent;
+  /* Reserve the 1px outline space so the row doesn't shift on hover. */
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: text;
+  font: inherit;
+  color: var(--header-secondary);
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.namePill:hover,
+.namePill:focus-visible {
+  border-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.04);
+  outline: none;
+}
+
+.namePillEditing {
+  border-color: var(--brand-500);
+  background-color: rgba(255, 255, 255, 0.04);
+  cursor: text;
+}
+
+.nameText {
+  color: var(--header-secondary);
+  font-size: 16px;
+  line-height: 32px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.colon {
+  color: var(--header-secondary);
+  font-size: 16px;
+  line-height: 32px;
+  user-select: none;
+}
+
+.nameInput {
+  background: transparent;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--header-primary);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 32px;
+  min-width: 40px;
+}
+
+.nameInput:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ── Uploader column ──────────────────────────────────────────────── */
+.uploader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.uploaderAvatar {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--brand-500);
+  background-image: linear-gradient(135deg, #5865f2 0%, #4752c4 100%);
+}
+
+.uploaderName {
+  color: var(--header-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+/* ── Row actions (edit / delete) — hidden until row hover ──────── */
+.rowActions {
+  display: flex;
+  gap: 10px;
+  visibility: hidden;
+}
+
+.row:hover .rowActions {
+  visibility: visible;
+}
+
+.iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background-color: rgba(151, 151, 159, 0.08);
+  color: var(--white);
+  border: 1px solid rgba(151, 151, 159, 0.04);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.iconButton:hover {
+  background-color: rgba(151, 151, 159, 0.16);
+}
+
+.iconButtonDanger {
+  color: #ffa09b;
+}
+
+/* ── Empty state ──────────────────────────────────────────────────── */
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  color: var(--text-normal);
+  font-size: 14px;
+  line-height: 18px;
+}

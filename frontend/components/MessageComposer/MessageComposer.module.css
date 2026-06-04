@@ -1,0 +1,242 @@
+.wrap {
+  flex-shrink: 0;
+  padding: 0 16px 24px;
+}
+.replyBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px 8px 0 0;
+  background-color: var(--bg-tertiary);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.replyText strong { color: var(--header-secondary); }
+.replyClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--interactive-normal);
+  background: none;
+  cursor: pointer;
+}
+.replyClose:hover { color: var(--interactive-hover); }
+
+/* Outer rounded card — wraps the optional <AttachmentTray /> stack AND the
+ * inner .composer action row in one bordered surface, matching Discord. */
+.composerCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background-color: var(--channel-textarea);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  /* High Contrast Mode — white box around the composer. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+}
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0 16px;
+}
+.plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: var(--interactive-normal);
+  background: none;
+  cursor: pointer;
+}
+.plus:hover {
+  color: var(--interactive-hover);
+  background-color: var(--bg-modifier-hover);
+}
+/* Wraps the textarea + its styled-text mirror so the two share dimensions. */
+.inputWrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+/* Mirror — paints `value` with @username spans styled as blurple chips, so
+   the textarea can stay transparent and pass the chip styling through. */
+.inputMirror {
+  position: absolute;
+  inset: 0;
+  padding: 11px 0;
+  pointer-events: none;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  font-size: 16px;
+  font-family: var(--font-sans);
+  line-height: 1.375;
+  color: var(--text-normal);
+  box-sizing: border-box;
+}
+
+/* Mention chip — must occupy exactly the same horizontal space as the
+ * underlying transparent textarea text, otherwise the caret drifts. So:
+ *   - no padding (was 0 2px → 4 px overshoot)
+ *   - no font-weight override (was 500 → different glyph metrics)
+ *   - no display: inline-block (was a no-op here, but keeps layout cheap)
+ * Background + radius are zero-width and safe to keep. */
+.mentionChip {
+  border-radius: 3px;
+  background-color: rgb(65, 68, 105);
+  color: rgb(207, 215, 252);
+}
+
+/* Role mention chip in the mirror — same zero-width constraint as .mentionChip
+ * (no padding / no font-weight so the painted glyphs stay aligned 1:1 with the
+ * transparent textarea characters and the caret never drifts). The role colour
+ * is genuinely per-role dynamic data fed through the `--role-mention-color`
+ * custom property by the mirror, so the colour usage here is the one legitimate
+ * exception — it mirrors MessageContent's roleMention treatment. */
+.roleMentionChip {
+  border-radius: 3px;
+  color: var(--role-mention-color, rgb(207, 215, 252));
+  background-color: color-mix(
+    in srgb,
+    var(--role-mention-color, rgb(88, 101, 242)) 16%,
+    transparent
+  );
+}
+
+/* The leading "@" glyph shown in the avatar slot of role / @everyone / @here
+ * rows in the mention popup (members get a real Avatar there instead). */
+.mentionGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--bg-modifier-hover);
+  color: var(--header-secondary);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.input {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  max-height: 240px;
+  padding: 11px 0;
+  border: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--text-normal);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  line-height: 1.375;
+  resize: none;
+  outline: none;
+  box-sizing: border-box;
+}
+.input::placeholder {
+  color: var(--text-muted);
+  /* Placeholder needs its color even though the textarea text is transparent. */
+  -webkit-text-fill-color: var(--text-muted);
+}
+.input::selection { background: var(--text-selection, rgba(88, 101, 242, 0.32)); }
+.composerDragging { box-shadow: inset 0 0 0 2px var(--brand-500); }
+
+/* Disabled composer — shown in place of the textarea when the current user
+ * lacks send_messages in this channel, or is timed out. Mirrors the textarea's
+ * padding / font metrics so the composer row keeps its height. */
+.disabledInput {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 11px 0;
+  font-size: 16px;
+  font-family: var(--font-sans);
+  line-height: 1.375;
+  color: var(--text-muted);
+  cursor: not-allowed;
+  user-select: none;
+}
+
+.counter {
+  align-self: center;
+  flex-shrink: 0;
+  padding: 0 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.counterOver { color: var(--text-danger); font-weight: 600; }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-bottom: 6px;
+}
+.actionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--interactive-normal);
+  background: none;
+  cursor: pointer;
+}
+.actionBtn:hover:not(:disabled) {
+  color: var(--interactive-hover);
+  background-color: var(--bg-modifier-hover);
+}
+.actionBtn:disabled { color: var(--interactive-muted); cursor: not-allowed; }
+
+/* Send-message button (shown only when the "Show send message button" setting
+   is on). Blurple when there's something to send, muted otherwise. */
+.sendBtn:not(:disabled) { color: var(--brand-500); }
+.sendBtn:hover:not(:disabled) { color: var(--brand-560, var(--brand-500)); background-color: var(--bg-modifier-hover); }
+
+/* ── :emoji: autocomplete popup ─────────────────────────────────────────── */
+.autocomplete {
+  margin-bottom: 4px;
+  border-radius: 8px;
+  background-color: var(--bg-floating);
+  box-shadow: 0 8px 16px var(--elevation-low);
+  overflow: hidden;
+}
+.autocompleteHeader {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--header-secondary);
+}
+.autocompleteRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 12px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.autocompleteRow:hover { background-color: var(--bg-modifier-hover); }
+.autocompleteName { font-size: 14px; color: var(--text-normal); }

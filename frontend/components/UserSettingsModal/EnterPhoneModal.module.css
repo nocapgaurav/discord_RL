@@ -1,0 +1,346 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 480px;
+  max-width: 100%;
+  padding: 8px 0 16px;
+  background-color: var(--modal-card-bg);
+  color: var(--text-normal);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+  font-family: var(--font-sans);
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 24px 8px;
+}
+
+.headerTopRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--header-primary);
+  word-break: break-word;
+}
+
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: -16px -16px -8px 0;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--modal-close-icon);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.closeBtn:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--header-primary);
+}
+
+.subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+/* ── Body ────────────────────────────────────────────────────────────────── */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 24px 0;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fieldRow {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fieldCountry {
+  flex-basis: 192px;
+  flex-grow: 0;
+}
+
+.fieldPhone {
+  flex: 1;
+}
+
+.fieldLabel {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+
+/* ── Country dropdown ────────────────────────────────────────────────────── */
+.dropdownWrap {
+  position: relative;
+}
+
+.dropdownBtn {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 0 0 6px;
+  background-color: rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: var(--header-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.dropdownBtnOpen,
+.dropdownBtn:focus-visible {
+  border-color: var(--brand-500);
+  outline: none;
+}
+
+.flagBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.flagEmoji {
+  font-size: 18px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", emoji;
+}
+
+.dropdownCountryName {
+  flex: 1;
+  min-width: 0;
+  padding-right: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.dropdownDivider {
+  width: 1px;
+  align-self: stretch;
+  margin: 6px 0;
+  background-color: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.dropdownCaret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 38px;
+  color: var(--interactive-normal);
+  flex-shrink: 0;
+}
+
+.dropdownList {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 4px;
+  background-color: var(--modal-panel-bg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 8px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--header-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.dropdownItem:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dropdownItemActive {
+  background-color: var(--brand-500-alpha-15);
+  color: var(--header-primary);
+}
+
+.dropdownItemHighlighted {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.dropdownItemName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Phone input ─────────────────────────────────────────────────────────── */
+.phoneInputBox {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 6px 0 12px;
+  background-color: rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  transition: border-color 0.15s;
+}
+
+.phoneInputBox:focus-within {
+  border-color: var(--brand-500);
+}
+
+.dialPrefix {
+  flex-shrink: 0;
+  padding-right: 4px;
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.phoneInput {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 1px 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--header-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+/* ── Helper / error ──────────────────────────────────────────────────────── */
+.helperText {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--text-normal);
+}
+
+.helperText strong {
+  font-weight: 600;
+}
+
+.errorText {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text-danger);
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.footer {
+  padding: 16px 24px 8px;
+}
+
+.sendBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 15px;
+  background-color: var(--brand-500);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 0.15s, opacity 0.15s;
+}
+
+.sendBtn:hover:not(:disabled) {
+  background-color: var(--brand-560);
+}
+
+.sendBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

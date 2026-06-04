@@ -1,0 +1,497 @@
+/* ─── gg sans (Discord brand font) — local woff2, no runtime CDN ───────────── */
+@font-face { font-family: "gg sans"; src: url("/fonts/ggsans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "gg sans"; src: url("/fonts/ggsans-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "gg sans"; src: url("/fonts/ggsans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "gg sans"; src: url("/fonts/ggsans-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "gg sans"; src: url("/fonts/ggsans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "gg sans"; src: url("/fonts/ggsans-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "gg sans"; src: url("/fonts/ggsans-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "gg sans"; src: url("/fonts/ggsans-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "gg sans"; src: url("/fonts/ggsans-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "gg sans"; src: url("/fonts/ggsans-800-italic.woff2") format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
+
+/* ─── Discord dark-theme design tokens ─────────────────────────────────────── */
+:root {
+  /* Surfaces */
+  --bg-primary: #323339;
+  --bg-secondary: #2c2d32;
+  --bg-tertiary: #1e1f22;
+  /* Default (no-image) server-rail icon background — the resting squircle fill
+     behind a guild's acronym / DM avatar fallback. */
+  --server-icon-default-bg: #35353a;
+  /* One step lighter than --bg-secondary — DM sidebar row hover / status-dot
+     ring + offline placeholder fill. */
+  --bg-secondary-hover: #38393e;
+  --bg-floating: #111214;
+  /* Context-menu surface — Discord's redesigned menus use an ash gray, not the
+     near-black floating surface. */
+  --menu-bg: #3C3D45;
+  /* Context-menu danger items (Delete / Kick / Ban / Block / Timeout …) — soft
+     salmon text on a dark red-tinted hover, NOT the saturated --red-400 fill.
+     Menu-scoped so danger BUTTONS + DND status dots keep --red-400. */
+  --menu-danger-text: #FA9E99;
+  --menu-danger-hover-bg: #473C44;
+  /* Server-name dropdown (ServerActionsMenu) — a touch lighter than --menu-bg. */
+  --server-actions-menu-bg: #3C3D44;
+  /* User Settings modal sidebar / floating section surfaces — slightly darker
+     than --bg-secondary to match Discord's settings-modal ash. */
+  --settings-sidebar-bg: #26272c;
+  --settings-section-bg: #2b2d31;
+  /* Fullscreen settings content pane (server / channel settings) — lighter than
+   * the #2c2d32 nav sidebar so the two columns read as distinct (Discord look). */
+  --settings-content-bg: #36373e;
+
+  /* Select / combobox dropdown row backgrounds */
+  --select-option-bg: #3C3D45;
+  --select-option-bg-hover: #45464d;
+  --select-option-bg-active: #4E4F57;
+
+  /* App-shell framing */
+  --app-frame-border: rgba(151, 151, 159, 0.12);
+  --top-bar-height: 32px;
+
+  /* Interactive modifier backgrounds */
+  --bg-modifier-hover: rgba(255,255,255,0.06);
+  --bg-modifier-active: rgba(255,255,255,0.12);
+  --bg-modifier-selected: rgba(255,255,255,0.08);
+  --bg-modifier-faint: rgba(151, 153, 159, 0.08);
+  /* Floating "edit" pencil badge (group-DM icon editor) — a touch lighter than
+     the modal surface so it reads as a raised control. */
+  --edit-badge-bg: #3e3f45;
+
+  /* Text */
+  --text-normal: #dbdee1;
+  --text-muted: #80848e;
+  --text-link: #00a8fc;
+  --text-danger: #f23f43;
+  --text-positive: #23a55a;
+  /* Warning/mention highlight background (used in modals, message highlights) */
+  --background-mentioned: rgba(250, 166, 26, 0.1);
+  --header-primary: #f2f3f5;
+  --header-secondary: #b5bac1;
+  /* Forum/"Posts" list — an unread post's title + first-post preview render in
+     white (--white); once acknowledged they dim to this muted gray. */
+  --posts-read-text: #abacb2;
+
+  /* Interactive icons */
+  --interactive-normal: #b5bac1;
+  --interactive-hover: #dbdee1;
+  --interactive-active: #f2f3f5;
+  --interactive-muted: #41434a;
+
+  /* Brand */
+  --brand-500: #5865f2;
+  --brand-560: #4752c4;
+  --brand-link-soft: #8ca0fd;
+  --brand-legacy: #7289da;
+  --brand-500-alpha-08: rgba(88, 101, 242, 0.08);
+  --brand-500-alpha-15: rgba(88, 101, 242, 0.15);
+  --brand-500-alpha-16: rgba(88, 101, 242, 0.16);
+  --brand-500-alpha-18: rgba(88, 101, 242, 0.18);
+  --brand-500-alpha-30: rgba(88, 101, 242, 0.3);
+  /* Highlight pulsed on a message row when the user jumps to it (reply-chain
+   * jump, pinned-message Jump, Mod View Server-Activity Jump). Shared so every
+   * jump path flashes identically. */
+  --message-jump-flash: #383b57;
+  --green-360: #23a55a;
+  /* Discord's default (no-colour) role grey — used by the role colour picker's
+   * "default" swatch and as the fallback tint for colourless role dots. */
+  --role-default-color: #99aab5;
+  --button-positive: #008545;
+  --button-positive-hover: #0a6e3c;
+  --button-secondary-bg: #4e5058;
+  --button-secondary-bg-hover: #6d6f78;
+  --button-danger-text: #ffa09b;
+  --yellow-300: #f0b232;
+  --red-400: #f23f43;
+  --red-500: #c93a3d;
+  --switch-off: #72767d;
+  --white: #ffffff;
+  --black: #000000;
+
+  /* Presence dot colors */
+  --status-online: var(--green-360);
+  --status-idle: var(--yellow-300);
+  --status-dnd: var(--red-400);
+  --status-offline: var(--text-muted);
+
+  /* Input */
+  --input-background: #1e1f22;
+  --input-placeholder: #87898f;
+  --channel-textarea: #383a40;
+  --channels-default: #949ba4;
+  --menu-checkbox-bg: #373841;          /* Context-menu checkbox background (unchecked) */
+  --channel-name: #9b9ca3;              /* Unmuted channel-row name (rest) */
+  --channel-name-muted: #5b5d63;        /* Muted channel-row name (rest) — clearly dulled */
+  --channel-name-muted-hover: #82858d;  /* Muted channel-row name (hover) — visibly lifts, still dim (not white) */
+
+  /* Divider / elevation */
+  --divider: #3f4147;
+  --channel-header-shadow: rgba(0, 0, 0, 0.2);
+  --elevation-low: rgba(0, 0, 0, 0.24);
+  --modal-overlay: rgba(0, 0, 0, 0.85);
+  --bg-search-input: rgba(0, 0, 0, 0.12);
+  --scrollbar-thin-thumb: rgba(255, 255, 255, 0.06);
+  --shadow-menu: 0 8px 16px rgba(0, 0, 0, 0.24);
+
+  /* Surface accents (Discord-exact) */
+  --bg-global-header: #2D2D33;
+  --bg-nav-selected: #414349;
+  --bg-tab-add-friend-active: #383A56;
+  --text-tab-selected: #95A9FF;
+
+  /* Account-modal palette — used across the User Settings sub-dialogs */
+  --modal-card-bg: #2d2e34;        /* Outer card surface for all account dialogs */
+  --modal-panel-bg: #232428;       /* Floating dropdown / listbox panel */
+  --modal-close-icon: #abacb2;     /* Default X / close button icon color */
+  --modal-button-label: #fbfbfb;   /* Off-white label on subtle button backgrounds */
+
+  /* Inbox popover */
+  --badge-red: #da3e44;            /* Inbox unread-count badge red (distinct from --red-400) */
+  --bg-card-inbox: #303136;        /* Inbox source message-card surface (atop the popover bg) */
+
+  /* Utility */
+  --white: #ffffff;
+  --bg-mod-strong: #4e5058;
+
+  /* Navigation item states */
+  --nav-item-active-bg: rgba(151, 151, 159, 0.2);
+
+  /* Danger button / hover states */
+  --button-danger-hover-bg: rgba(242, 63, 67, 0.1);
+
+  /* Input wrap chrome */
+  --input-wrap-bg: rgba(0, 0, 0, 0.08);
+  --input-border: rgba(151, 153, 159, 0.2);
+  --input-bg-inset: rgba(0, 0, 0, 0.3); /* role / member name inputs */
+  --checkbox-border: rgba(151, 151, 159, 0.64);
+  /* Solid control fill for the members-table search / page-size select /
+     row checkboxes (sits a touch darker than the #323339 table card). */
+  --members-control-bg: #2e2f35;
+  /* Members toolbar Sort / Prune buttons — a touch lighter than the card. */
+  --members-toolbtn-bg: #3a3b41;
+
+  /* Role Style preview — Display-tab boost-gated visual chrome */
+  --role-style-avatar-end: #c66efd;
+  --role-style-accent: #c9a3ff;
+  --boost-border: rgba(201, 163, 255, 0.4);
+  --boost-fill: linear-gradient(90deg, #ff73fa, #c47dff); /* boost progress pill */
+  /* Channel permission-overwrite UI (tri-state grid + target rail) */
+  --perm-row-hover: rgba(78, 80, 88, 0.3);
+  --perm-row-active: rgba(78, 80, 88, 0.6);
+  --perm-row-border: rgba(78, 80, 88, 0.32);
+  --tri-btn-hover: #3e3f46;
+  --boost-gradient: linear-gradient(
+    to right,
+    rgb(169, 201, 255),
+    rgb(255, 187, 236),
+    rgb(255, 195, 160),
+    rgb(169, 201, 255)
+  );
+
+  /* Swatch selection ring */
+  --brand-selected-ring: #7487f8;
+
+  /* Dividers */
+  --divider-subtle: rgba(151, 153, 159, 0.18);
+  --border-subtle: rgba(151, 153, 159, 0.12);
+
+  /* Overlay scrim */
+  --overlay-scrim: rgba(0, 0, 0, 0.5);
+  --modal-backdrop: rgba(0, 0, 0, 0.7);
+
+  /* DM sidebar + Friends-page surfaces */
+  --bg-search-input: #35353a;       /* DMSidebar search button rest state */
+  --bg-input-elevated: #2e2f35;     /* Friends pending-list search input */
+  --bg-surface-raised: #3d3e43;     /* DMSidebar search hover + Friends discover-card hover */
+  --bg-pill: #3e4048;               /* UserProfileModal kebab btn / request panel */
+  --bg-card-raised: #393a41;        /* UserProfileModal inner profile card surface */
+  --green-450: #2d7d46;             /* Add Friend / discover-icon accent green */
+  --rail-add-server-green: #3ba55d; /* Server-rail "Add a Server" circle icon green */
+  --rail-discover-blue: #00b0f4;    /* Server-rail "Explore Discoverable Servers" circle icon blue */
+  --green-630: #0d7342;             /* Forum Get-Started completed-step check fill */
+  --op-badge-bg: #cdd5f9;           /* Forum "OP" badge background */
+  --op-badge-text: #525db4;         /* Forum "OP" badge text */
+
+  /* Floating UI */
+  --bg-tooltip: #393a41;            /* Portal Tooltip body + arrow */
+  --modal-shadow: rgba(0, 0, 0, 0.6);  /* Drop shadow for floating modals (NitroModal shell) */
+  --shadow-drag-overlay: 0 12px 24px rgba(0, 0, 0, 0.4);  /* Floating drag preview (server-rail DnD overlay) */
+
+  /* Nitro surfaces */
+  --nitro-bg: #0d0d12;              /* NitroView page background + hero/closing letterbox base */
+  --nitro-cta-hover: #e6e6ea;       /* NitroView hero/closing white-CTA hover */
+
+  /* Nitro / accent gradients */
+  --gradient-nitro: linear-gradient(135deg, #7b52c8 0%, #e84393 50%, #f4a51e 100%);
+  --gradient-nitro-btn: linear-gradient(135deg, #7289da 0%, #e84393 100%);
+  --color-pink-500: #e84393;
+  /* Boost timeline / stepper pink (Stickers boost ladder dots + connector). */
+  --boost-pink: #ff73fa;
+  /* Upload-a-file dialog (Stickers): lighter surface + slightly darker fields. */
+  --bg-upload-modal: #393a41;
+  --bg-upload-field: #35353c;
+
+  /* Avatar picker GIF-cell placeholder gradients */
+  --gradient-gif-cell-1: linear-gradient(135deg, #3a4060 0%, #2a3050 100%);
+  --gradient-gif-cell-2: linear-gradient(135deg, #4a3040 0%, #2f3a50 100%);
+  --gradient-gif-cell-3: linear-gradient(135deg, #3a4a38 0%, #2a3540 100%);
+  --gradient-gif-cell-4: linear-gradient(135deg, #40303a 0%, #3a3050 100%);
+
+  /* Font */
+  --font-sans: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: Consolas, "Lucida Console", monospace;
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.375;
+  color: var(--text-normal);
+  background-color: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  padding: 0;
+  max-width: none;
+  margin: 0;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+input, textarea { font-family: var(--font-sans); }
+
+ul, ol { list-style: none; }
+
+/* ─── Tooltip (CSS-only, opt-in via data-tooltip) ────────────────────────────── */
+[data-tooltip] { position: relative; }
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #393a41;
+  color: var(--header-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 6px 9px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  white-space: nowrap;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.24);
+}
+[data-tooltip]:hover::before {
+  content: "";
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-bottom-color: #393a41;
+  z-index: 1001;
+  pointer-events: none;
+}
+/* Right-anchored variant — for buttons sitting near the right edge of the viewport */
+[data-tooltip][data-tooltip-align="right"]:hover::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+/* Top-positioned variant — tooltip floats above the element, arrow points down.
+   Arrow is a rotated 10x10 square sharing the tooltip's background + 1px outline.
+   Its center sits exactly on the tooltip's bottom edge so the top half hides
+   behind the tooltip body (covering the bottom border seam) and only the two
+   bottom diamond edges remain visible, forming a speech-bubble tail. */
+[data-tooltip][data-tooltip-position="top"]:hover::after {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+[data-tooltip][data-tooltip-position="top"]:hover::before {
+  top: auto;
+  bottom: calc(100% + 3px);
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top-color: transparent;
+  border-left-color: transparent;
+  background: #393a41;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-floating); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #1a1b1e; }
+
+/* ─── Visual Density (UI density / chat display / message-group gap) ────── */
+:root {
+  /* Default message-group gap; overridden inline by DensityProvider. */
+  --message-group-gap: 16px;
+}
+
+html[data-density="compact"] {
+  --density-channel-item-height: 28px;
+  --density-channel-category-pt: 8px;
+  --density-dm-nav-item-height: 32px;
+  --density-dm-item-height: 36px;
+  --density-member-item-height: 36px;
+  --density-rail-item-height: 48px;
+  --density-settings-nav-py: 5px;
+}
+
+html[data-density="default"] {
+  --density-channel-item-height: 34px;
+  --density-channel-category-pt: 16px;
+  --density-dm-nav-item-height: 38px;
+  --density-dm-item-height: 42px;
+  --density-member-item-height: 42px;
+  --density-rail-item-height: 56px;
+  --density-settings-nav-py: 8px;
+}
+
+html[data-density="spacious"] {
+  --density-channel-item-height: 42px;
+  --density-channel-category-pt: 24px;
+  --density-dm-nav-item-height: 46px;
+  --density-dm-item-height: 50px;
+  --density-member-item-height: 52px;
+  --density-rail-item-height: 64px;
+  --density-settings-nav-py: 12px;
+}
+
+/* Shared "jump to a message" highlight. Applied to the channel-feed row
+ * (id="msg-<id>") by lib/jumpToMessage.ts for every jump path (reply-chain,
+ * pinned-message Jump, Mod View Server-Activity Jump). Global (not a CSS
+ * Module) because the helper toggles it on a DOM node owned by another
+ * component — the one justified cross-component animation class. */
+@keyframes messageJumpFlash {
+  0%,
+  30% {
+    background-color: var(--message-jump-flash);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.message-jump-flash {
+  animation: messageJumpFlash 1.6s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message-jump-flash {
+    animation: none;
+    background-color: var(--message-jump-flash);
+  }
+}
+
+/* ─── Accessibility — global presentation hooks ────────────────────────────────
+   Defaults; DensityProvider overrides the var / data-attribute on <html>.
+   Saturation desaturates the UI theme TOKENS in JS (DensityProvider) so user
+   content (images/videos/avatars + inline role colours) is never touched.
+   `--app-saturation` only feeds the role-colour desaturation below. */
+:root {
+  --chat-font-size: 16px;   /* Accessibility › Text size in chat */
+  --app-saturation: 100%;   /* Accessibility › Saturation (role-colour gate) */
+}
+
+/* Role Colours — username surfaces carry their role colour as the `--role-color`
+   custom property plus the global `rc-name` class (set in JS only when a colour
+   exists). Presentation is decided here by the Role Colours + Display Name Styles
+   settings, so every name surface (message list, member list, inbox, previews)
+   behaves identically without per-module duplication:
+     • In names      → colour the name text  (default; requires name styles on)
+     • Next to names  → name stays default, a colour dot precedes it
+     • Don't show     → no colour at all
+   This is a deliberate cross-cutting global class (like the data-attr theming
+   above); component-specific styling still lives in CSS Modules. */
+html[data-role-colours="names"][data-display-name-styles="1"] .rc-name {
+  color: var(--role-color);
+}
+html[data-role-colours="everywhere"] .rc-name::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--role-color);
+  vertical-align: baseline;
+}
+
+/* "Apply saturation to custom colours" — when ON, role colours follow the
+   Saturation setting (a filter on just the name text / dot, so the colour
+   desaturates while avatars and images stay full). When OFF, role colours keep
+   full saturation regardless of the Saturation slider. */
+html[data-saturation-custom="1"] .rc-name {
+  filter: saturate(var(--app-saturation, 100%));
+}
+
+/* High Contrast Mode — override the shared theme tokens so the boost cascades
+   app-wide (brighter text, stronger dividers/borders). */
+html[data-high-contrast="1"] {
+  --text-normal: #ffffff;
+  --header-primary: #ffffff;
+  --header-secondary: #ffffff;
+  /* Muted/description text loses its grey and reads near-white. */
+  --text-muted: #f5f6f8;
+  --interactive-normal: #ffffff;
+  --interactive-hover: #ffffff;
+  --interactive-active: #ffffff;
+  --channels-default: #ffffff;
+  --divider: rgba(255, 255, 255, 0.6);
+  --app-frame-border: rgba(255, 255, 255, 0.6);
+  --background-modifier-accent: rgba(255, 255, 255, 0.5);
+  --input-border: rgba(255, 255, 255, 0.55);
+  --checkbox-border: rgba(255, 255, 255, 0.85);
+  /* High-contrast surface outline. Only defined in this mode, so component
+     modules can write `outline: var(--hc-outline, none)` and get a crisp white
+     box ONLY when high contrast is on — with no layout shift (outline, not
+     border) and no effect otherwise. */
+  --hc-outline: 1px solid rgba(255, 255, 255, 0.5);
+  /* Inset variant for full-bleed surfaces (e.g. the settings modal) whose edges
+     touch the viewport — an `outline` there sits on the screen edge and is
+     invisible, but an inset box-shadow paints 1px inside, so it always shows.
+     Use as an extra box-shadow layer: `box-shadow: <base>, var(--hc-inset, 0 0 transparent)`. */
+  --hc-inset: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  /* Divider colour for internal separators that are invisible / faint normally
+     (sidebar↔content, header↔body). Use `solid var(--hc-divider, <normal>)` so
+     the line turns white ONLY in high contrast. */
+  --hc-divider: rgba(255, 255, 255, 0.5);
+}
+
+/* Structural surfaces (panels, cards, sidebars, the chat column, composer,
+   search bars, toggles, dropdowns) opt into the white box from their own CSS
+   modules via `var(--hc-outline, none)`. We deliberately do NOT blanket-outline
+   raw `input`/`textarea`/`button` elements — Discord borders the visible
+   CONTAINER (e.g. the search-bar wrapper), not the transparent input inside it,
+   and not every nav row or icon button. */

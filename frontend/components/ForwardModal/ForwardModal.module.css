@@ -1,0 +1,352 @@
+/* ── Dimmed page overlay ──────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* ── Modal card ───────────────────────────────────────────────────────── */
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  max-height: min(800px, calc(100vh - 32px));
+  padding-top: 8px;
+  padding-bottom: 16px;
+  background-color: var(--modal-background, #2b2d31);
+  color: var(--text-normal, #dbdee1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+  font-family: var(--font-sans, "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif);
+}
+
+/* ── Header (title + close + subtitle) ────────────────────────────────── */
+.header {
+  flex-shrink: 0;
+  padding: 16px 24px 8px;
+}
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.title {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--header-primary, #fff);
+}
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-top: -8px;
+  margin-right: -8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--interactive-normal, #b5bac1);
+  cursor: pointer;
+}
+.closeBtn:hover {
+  color: var(--interactive-hover, #dbdee1);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-muted, #b5bac1);
+}
+
+/* ── Search input row ─────────────────────────────────────────────────── */
+.searchWrap {
+  flex-shrink: 0;
+  padding: 16px 24px 0;
+}
+.searchInput {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 12px;
+  background-color: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(78, 80, 88, 0.4);
+  border-radius: 8px;
+}
+.searchInput:focus-within {
+  border-color: var(--accent-blue, #5865f2);
+}
+.searchIcon {
+  color: var(--interactive-normal, #b5bac1);
+  flex-shrink: 0;
+}
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-normal, #dbdee1);
+  font-size: 14px;
+  font-family: inherit;
+}
+.input::placeholder {
+  color: var(--text-muted, #87898c);
+}
+
+/* ── Scrollable destination list ──────────────────────────────────────── */
+.list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 80px;
+  max-height: 360px;
+  padding: 12px 16px 8px 24px;
+}
+.list::-webkit-scrollbar {
+  width: 8px;
+}
+.list::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.32);
+  border-radius: 4px;
+}
+
+/* ── Destination row ──────────────────────────────────────────────────── */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 8px;
+  margin: 0 -8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.row:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+.rowLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.guildIconWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--background-tertiary, #1e1f22);
+  color: var(--header-primary, #fff);
+}
+.guildIconImage {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.typeBadge {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--modal-background, #2b2d31);
+  color: var(--interactive-normal, #b5bac1);
+  box-shadow: 0 0 0 2px var(--modal-background, #2b2d31);
+}
+.rowText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.rowName {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--header-primary, #fff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.currentTag {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted, #87898c);
+}
+.rowSub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted, #87898c);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Selection checkbox ───────────────────────────────────────────────── */
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(151, 151, 159, 0.64);
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.08);
+  color: var(--text-normal, #dbdee1);
+  flex-shrink: 0;
+}
+.checkDot {
+  display: block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: rgba(151, 151, 159, 0.5);
+}
+.checkSelected {
+  background-color: var(--accent-blue, #5865f2);
+  border-color: var(--accent-blue, #5865f2);
+  color: #fff;
+}
+
+/* ── Source-message preview row (above composer) ──────────────────────── */
+.previewDivider {
+  flex-shrink: 0;
+  padding: 16px 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.previewAttachments {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-left: 16px;
+}
+.previewBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text-muted, #b5bac1);
+}
+.previewIcon {
+  color: var(--text-muted, #b5bac1);
+}
+.previewThumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.previewThumbImg {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.previewText {
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-normal, #dbdee1);
+  background-color: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(151, 151, 159, 0.2);
+  border-radius: 8px;
+  max-height: 88px;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* ── Composer row (textarea + Send) ───────────────────────────────────── */
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 16px 24px 0;
+}
+.noteBox {
+  flex: 1 1 60%;
+  min-height: 40px;
+  background-color: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(151, 151, 159, 0.2);
+  border-radius: 8px;
+  padding: 9px 16px;
+}
+.noteInput {
+  width: 100%;
+  min-height: 22px;
+  max-height: 88px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-normal, #dbdee1);
+}
+.noteInput::placeholder {
+  color: var(--text-muted, #87898c);
+}
+
+/* ── Send button ──────────────────────────────────────────────────────── */
+.sendBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 100px;
+  height: 40px;
+  padding: 7px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background-color: var(--accent-blue, #5865f2);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+  justify-content: center;
+}
+.sendBtn:hover:not(:disabled) {
+  background-color: var(--accent-blue-hover, #4752c4);
+}
+.sendBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

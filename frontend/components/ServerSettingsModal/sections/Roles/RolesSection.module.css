@@ -1,0 +1,31 @@
+/* List landing sizes to its capped content (so the shell's close/ESC column
+ * trails it with empty space to the right, like Discord). Only the edit view
+ * grows to fill the region edge-to-edge (rail + detail). */
+.root {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.rootEdit {
+  flex: 1;
+}
+
+/* List landing scrolls within its own padding; the edit view (rail + detail)
+ * fills the area edge-to-edge and manages its own padding. */
+.listWrap {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* 60px top aligns the list with the nav sidebar's first row + the close/ESC
+   * column (both at 60px). */
+  padding: 60px 40px 40px;
+  box-sizing: border-box;
+}
+
+.message {
+  padding: 60px 40px;
+  font-size: 14px;
+  color: var(--text-muted);
+}

@@ -1,0 +1,69 @@
+# Git
+.git
+.gitignore
+.github
+
+# Development files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Backend
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+.env
+
+# Runtime user uploads — ship with an EMPTY uploads dir (the VOLUME + the app's
+# startup mkdir create it). Never bake local/dev uploads into the image.
+backend/uploads/
+**/backend/uploads/
+# Without the `**/` prefix, dockerignore matches `.venv` only at the build
+# context root. The host's `backend/.venv/` was leaking in and clobbering
+# the freshly-created Linux venv inside the backend-build stage (host venv
+# has macOS arm64 binaries + absolute symlinks into `/Users/...`).
+.venv/
+**/.venv/
+env/
+**/env/
+venv/
+**/venv/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+

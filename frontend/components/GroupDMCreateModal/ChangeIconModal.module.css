@@ -1,0 +1,110 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1100;
+}
+.modal {
+  width: 540px;
+  max-width: 90vw;
+  border-radius: 8px;
+  background-color: var(--bg-secondary, #2b2d31);
+  color: var(--text-normal);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 8px;
+}
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--header-primary);
+}
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.closeBtn:hover { color: var(--interactive-hover); }
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 8px 16px 24px;
+}
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  height: 200px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--bg-floating, #1e1f22);
+  color: var(--header-primary);
+  cursor: pointer;
+  overflow: hidden;
+}
+.card:hover { background-color: rgba(255, 255, 255, 0.04); }
+.uploadIcon { color: var(--interactive-normal); }
+.cardLabel { font-size: 16px; font-weight: 600; }
+
+.gifCard { padding: 0; }
+.cardDisabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.gifGrid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.gifTile {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gifLabel {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.gifBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.15);
+}

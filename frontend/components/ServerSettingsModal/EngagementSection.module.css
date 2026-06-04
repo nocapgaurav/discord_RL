@@ -1,0 +1,133 @@
+/* ════════════ EngagementSection-specific styles ════════════
+   The shared bits (.main, .mainColumn, .sectionHeading, .sectionDesc,
+   .divider) come from ServerSettingsModal.module.css. The combobox lives
+   in the shared `Select` atom. Anything below is unique to the Engagement
+   page layout. */
+
+/* ── A logically-grouped block (System Messages, Activity Feed, etc) ── */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sectionTitle {
+  margin: 0;
+  color: var(--white);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.sectionHelper {
+  margin: -12px 0 0;
+  color: var(--text-normal);
+  font-size: 14px;
+  line-height: 18px;
+}
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── A single "label on the left / toggle on the right" row ── */
+.toggleRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+.toggleRowLabel {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+/* ── "Label + helper text" stacked block, paired with a Select on the right ── */
+.pickerRow {
+  display: grid;
+  grid-template-columns: 1fr 267px;
+  align-items: start;
+  gap: 24px;
+}
+.pickerRowLabels {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pickerRowLabel {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.pickerRowHelper {
+  color: var(--interactive-normal);
+  font-size: 14px;
+  line-height: 18px;
+}
+.pickerControl {
+  width: 100%;
+}
+
+/* ── Default Notification Settings: radio group ── */
+.radioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 0 4px;
+}
+.radioOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.radioLabel {
+  color: var(--text-normal);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+}
+.notifHelper {
+  margin: 0;
+  color: var(--interactive-normal);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ── Inactive Channel + Inactive Timeout (two-column row) ── */
+.twoColGrid {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+.twoColCell {
+  flex: 1 1 50%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.twoColLabel {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.twoColHelper {
+  margin: 0;
+  color: var(--interactive-normal);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+/* ── Server Widget descriptive paragraph below the toggle ── */
+.widgetNote {
+  margin: 0;
+  color: var(--interactive-normal);
+  font-size: 14px;
+  line-height: 18px;
+}

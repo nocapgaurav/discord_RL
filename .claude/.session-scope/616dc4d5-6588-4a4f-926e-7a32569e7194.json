@@ -1,0 +1,20 @@
+{
+  "session_id": "616dc4d5-6588-4a4f-926e-7a32569e7194",
+  "started_at": "2026-05-28T14:26:52.312Z",
+  "last_touched": "2026-05-29T16:42:41.521Z",
+  "files": [
+    "backend/app/api/_serialize.py",
+    "backend/app/api/messages.py",
+    "frontend/components/MessageItem/MessageItem.module.css",
+    "frontend/components/MessageItem/MessageItem.tsx",
+    "frontend/components/MessageList/MessageList.module.css",
+    "frontend/components/MessageList/MessageList.tsx",
+    "frontend/components/ReportMessageModal/ReportMessageModal.module.css",
+    "frontend/components/ReportMessageModal/ReportMessageModal.tsx",
+    "frontend/components/ReportMessageModal/index.ts",
+    "frontend/components/ServerChannelSidebar/ContextMenu.module.css",
+    "frontend/components/ServerChannelSidebar/ContextMenu.tsx",
+    "frontend/components/icons/index.tsx",
+    "frontend/lib/unread.ts"
+  ]
+}

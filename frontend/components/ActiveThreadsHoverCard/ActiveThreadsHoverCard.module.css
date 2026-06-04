@@ -1,0 +1,110 @@
+/* ── Active-threads hover card — floats right of the hovered channel row ── */
+.card {
+  position: fixed;
+  z-index: 200;
+  width: 260px;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: var(--bg-floating, var(--menu-bg));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.24),
+    0 0 0 1px rgba(0, 0, 0, 0.2);
+  color: var(--interactive-normal);
+  font-family: var(--font-sans);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  /* Don't intercept clicks on whatever is behind us at the edges. */
+  pointer-events: auto;
+}
+
+.header {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--header-secondary);
+  padding: 0 4px;
+  margin-bottom: 2px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row {
+  display: block;
+}
+.rowLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--interactive-normal);
+}
+.rowLink:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--interactive-hover);
+}
+
+.avatarWrap {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-normal);
+}
+.dot {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1;
+}
+.time {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.seeAll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 6px;
+  margin-top: 4px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--interactive-normal);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.seeAll:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--interactive-hover);
+}
+.seeAllIcon {
+  flex-shrink: 0;
+  color: var(--interactive-normal);
+}

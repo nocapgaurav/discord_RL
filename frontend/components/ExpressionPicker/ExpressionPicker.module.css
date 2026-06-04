@@ -1,0 +1,732 @@
+.picker {
+  position: fixed;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  width: 498px;
+  height: 486px;
+  padding-top: 16px;
+  background-color: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+}
+
+/* ---- tab nav ---- */
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 0 16px 12px;
+}
+.tab {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--interactive-normal);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 14px;
+  cursor: pointer;
+}
+.tab:hover {
+  color: var(--interactive-hover);
+}
+.tabActive {
+  background-color: var(--bg-modifier-selected);
+  color: var(--text-normal);
+}
+
+/* ---- body / panel ---- */
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.searchRow {
+  position: relative;
+  padding: 16px 16px 12px;
+  flex-shrink: 0;
+}
+.search {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  background-color: var(--bg-tertiary);
+  color: var(--text-normal);
+  font-size: 16px;
+  outline: none;
+}
+.search:focus {
+  border-color: var(--text-link);
+}
+.search::placeholder {
+  color: var(--text-muted);
+}
+.searchIcon {
+  position: absolute;
+  right: 28px;
+  top: 28px;
+  color: var(--interactive-normal);
+  pointer-events: none;
+}
+
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 12px 12px;
+}
+.scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+}
+
+.catLabel {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 4px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--header-secondary);
+  background-color: var(--bg-secondary);
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ---- emoji: search chrome + rail + grid + footer ---- */
+.emojiSearchRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 16px 16px 12px;
+}
+.searchInputWrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.emojiSearchIcon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--interactive-normal);
+  pointer-events: none;
+}
+.emojiSearch {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 34px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  background-color: var(--bg-tertiary);
+  color: var(--text-normal);
+  font-size: 16px;
+  outline: none;
+}
+.emojiSearch:focus {
+  border-color: var(--text-link);
+}
+.emojiSearch::placeholder {
+  color: var(--text-muted);
+}
+.emojiClap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.addEmojiBtn {
+  height: 32px;
+  padding: 0 12px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--bg-modifier-selected);
+  color: var(--text-normal);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.addEmojiBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.emojiBody {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.emojiRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 48px;
+  flex-shrink: 0;
+  padding: 8px 0;
+  overflow-y: auto;
+  background-color: var(--bg-tertiary);
+}
+.emojiRail::-webkit-scrollbar {
+  width: 0;
+}
+.emojiRailIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.emojiRailIcon:hover {
+  background-color: var(--bg-modifier-hover);
+}
+.emojiMain {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.catLabelBtn {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 4px 6px;
+  border: 0;
+  background-color: var(--bg-secondary);
+  color: var(--header-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.catChevron {
+  color: var(--interactive-normal);
+  transition: transform 0.15s ease;
+}
+.catChevronUp {
+  transform: rotate(-90deg);
+}
+
+.emojiFooter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  flex-shrink: 0;
+  padding: 0 16px;
+  background-color: var(--bg-tertiary);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.emojiFooterCode {
+  color: var(--header-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.emojiGrid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 2px;
+}
+.emojiBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+.emojiBtn:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+/* ---- kaomoji grid ---- */
+.kaomojiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.kaomojiBtn {
+  height: 40px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--bg-tertiary);
+  color: var(--text-normal);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.kaomojiBtn:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+/* ---- stickers: rail + grid + footer ---- */
+.stickerBody {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.stickerRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 48px;
+  flex-shrink: 0;
+  padding: 8px 0;
+  overflow-y: auto;
+  background-color: var(--bg-tertiary);
+}
+.stickerRail::-webkit-scrollbar {
+  width: 0;
+}
+.railIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.railIcon:hover {
+  background-color: var(--bg-modifier-hover);
+}
+.stickerMain {
+  position: relative; /* anchors the .nitroUpsell overlay on locked-click */
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.packHeader {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 4px 6px;
+  border: 0;
+  background-color: var(--bg-secondary);
+  color: var(--header-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.packHeaderIcon {
+  flex-shrink: 0;
+}
+.packHeaderName {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.packChevron {
+  flex-shrink: 0;
+  color: var(--interactive-normal);
+  transition: transform 0.15s ease;
+}
+.packChevronUp {
+  transform: rotate(-90deg);
+}
+
+.stickerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  gap: 12px;
+  padding: 4px 0 8px;
+}
+.stickerBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.stickerBtn:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+.stickerFooter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  flex-shrink: 0;
+  padding: 0 16px;
+  background-color: var(--bg-tertiary);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.stickerFooterMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.stickerFooterName {
+  color: var(--header-primary);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stickerFooterPack {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ── Server-emoji / server-sticker shared chrome ──────────────────────────
+   The picker groups custom emojis + stickers by source guild. The active
+   guild renders normally; every other guild renders with the lock badge in
+   its rail icon and (for emojis) a Get-Nitro banner under its grid. Sticker
+   non-active guilds open the full-panel `nitroUpsell` overlay on click. */
+
+/* Wrapping square + small lock corner badge for a rail guild-icon. */
+.emojiRailGuild,
+.stickerRailGuild {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+.emojiRailGuildImg {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.emojiRailLock,
+.stickerRailLock {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--bg-secondary);
+  color: var(--interactive-normal);
+  box-shadow: 0 0 0 1px var(--bg-tertiary);
+}
+
+/* Slim horizontal hairline between server icons and the unicode / pack rail. */
+.emojiRailDivider {
+  display: block;
+  width: 32px;
+  height: 1px;
+  margin: 6px 0;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Section-header glyph + label (used in both emoji and sticker headers). */
+.serverHeaderLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--header-primary);
+}
+.serverHeaderIcon {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Locked-cell affordance — emojis stay legible but dimmed and not-allowed. */
+.emojiBtnLocked,
+.emojiBtnLocked:hover {
+  cursor: not-allowed;
+  background: none;
+  opacity: 0.55;
+}
+.stickerBtnLocked {
+  cursor: pointer; /* the click intentionally opens the upsell overlay */
+  opacity: 0.7;
+  filter: grayscale(0.65);
+}
+.stickerBtnLocked:hover {
+  opacity: 0.9;
+}
+
+.serverEmojiWrapLocked {
+  position: relative;
+  /* The Nitro banner sits inside this wrap as a regular block element to
+     avoid overlapping the grid. The cells above are pre-dimmed via
+     `.emojiBtnLocked`, so no overlay is needed. */
+}
+
+.customEmojiImg,
+.serverStickerImg,
+.emojiFooterCustomImg,
+.serverStickerFooterImg {
+  object-fit: contain;
+}
+
+/* "Get Nitro" inline banner for locked emoji sections (matches Discord). */
+.nitroBanner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 4px 12px;
+  padding: 10px 12px;
+  background: linear-gradient(
+    90deg,
+    rgba(133, 71, 198, 0.32),
+    rgba(184, 69, 193, 0.32),
+    rgba(171, 93, 138, 0.32)
+  );
+  border-radius: 8px;
+  color: var(--white);
+  font-size: 13px;
+  line-height: 16px;
+}
+.nitroBannerLock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.32);
+  color: var(--white);
+}
+.nitroBannerText {
+  flex: 1;
+  min-width: 0;
+  color: var(--white);
+}
+.nitroBannerBtn {
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--white);
+  color: #1a1a1a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nitroBannerBtn:disabled {
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+/* Footer meta column when the focused emoji has a source guild. */
+.emojiFooterMeta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.emojiFooterPack {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.emojiFooterGuildIcon,
+.stickerFooterGuildIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.emojiFooterGuildIcon :global(img),
+.stickerFooterGuildIcon :global(img) {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Full-panel Nitro upsell overlay for locked server stickers (image #59). */
+.nitroUpsell {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  background-color: var(--bg-tertiary);
+  opacity: 0.98;
+  text-align: center;
+}
+.nitroUpsellClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.nitroUpsellClose:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--interactive-hover);
+}
+.nitroUpsellArt {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-500), #9b59b6);
+  color: var(--white);
+}
+.nitroUpsellTitle {
+  margin-bottom: 8px;
+  max-width: 360px;
+  color: var(--white);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.nitroUpsellSubtitle {
+  margin-bottom: 24px;
+  max-width: 400px;
+  color: var(--interactive-normal);
+  font-size: 16px;
+  line-height: 20px;
+}
+.nitroUpsellBtn {
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--white);
+  color: #1a1a1a;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.nitroUpsellBtn:disabled {
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+/* ---- gif grid ---- */
+.gifGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding-top: 4px;
+}
+.gifTile {
+  position: relative;
+  display: block;
+  height: 110px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  background-color: var(--bg-tertiary);
+  cursor: pointer;
+}
+.gifMedia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gifTile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
+}
+.gifLabel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}

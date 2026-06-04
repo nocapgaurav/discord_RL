@@ -1,0 +1,15 @@
+.popover {
+  position: fixed;
+  /* above the fullscreen settings overlay (z-index 1200) */
+  z-index: 1300;
+  max-height: min(520px, calc(100vh - 24px));
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  background-color: var(--menu-bg);
+  border: 1px solid var(--app-frame-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-menu);
+  overflow-x: hidden;
+  overflow-y: auto;
+}

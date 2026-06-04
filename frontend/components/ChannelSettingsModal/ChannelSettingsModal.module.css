@@ -1,0 +1,161 @@
+/* ════════════ Channel Settings — nav + content (chrome lives in SettingsModalShell) ════════════
+   Mirrors the ServerSettingsModal visual shell: 31/69 sidebar split, right-
+   aligned nav rail against the centre divide, same nav typography. Channel-
+   specific bits (hash/voice icon + "TEXT CHANNELS" group label header) stay
+   intact in the nav-header region. */
+
+/* ── Left sidebar region (nav hugs the centre line) ─────────────── */
+.sidebarRegion {
+  flex: 31 1 0;
+  display: flex;
+  justify-content: flex-end;
+  background-color: var(--bg-secondary);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.sidebarRegion::-webkit-scrollbar { width: 0; }
+
+.nav {
+  width: 264px;
+  flex-shrink: 0;
+  padding: 60px 6px 60px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Nav header (channel icon + name + "TEXT/VOICE CHANNELS" group) ── */
+.navHeader {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0 10px 6px;
+  flex-wrap: wrap;
+}
+.navHeaderIcon {
+  align-self: center;
+  color: var(--channels-default);
+  flex-shrink: 0;
+}
+.navHeaderChannel {
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.navHeaderGroup {
+  color: var(--channels-default);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.24px;
+}
+
+/* ── Nav rows + dividers (1:1 with ServerSettings) ─────────────── */
+.navItem,
+.navItemDanger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-shrink: 0;
+  margin-bottom: 2px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--interactive-normal);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-align: left;
+  cursor: pointer;
+}
+.navItem:hover:not(:disabled) {
+  background-color: var(--bg-modifier-hover);
+  color: var(--text-normal);
+}
+.navItemActive,
+.navItemActive:hover {
+  background-color: var(--nav-item-active-bg);
+  color: var(--white);
+}
+
+.navItemDanger {
+  /* Softer salmon-red label + trash icon (icon inherits currentColor). */
+  color: var(--button-danger-text);
+}
+.navItemDanger:hover {
+  background-color: var(--button-danger-hover-bg);
+  color: var(--button-danger-text);
+}
+.navItemLabel {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.navItemTrailing {
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.navDivider {
+  flex-shrink: 0;
+  height: 1px;
+  margin: 8px 10px;
+  background-color: var(--app-frame-border);
+}
+
+/* Breathing room below the last item so it isn't flush against the bottom. */
+.navBottomSpacer {
+  flex-shrink: 0;
+  height: 96px;
+}
+
+/* ── Right content column ───────────────────────────────────────── */
+.contentInner {
+  max-width: 740px;
+  padding: 60px 40px 80px 40px;
+  /* Flex column so individual section components (e.g. IntegrationsContent)
+     can push their bottom-of-pane elements (the illustration) to the very
+     bottom via `margin-top: auto`. Other sections render normally — they
+     just stack inside the column with their natural heights. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  align-self: stretch;
+}
+
+/* Screen-reader-only label for the active section. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Dirty-state shake (applied to the inner modal element via the
+   SettingsModalShell `modalClassName` prop) ─────────────────────── */
+.shake {
+  animation: modalShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes modalShake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-8px); }
+  40%, 60% { transform: translateX(8px); }
+}

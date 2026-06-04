@@ -1,0 +1,199 @@
+/* ── User panel (shared by DM + server sidebars) ──────────────────────────
+   TOON .s1: padding 12px, gap 8px, min-height 44px, border-radius 7px, bg
+   matches the project's --bg-primary token. */
+.userPanel {
+  min-height: 56px;
+  background-color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  gap: 8px;
+  border-radius: 7px;
+  flex-shrink: 0;
+  /* High Contrast Mode — white box around the bottom-left user panel. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+}
+/* Combined click target spanning avatar + name + secondary line.
+   Geometry from the TOON .s1 capture: padding 5px 4px, gap 8px, margin-left
+   -4px so the avatar's left edge sits at the panel's left edge, border-radius
+   4px, hover background rgba(151,151,159,0.16). Clicking anywhere inside
+   opens the mini-profile. */
+.userTrigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+  margin-left: -4px;
+  padding: 5px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.1s;
+}
+.userTrigger:hover,
+.userTrigger:focus-visible {
+  background-color: rgba(151, 151, 159, 0.16);
+}
+.avatarWrap {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.statusDot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-primary);
+}
+/* DND = red disk with a centered horizontal bar cut out (Discord's "do not
+   disturb" mark). The dot's fill color is set inline (statusDotColor), so the
+   cutout is keyed off the data-status attribute rather than a color class. */
+.statusDot[data-status="dnd"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--bg-primary);
+}
+.userInfo {
+  flex: 1;
+  min-width: 0;
+}
+/* Username — TOON .s6: 16px / 500 weight / 18px line-height, pure white. */
+.userName {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--white);
+  margin-top: -1px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Secondary line — TWO stacked lines (presence + @handle). Both share the
+   same 13px row inside a `overflow: hidden` track. Default state shows the
+   presence line at translateY(0) and the handle just below (translateY:100%).
+   On hover, both slide up by 100%: presence exits upward, handle settles
+   into its position. CSS-only — no React state. */
+.userSecondary {
+  position: relative;
+  height: 13px;
+  overflow: hidden;
+}
+.userSecondaryLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.userStatus {
+  color: var(--interactive-normal);
+  transform: translateY(0);
+}
+.userHandle {
+  color: var(--interactive-normal);
+  transform: translateY(100%);
+  opacity: 0;
+}
+.userTrigger:hover .userStatus,
+.userTrigger:focus-visible .userStatus {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+.userTrigger:hover .userHandle,
+.userTrigger:focus-visible .userHandle {
+  transform: translateY(0);
+  opacity: 1;
+}
+/* Right-side controls — TOON .s13 sets gap:8px between the three control
+   groups (mic group, deafen group, settings button). */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Composite Mic/Deafen button: icon-half (.ctrlBtn) + chevron-half (.ctrlChevron)
+   sit flush against each other and share rounded ends. Matches Discord's
+   split-button TOON pattern .s15 + .s18 (and .s19 + .s20). */
+.ctrlGroup {
+  display: flex;
+  align-items: center;
+  margin-right: 1px;
+}
+.ctrlBtn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: color 0.1s, background-color 0.1s;
+}
+.ctrlBtn:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--interactive-hover);
+}
+/* Left half of a split control — rounded only on the left edge. */
+.ctrlBtnLeft {
+  border-radius: 8px 0 0 8px;
+}
+/* Right "chevron" half of a split control — narrower, rounded only on the
+   right edge, with a 1px separator gap. */
+.ctrlChevron {
+  width: 16px;
+  height: 32px;
+  margin-left: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  color: var(--interactive-normal);
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  transition: color 0.1s, background-color 0.1s;
+}
+.ctrlChevron:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--interactive-hover);
+}
+/* Muted state — Discord paints the icon itself red when muted (high-signal
+   "you are muted" cue). The background stays neutral so it doesn't bloom. */
+.ctrlBtnMuted {
+  color: var(--status-dnd);
+  background: none;
+}
+.ctrlBtnMuted:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--status-dnd);
+}
+.ctrlChevronMuted {
+  color: var(--status-dnd);
+  background: none;
+}
+.ctrlChevronMuted:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--status-dnd);
+}

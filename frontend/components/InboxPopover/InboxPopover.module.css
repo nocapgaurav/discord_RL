@@ -1,0 +1,500 @@
+/* Discord-style Inbox popover — anchored under the TopBar inbox button.
+   ┌───────────────────────────────────────┐
+   │ 📥 Inbox            [✓✓] [👤 0]        │  header
+   │ For You │ Unreads │ Mentions           │  tabs (For You disabled)
+   ├───────────────────────────────────────┤
+   │ ⌄ [icon] #channel  ⬤1   [🔔][✓]        │  source header (sticky)
+   │ ┌───────────────────────────────────┐ │
+   │ │  ── March 25, 2026 ──             │ │  message card
+   │ │  avatar  author  time      [Jump] │ │
+   │ │          message content…         │ │
+   │ └───────────────────────────────────┘ │
+   └───────────────────────────────────────┘
+   Pixel values transcribed from the reference TOON; colors mapped to the
+   globals.css token set. */
+
+.popover {
+  position: fixed;
+  z-index: 1100;
+  width: 540px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--settings-section-bg);
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+}
+
+.arrow {
+  position: absolute;
+  top: -7px;
+  right: 16px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid var(--settings-section-bg);
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  flex-shrink: 0;
+}
+.headerIcon {
+  color: var(--header-primary);
+  flex-shrink: 0;
+}
+.headerTitle {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--header-primary);
+}
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.headerBtn,
+.friendReqBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 7px;
+  gap: 4px;
+  border: 1px solid rgba(151, 151, 159, 0.04);
+  border-radius: 8px;
+  background-color: rgba(151, 151, 159, 0.08);
+  color: var(--modal-button-label);
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+.headerBtn:hover,
+.friendReqBtn:hover,
+.headerBtnActive {
+  background-color: rgba(151, 151, 159, 0.16);
+}
+.friendReqCount {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--header-secondary);
+}
+
+/* ── Tabs ───────────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  align-items: stretch;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+.tab {
+  flex: 1;
+  padding: 12px 0 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  transition: color 120ms ease-out;
+}
+.tab:hover {
+  color: var(--interactive-hover);
+}
+.tabActive {
+  color: var(--brand-500);
+  border-bottom-color: var(--brand-500);
+}
+.tabDisabled {
+  color: var(--interactive-normal);
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Mentions filter dropdown ───────────────────────────────────────────── */
+/* Floating rounded panel anchored under the header Filter (sliders) button. */
+.filterPanel {
+  position: absolute;
+  top: 96px;
+  right: 12px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 300px;
+  padding: 8px;
+  background-color: var(--menu-bg, #393b41);
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.36);
+}
+.filterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--header-primary);
+  cursor: pointer;
+}
+.filterRow:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+.filterCheckbox {
+  appearance: none;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-content: center;
+  background-color: var(--bg-tertiary, #1e1f22);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+.filterCheckbox:checked {
+  background-color: var(--brand-500);
+  border-color: var(--brand-500);
+}
+.filterCheckbox:checked::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin-bottom: 2px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ── Body (scroll container) ────────────────────────────────────────────── */
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 16px 16px;
+}
+.stateText {
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 16px;
+  text-align: center;
+}
+.emptyTitle {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary);
+}
+.emptyText {
+  margin: 0;
+  max-width: 260px;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+/* ── Source group ───────────────────────────────────────────────────────── */
+.group {
+  padding-bottom: 16px;
+}
+.groupHeader {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  background-color: var(--settings-section-bg);
+}
+.collapseBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: transparent;
+  border: 0;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  transition: transform 120ms ease-out, color 120ms ease-out;
+}
+.collapseBtn:hover {
+  color: var(--interactive-hover);
+}
+.collapseBtnClosed {
+  transform: rotate(-90deg);
+}
+.groupIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin-right: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: rgba(151, 151, 159, 0.16);
+  color: var(--header-primary);
+}
+.groupTitleWrap {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.groupTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+.groupTitleRow {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.groupGlyph {
+  flex-shrink: 0;
+  margin-right: 2px;
+  color: var(--header-primary);
+}
+.groupName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.groupBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  padding: 0 4px;
+  background-color: var(--badge-red);
+  color: var(--white);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+.groupSubtitle {
+  min-width: 0;
+}
+.groupSubtitleText {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--header-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.groupActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+.groupActionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(151, 151, 159, 0.04);
+  border-radius: 8px;
+  background-color: rgba(151, 151, 159, 0.08);
+  color: var(--modal-button-label);
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+.groupActionBtn:hover {
+  background-color: rgba(151, 151, 159, 0.16);
+}
+
+/* ── Message card ───────────────────────────────────────────────────────── */
+.card {
+  padding: 8px 16px 16px;
+  background-color: var(--bg-card-inbox);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+}
+
+/* Day separator — centered date pill on a faint rule. */
+.daySeparator {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0 8px;
+}
+.daySeparator::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.daySeparatorLabel {
+  position: relative;
+  padding: 2px 8px;
+  background-color: var(--bg-card-inbox);
+  color: var(--text-muted);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 13px;
+}
+
+/* ── Message row ────────────────────────────────────────────────────────── */
+.message {
+  position: relative;
+  padding: 2px 12px 2px 56px;
+  margin-top: 16px;
+}
+.message:first-of-type {
+  margin-top: 4px;
+}
+.message .messageAvatar {
+  position: absolute;
+  top: 2px;
+  left: 0;
+}
+.messageHead {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 22px;
+  line-height: 22px;
+}
+.messageAuthor {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+}
+.messageTime {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.messageBody {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-normal);
+  word-break: break-word;
+  white-space: break-spaces;
+}
+.editedTag {
+  margin-left: 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Reactions row (reuses the same look as the channel feed). */
+.reactions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+.reaction {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 7px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.reaction:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.reactionMe {
+  background-color: var(--brand-500-alpha-15, rgba(88, 101, 242, 0.15));
+  border-color: var(--brand-500);
+}
+.reactionCount {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+.reactionAdd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 0;
+  border-radius: 8px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.reactionAdd:hover {
+  color: var(--interactive-hover);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Jump pill — revealed on row hover, top-right of the message. */
+.jumpButton {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  background-color: var(--settings-section-bg);
+  color: var(--modal-button-label);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.16);
+  transition: opacity 120ms ease-out;
+}
+.message:hover .jumpButton {
+  opacity: 1;
+  pointer-events: auto;
+}
+.jumpButton:hover {
+  color: var(--white);
+}

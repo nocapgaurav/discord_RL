@@ -1,0 +1,137 @@
+/* Member list panel — right-side sidebar in a server channel. Per Discord's
+   TOON paste: 264px wide column on --bg-secondary, sticky section headers
+   ("Online — N" / "Offline — N"), 32px circular avatars with a status dot
+   overlay, name in the member's top-role color, owner crown next to the
+   owner's name, dimmed rows for offline members.
+
+   Tokens come from the project's ash theme in :root (see globals.css). */
+.panel {
+  width: 240px;
+  flex-shrink: 0;
+  background-color: var(--bg-secondary);
+  border-left: 1px solid var(--app-frame-border);
+  overflow-y: auto;
+  padding-bottom: 10px;
+  /* High Contrast Mode — white box around the member panel. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+}
+.panel::-webkit-scrollbar { width: 8px; }
+.panel::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.empty {
+  padding: 20px 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ── Section: "Online — 5" / "Offline — 12" ─────────────────────────────── */
+.section { padding: 0; }
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 4px 4px 16px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--header-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sectionName { flex-shrink: 0; }
+.sectionCount { color: var(--header-secondary); }
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px;
+}
+
+/* ── Member row ─────────────────────────────────────────────────────────── */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1px 8px;
+  margin: 1px 0;
+  max-width: 248px;
+  border-radius: 8px;
+  /* Accessibility › UI Density — member-list row height. */
+  min-height: var(--density-member-item-height, 42px);
+  /* Rows act as buttons (click toggles the profile popout); a slow click must
+     never start a text selection on the member name. */
+  user-select: none;
+}
+.row:hover { background-color: var(--bg-modifier-hover); }
+.rowDimmed { opacity: 0.3; }
+.rowDimmed:hover { opacity: 0.5; }
+
+/* ── Avatar with status-dot overlay ─────────────────────────────────────── */
+.avatarWrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+/* Status dot — 10px circle sitting bottom-right, with a 3px cut-out ring
+   matching the panel bg so it doesn't blur into the avatar. Colors map to
+   the project's existing --status-* tokens. */
+.statusDot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 3px solid var(--bg-secondary);
+}
+.statusOnline { background-color: var(--status-online); }
+.statusIdle { background-color: var(--status-idle); }
+/* DND = red disk with a centered horizontal bar cut out (cutout color matches
+   the panel bg the dot's ring uses). */
+.statusDnd { background-color: var(--status-dnd); }
+.statusDnd::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--bg-secondary);
+}
+.statusOffline { background-color: var(--status-offline); }
+
+/* ── Name + owner crown ─────────────────────────────────────────────────── */
+.nameWrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--interactive-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ownerIcon {
+  flex-shrink: 0;
+  color: var(--yellow-300);
+}
+
+/* Member rows open the user-profile popout on click. */
+.rowClickable { cursor: pointer; }

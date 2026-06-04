@@ -1,0 +1,11 @@
+node_modules/
+frontend/.next/
+frontend/node_modules/
+backend/node_modules/
+backend/data/
+discord-unveiled/
+.env
+*.db
+*.pyc
+__pycache__/
+.venv/

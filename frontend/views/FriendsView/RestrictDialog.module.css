@@ -1,0 +1,238 @@
+/* Shared between BlockDialog + IgnoreDialog — mirror layouts. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.dialog {
+  width: min(440px, 100%);
+  max-width: calc(100vw - 48px);
+  min-height: 220px;
+  max-height: min(720px, calc(100vh - 48px));
+  background-color: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.headerIconWrap {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+}
+.headerBadge {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid var(--bg-secondary);
+}
+.headerBadgeBlock {
+  background-color: var(--red-400);
+  color: var(--white);
+}
+.headerBadgeIgnore {
+  background-color: var(--bg-mod-strong);
+  color: var(--white);
+}
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary, #ffffff);
+  margin: 4px 0 0;
+}
+.subtitle {
+  font-size: 13px;
+  color: var(--header-secondary);
+  margin: 0;
+}
+
+/* ── Bullet list ─────────────────────────────────────────────────────── */
+.bulletList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+}
+.bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--divider, rgba(255, 255, 255, 0.06));
+}
+.bullet:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.bullet:last-child {
+  padding-bottom: 0;
+}
+.bulletIcon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.bulletIconNeutral {
+  background-color: var(--bg-mod-strong);
+  color: var(--white);
+}
+.bulletIconWarn {
+  background-color: var(--bg-mod-strong);
+  color: var(--white);
+}
+.bulletIconInfo {
+  background-color: var(--bg-mod-strong);
+  color: var(--white);
+}
+.bulletBody {
+  min-width: 0;
+  flex: 1;
+}
+.bulletTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--header-primary, #ffffff);
+  line-height: 1.35;
+}
+.bulletDesc {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--header-secondary);
+  line-height: 1.4;
+}
+
+/* ── "Too much? / Not enough?" escape-to-other-action card ───────────── */
+.escapeSection {
+  margin-top: 8px;
+}
+.escapeSectionLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--header-secondary);
+  margin-bottom: 8px;
+}
+.escapeCard {
+  background-color: var(--bg-tertiary);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.escapeCardBody {
+  flex: 1;
+  min-width: 0;
+}
+.escapeCardTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--header-primary, #ffffff);
+}
+.escapeCardDesc {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--header-secondary);
+  line-height: 1.4;
+}
+.escapeCardBtn {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 14px;
+  background-color: var(--bg-mod-strong);
+  color: var(--header-primary, #ffffff);
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.escapeCardBtn:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* ── Disabled "Explore feature guide" link ───────────────────────────── */
+.featureGuideWrap {
+  text-align: center;
+  margin-top: 16px;
+}
+.featureGuideDisabled {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────── */
+.footer {
+  margin-top: 20px;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.cancelBtn,
+.confirmBtn {
+  height: 34px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.cancelBtn {
+  background: transparent;
+  color: var(--header-primary, #ffffff);
+  transition: background-color 0.15s ease;
+}
+.cancelBtn:hover {
+  background-color: var(--bg-modifier-hover);
+}
+.confirmDanger {
+  background-color: var(--red-400);
+  color: var(--white);
+}
+.confirmDanger:hover {
+  background-color: var(--red-500, #c93a3d);
+}
+.confirmPrimary {
+  background-color: var(--brand-500);
+  color: var(--white);
+}
+.confirmPrimary:hover {
+  background-color: var(--brand-560);
+}

@@ -1,0 +1,85 @@
+/* ── Full-width top bar ─────────────────────────────────────────────────── */
+.bar {
+  height: var(--top-bar-height);
+  min-height: var(--top-bar-height);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding-right: 12px;
+  background-color: var(--bg-secondary);
+  user-select: none;
+}
+
+/* Left / right flex sides keep the centre block centred */
+.side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.right {
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ── Centered context badge + name ──────────────────────────────────────── */
+.center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.badge {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background-color: var(--bg-primary);
+  color: var(--header-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  overflow: hidden;
+}
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Right-side actions (Inbox / Help) ──────────────────────────────────── */
+.action {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+.action:hover { color: var(--interactive-hover); }
+.actionActive { color: var(--interactive-active); }
+
+/* Red unread-count badge on the inbox bell — bottom-right, ringed by the bar
+   background so it reads as a notification pill. */
+/* Small red unread dot (no count) on the inbox bell — shown whenever there is
+   at least one unread notification, hidden once everything is acknowledged. */
+.unreadDot {
+  position: absolute;
+  right: -2px;
+  bottom: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red-400);
+  box-shadow: 0 0 0 2px var(--bg-secondary);
+}

@@ -1,0 +1,21 @@
+/* AddEmoji-specific augmentations on top of the shared shell.
+   Most of the dialog reuses `../EditEmojiModal/EditEmojiModal.module.css`. */
+
+/* Clear-X button inside the name input. */
+.clearBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 6px;
+  background-color: var(--bg-modifier-hover);
+  border: none;
+  border-radius: 50%;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.clearBtn:hover {
+  color: var(--white);
+}

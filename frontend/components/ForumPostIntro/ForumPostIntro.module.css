@@ -1,0 +1,27 @@
+/* Forum-post view intro — large bubble icon + 32px title. */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 12px;
+  margin-top: auto;
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-top: 16px;
+  color: var(--interactive-normal, #b5bac1);
+}
+
+.title {
+  margin: 8px 0;
+  color: var(--header-primary, #f2f3f5);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}

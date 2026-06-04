@@ -1,0 +1,45 @@
+/* Generic Discord-styled search input. Pill 40px tall, leading magnifier
+   icon, transparent input. Upstream candidate to rl_components. */
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 4px;
+  height: 40px;
+  background-color: var(--bg-search-input);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  color: var(--text-normal);
+  font-size: 16px;
+  line-height: 20px;
+  box-sizing: border-box;
+}
+
+.iconCell {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: var(--interactive-normal);
+}
+
+.input {
+  flex: 1;
+  height: 38px;
+  min-width: 0;
+  padding: 1px 12px 1px 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text-normal);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: normal;
+}
+
+.input::placeholder {
+  color: var(--input-placeholder);
+}

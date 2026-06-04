@@ -1,0 +1,53 @@
+/* Renderer for a group-DM custom icon at arbitrary size. Three render
+   modes:
+     1. Static image  → `<Image unoptimized>` cover-fit (animated GIFs play
+        natively via the underlying `<img>` element).
+     2. Plain video   → `<video>` cover-fit.
+     3. Video + crop transform encoded as URL fragment → 3-layer scaled
+        stage (mirror of EditImageModal geometry) so the on-screen icon
+        matches the region the user selected under the crop circle. */
+
+.wrap {
+  /* `inline-block` — the wrapper is a `<span>` which defaults to
+     `display: inline`. Inline elements IGNORE width/height (so the inline
+     `style={{ width, height }}` is a no-op) AND can't clip `overflow`,
+     so `border-radius: 50%` won't actually carve the children into a
+     circle. inline-block restores both. */
+  display: inline-block;
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  /* Belt-and-braces: re-clip on Safari, which historically leaks
+     transformed/positioned children past a rounded `overflow: hidden`. */
+  isolation: isolate;
+}
+
+/* Mode 1 + 2: simple full-bleed cover-fit. */
+.simple {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mode 3: scaled stage that reproduces the editor's 320×320 stage at the
+   target avatar size. CROP_SIZE in the editor is 200 — so scale = size / 200.
+   PADDING in the editor is 30 — so the inner video sits at `inset: 30 * scale`
+   inside the scaled stage. The `--scale` and `--inset` CSS vars are set
+   inline from the component so the same .module.css drives every size. */
+.stage {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+  transform: translate(-50%, -50%) scale(var(--gdmi-scale));
+}
+.stageMedia {
+  position: absolute;
+  inset: 30px;
+  object-fit: contain;
+  transform-origin: center;
+}

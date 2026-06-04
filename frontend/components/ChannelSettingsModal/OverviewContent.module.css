@@ -1,0 +1,179 @@
+.root {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  font-family: var(--font-display, var(--font-sans));
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary, #f2f3f5);
+  margin: 0 0 20px 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldRow {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.fieldRowText {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-family: var(--font-display, var(--font-sans));
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary, #b5bac1);
+}
+
+.toggleLabel {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary, #f2f3f5);
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  background: var(--bg-input, #1e1f22);
+  border: 0;
+  border-radius: 4px;
+  color: var(--ink-primary, #dbdee1);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  padding: 10px 12px;
+  outline: none;
+}
+
+.input:focus {
+  outline: 2px solid var(--accent-blue, #5865f2);
+  outline-offset: -2px;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(78, 80, 88, 0.48);
+  margin: 24px 0;
+}
+
+.topicWrap {
+  position: relative;
+  background: var(--bg-input, #1e1f22);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.topicToolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.24);
+}
+
+.topicToolbarBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-secondary, #b5bac1);
+  border-radius: 4px;
+  cursor: default;
+}
+
+.toolbarUnderline {
+  text-decoration: underline;
+}
+
+.toolbarStrike {
+  text-decoration: line-through;
+}
+
+.topic {
+  width: 100%;
+  min-height: 144px;
+  background: transparent;
+  color: var(--ink-primary, #dbdee1);
+  border: 0;
+  resize: vertical;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  padding: 12px 14px 30px 14px;
+  outline: none;
+}
+
+.topic::placeholder {
+  color: var(--text-muted, #6d6f78);
+}
+
+.topicCount {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-muted, #6d6f78);
+  pointer-events: none;
+}
+
+.selectWrap {
+  position: relative;
+}
+
+.select {
+  width: 100%;
+  background: var(--bg-input, #1e1f22);
+  color: var(--ink-primary, #dbdee1);
+  border: 0;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  padding: 10px 36px 10px 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'><path fill='%23b5bac1' d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  outline: none;
+  cursor: pointer;
+}
+
+.select:focus {
+  outline: 2px solid var(--accent-blue, #5865f2);
+  outline-offset: -2px;
+}
+
+.help {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-secondary, #b5bac1);
+}
+
+/* Save bar moved to ./SettingsSaveBar.tsx — reused by Overview + Permissions. */

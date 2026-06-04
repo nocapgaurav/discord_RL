@@ -1,0 +1,418 @@
+.root {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background-color: var(--bg-primary);
+}
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  /* High Contrast Mode — white box around the chat column. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+.header {
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--divider, rgba(0, 0, 0, 0.2));
+  box-shadow: 0 1px 0 var(--channel-header-shadow, rgba(0, 0, 0, 0.2));
+  background-color: var(--bg-primary);
+  z-index: 2;
+}
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.headerAvatarWrap {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+/* Custom group-DM icon (image or video) rendered at 24px round with
+   cover-fit so non-square assets fill the bubble. */
+.headerIconMedia {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.headerName {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary, #ffffff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.headerSub {
+  font-size: 14px;
+  color: var(--header-secondary);
+  margin-left: 8px;
+}
+
+/* "· AKA <real name>" alternate-name label (shown only when a friend nickname
+   is set). Mirrors Discord's nickname-in-DM header: muted dot, bold uppercase
+   "AKA", then the real name in secondary grey. */
+.headerAka {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  min-width: 0;
+}
+.headerAkaDot {
+  color: var(--text-muted, #80848e);
+  font-weight: 700;
+}
+.headerAkaInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.headerAkaLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--header-secondary, #b5bac1);
+}
+.headerAkaName {
+  min-width: 0;
+  font-size: 14px;
+  color: var(--header-secondary, #b5bac1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Right-aligned cluster of action buttons + search input. */
+.headerRight {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.headerAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.headerAction:hover {
+  color: var(--interactive-hover);
+  background-color: var(--bg-modifier-hover);
+}
+.headerActionActive,
+.headerActionActive:hover {
+  color: var(--white);
+  background-color: var(--bg-modifier-selected, var(--bg-modifier-hover));
+}
+.headerActionDisabled,
+.headerActionDisabled:hover {
+  color: var(--interactive-muted);
+  background: none;
+  cursor: not-allowed;
+}
+
+/* Clickable display-name button — same typography as `.headerName` but a
+   hover-able `<button>` that opens the profile modal. */
+.headerNameBtn {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--header-primary, #ffffff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.headerNameBtn:hover { text-decoration: underline; }
+
+/* Vertical divider between action cluster and search input — matches Discord. */
+.headerDivider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--divider, rgba(0, 0, 0, 0.2));
+}
+
+.headerSearchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.headerSearch {
+  width: 144px;
+  height: 24px;
+  padding: 0 22px 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--channel-textarea, rgba(0, 0, 0, 0.15));
+  color: var(--text-normal);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  outline: none;
+}
+.headerSearch::placeholder { color: var(--text-muted); }
+.headerSearch:focus { width: 220px; }
+.headerSearchIcon {
+  position: absolute;
+  right: 6px;
+  pointer-events: none;
+  color: var(--interactive-normal);
+}
+
+/* Header status dot — smaller variant of the All-row dot */
+.statusDot {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-primary);
+  box-sizing: content-box;
+}
+.dotOnline { background-color: var(--status-online); }
+.dotIdle { background-color: var(--status-idle); }
+/* DND = red disk with a centered horizontal bar cut out. */
+.dotDnd { background-color: var(--status-dnd); }
+.dotDnd::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--bg-primary);
+}
+.dotOffline {
+  background-color: transparent;
+  border: 2px solid var(--bg-primary);
+  box-shadow: inset 0 0 0 2.5px var(--status-offline);
+}
+
+/* ── Welcome / intro ──────────────────────────────────────────────────── */
+.welcome {
+  padding: 32px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* Custom group-DM icon (image or video) rendered at 80px round in the
+   chat intro. Cover-fit so non-square assets fill the bubble. */
+.welcomeIconMedia {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.welcomeTitle {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--header-primary, #ffffff);
+  margin: 8px 0 0;
+}
+.welcomeUsername {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--header-primary, #ffffff);
+  margin-top: -4px;
+}
+.welcomeSub {
+  font-size: 16px;
+  color: var(--header-secondary);
+  margin: 0;
+  max-width: 540px;
+}
+
+/* "X sent you a friend request." line shown above the Accept/Ignore actions
+   when the recipient has an incoming friend request pending. */
+.welcomeRequest {
+  font-size: 14px;
+  color: var(--header-secondary);
+  margin: 8px 0 0;
+}
+.welcomeRequest strong {
+  color: var(--header-primary);
+  font-weight: 600;
+}
+
+/* Mutual-servers count + Remove/Add Friend + Block row under the intro copy. */
+.welcomeMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.welcomeMutual {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--header-secondary);
+}
+/* Clickable "N Mutual Servers" — opens the profile modal on its Mutual Servers
+   tab (where each server shows its icon). Button reset, underline on hover. */
+.welcomeMutualBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--header-secondary);
+  cursor: pointer;
+}
+.welcomeMutualBtn:hover {
+  text-decoration: underline;
+  color: var(--header-primary);
+}
+.welcomeMetaDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+}
+.welcomeMetaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--button-secondary-bg, #4e5058);
+  color: var(--white, #ffffff);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.welcomeMetaBtn:hover {
+  background-color: var(--button-secondary-bg-hover, #6d6f78);
+}
+
+/* Blurple primary variant — Add Friend / Accept. Faded + non-interactive when
+   disabled (the "Friend Request Sent" state). */
+.welcomeMetaBtnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--brand-500, #5865f2);
+  color: var(--white, #ffffff);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.welcomeMetaBtnPrimary:hover {
+  background-color: var(--brand-560, #4752c4);
+}
+.welcomeMetaBtnPrimary:disabled {
+  background-color: var(--brand-500, #5865f2);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Danger variant — Report Spam. Translucent red over the dark surface. */
+.welcomeMetaBtnDanger {
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background-color: rgba(242, 63, 67, 0.3);
+  color: var(--button-danger-text, #ffa09b);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.welcomeMetaBtnDanger:hover {
+  background-color: rgba(242, 63, 67, 0.45);
+}
+
+/* ── Blocked composer bar ─────────────────────────────────────────────────
+   Replaces the MessageComposer when the recipient is blocked. */
+.blockedBar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 16px 24px;
+  padding: 0 16px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: var(--channel-textarea, rgba(0, 0, 0, 0.15));
+}
+.blockedBarText {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary, #ffffff);
+}
+.blockedBarBtn {
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--button-secondary-bg, #4e5058);
+  color: var(--white, #ffffff);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.blockedBarBtn:hover {
+  background-color: var(--button-secondary-bg-hover, #6d6f78);
+}
+
+/* ── Not-found / loading state ────────────────────────────────────────── */
+.notFound {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 15px;
+}

@@ -1,0 +1,191 @@
+/* Horizontal scroll-tray sitting inside the composerCard. 24px gap + 20px
+ * top padding match Discord's TOON .s4. */
+.tray {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 24px;
+  padding: 20px 16px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-height: 248px;
+}
+.tray::-webkit-scrollbar { height: 4px; }
+.tray::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thin-thumb, rgba(0, 0, 0, 0.3));
+  border-radius: 2px;
+}
+
+/* ── Card ──────────────────────────────────────────────────────────────────── */
+.card {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 200px;
+  min-width: 200px;
+  padding: 8px;
+  border-radius: 8px;
+  background-color: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+.preview {
+  position: relative;
+  width: 100%;
+  height: 174px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: rgba(151, 151, 159, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.thumb {
+  object-fit: cover;
+}
+.thumb.spoilered {
+  filter: blur(28px);
+}
+.fileGlyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--interactive-normal);
+}
+
+.spoilerBadge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: var(--bg-tertiary);
+  color: var(--header-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* ── Per-card hover toolbar ──────────────────────────────────────────────────── */
+.toolbar {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background-color: var(--bg-floating);
+  box-shadow: 0 2px 8px var(--elevation-low);
+}
+.toolBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  color: var(--interactive-normal);
+  background: none;
+}
+.toolBtn:hover { color: var(--interactive-hover); background-color: var(--bg-modifier-hover); }
+.toolBtnOn { color: var(--text-link); }
+.toolBtnDanger:hover { color: var(--text-danger); }
+
+.caption {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Edit dialog ─────────────────────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: var(--modal-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal {
+  width: 460px;
+  max-width: calc(100vw - 32px);
+  background-color: var(--bg-secondary);
+  border-radius: 4px;
+  box-shadow: 0 8px 16px var(--elevation-low);
+  overflow: hidden;
+}
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+}
+.modalTitle { font-size: 20px; font-weight: 600; color: var(--header-primary); }
+.modalClose {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--interactive-normal); background: none;
+}
+.modalClose:hover { color: var(--interactive-hover); }
+.modalBody { padding: 0 16px 8px; }
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--header-secondary);
+}
+.field,
+.textarea {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 10px;
+  border: none;
+  border-radius: 3px;
+  background-color: var(--input-background);
+  color: var(--text-normal);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  outline: none;
+}
+.textarea { min-height: 72px; resize: vertical; }
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--text-normal);
+  cursor: pointer;
+}
+.checkboxRow input { width: 18px; height: 18px; cursor: pointer; }
+
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px;
+  background-color: var(--bg-tertiary);
+}
+.cancelBtn,
+.saveBtn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.cancelBtn { color: var(--text-normal); background: none; }
+.cancelBtn:hover { text-decoration: underline; }
+.saveBtn { color: var(--white); background-color: var(--brand-500); }
+.saveBtn:hover { background-color: var(--brand-560); }

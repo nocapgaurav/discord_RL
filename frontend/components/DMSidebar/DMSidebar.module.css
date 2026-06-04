@@ -1,0 +1,398 @@
+/* ── DM Sidebar — resizable bg-secondary column ─────────────────────────── */
+.sidebar {
+  position: relative;
+  width: 240px;
+  min-width: 200px;
+  height: 100%;
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  /* High Contrast Mode — white box around the DM sidebar column. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+}
+
+/* Resize handle on the right edge */
+.resizeHandle {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  width: 6px;
+  height: 100%;
+  cursor: ew-resize;
+  z-index: 10;
+  background-color: transparent;
+  transition: background-color 0.15s ease 0.1s;
+}
+.resizeHandle:hover,
+.resizeHandle:active {
+  background-color: var(--brand-500);
+}
+
+/* ── Search / Find bar ──────────────────────────────────────────────────── */
+.searchWrap {
+  height: 48px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 0 var(--divider);
+}
+.searchBtn {
+  width: 100%;
+  height: 32px;
+  background-color: var(--bg-search-input);
+  border: none;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  outline: none;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.17s ease, border-color 0.17s ease;
+}
+.searchBtn:hover { background-color: var(--bg-surface-raised); }
+
+/* ── Nav section (Friends / Shop / Quests) ──────────────────────────────── */
+.navSection {
+  padding: 8px 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--density-dm-nav-item-height, 38px);
+  padding: 0 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--interactive-normal);
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.17s ease, background-color 0.17s ease;
+  text-decoration: none;
+  user-select: none;
+}
+.navItem:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--interactive-hover);
+}
+.navItemActive {
+  background-color: var(--bg-nav-selected);
+  color: var(--interactive-active);
+}
+.navItemActive:hover {
+  background-color: var(--bg-nav-selected);
+  color: var(--interactive-active);
+}
+.navIcon { width: 24px; height: 24px; flex-shrink: 0; }
+.navLabel { flex: 1; min-width: 0; }
+
+/* Disabled (e.g., Nitro/Shop/Quests — pages not yet built) */
+.navItemDisabled {
+  cursor: not-allowed;
+}
+.navItemDisabled:hover {
+  background-color: transparent;
+  color: var(--interactive-normal);
+}
+
+/* "NEW" pill badge shown on the right of a nav item */
+.newBadge {
+  flex-shrink: 0;
+  background: var(--brand-500);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+/* ── Thin divider ───────────────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background-color: var(--divider);
+  margin: 8px 0 0;
+  flex-shrink: 0;
+}
+
+/* ── DM list header ─────────────────────────────────────────────────────── */
+.dmHeader {
+  display: flex;
+  align-items: center;
+  padding: 16px 8px 4px 18px;
+  flex-shrink: 0;
+}
+.dmHeaderLabel {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--header-secondary);
+}
+.dmHeaderAdd {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dmHeaderAdd:hover { color: var(--interactive-hover); }
+
+/* ── DM list scroll area ────────────────────────────────────────────────── */
+.dmList {
+  flex: 1;
+  overflow-y: auto;
+  /* Bottom space reserves room for the user-panel overlay (rendered at
+     AppView level, absolutely positioned 8px above the bottom). */
+  padding: 0 8px 72px;
+  min-height: 0;
+}
+.dmList::-webkit-scrollbar { width: 4px; }
+.dmList::-webkit-scrollbar-thumb { background: var(--scrollbar-thin-thumb); border-radius: 2px; }
+
+/* ── DM friends list ────────────────────────────────────────────────────── */
+.dmFriendList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.dmFriendRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--density-dm-item-height, 42px);
+  padding: 0 8px;
+  border-radius: 4px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+/* Left-edge unread pill — mirrors the server-rail pill (ServerRail.module.css):
+   white notch on the far-left that grows on hover and reads "full" when the row
+   is the active conversation. Idle + read rows show nothing. */
+.dmRowPill {
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--header-primary);
+  transition: height 0.15s ease;
+}
+.dmFriendRow:hover .dmRowPill {
+  height: 20px;
+}
+.dmRowUnread .dmRowPill {
+  height: 8px;
+}
+.dmRowUnread:hover .dmRowPill {
+  height: 20px;
+}
+.dmFriendRowActive .dmRowPill,
+.dmFriendRowActive:hover .dmRowPill {
+  height: 28px;
+}
+
+/* Blocked 1:1 DM — a ⊘ indicator overlays the trailing close-button slot,
+   visible by default (incl. when active) and swapping to the close button on
+   hover. Absolute so it adds no layout width. */
+.dmBlockIcon {
+  position: absolute;
+  right: 8px;
+  flex-shrink: 0;
+  color: var(--interactive-normal);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.1s ease;
+}
+.dmFriendRowBlocked:hover .dmBlockIcon {
+  opacity: 0;
+}
+/* On a blocked row keep the close button hidden unless hovering — even when the
+   row is the active conversation (where it would normally show). */
+.dmFriendRowBlocked.dmFriendRowActive .dmFriendClose {
+  opacity: 0;
+}
+.dmFriendRowBlocked:hover .dmFriendClose,
+.dmFriendRowBlocked .dmFriendClose:focus-visible {
+  opacity: 1;
+}
+.dmFriendRow:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--interactive-hover);
+}
+.dmFriendRow:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: -2px;
+}
+.dmFriendRowActive,
+.dmFriendRowActive:hover {
+  background-color: var(--bg-modifier-selected);
+  color: var(--interactive-active, var(--header-primary));
+}
+/* Avatar + presence-dot composite — the dot is absolutely positioned at the
+   avatar's bottom-right with a ring matching the sidebar background so it
+   "punches through" the avatar edge (mirrors the Friends list pattern). */
+.dmAvatarWrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+.dmGroupIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.dmStatusDot {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 3px solid var(--bg-secondary);
+  box-sizing: content-box;
+  background-color: var(--status-offline);
+  overflow: hidden;
+}
+/* The dot's outer ring + interior follow the row state: resting #2C2D32,
+   hovered + active #38393E so the donut "punch-through" always matches the
+   surrounding row background. */
+.dmFriendRow:hover .dmStatusDot,
+.dmFriendRowActive .dmStatusDot {
+  border-color: var(--bg-secondary-hover);
+}
+.dotOnline  { background-color: var(--status-online); }
+/* Idle = crescent moon — see FriendsView.module.css for the technique. */
+.dotIdle {
+  background-color: var(--status-idle);
+}
+.dotIdle::before {
+  content: "";
+  position: absolute;
+  width: 75%;
+  height: 75%;
+  top: -8%;
+  left: -15%;
+  border-radius: 50%;
+  background-color: var(--bg-secondary);
+}
+.dmFriendRow:hover .dotIdle::before,
+.dmFriendRowActive .dotIdle::before {
+  background-color: var(--bg-secondary-hover);
+}
+/* DND = a red circle with a horizontal bar punched out of the middle (the
+   cutout color matches the row bg). Same centered-bar technique as the
+   account-settings dot in UserSettingsModal.module.css. */
+.dotDnd { background-color: var(--status-dnd); }
+.dotDnd::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--bg-secondary);
+}
+.dmFriendRow:hover .dotDnd::after,
+.dmFriendRowActive .dotDnd::after {
+  background-color: var(--bg-secondary-hover);
+}
+/* Offline = donut — see FriendsView.module.css for the technique. The
+   center color follows the row state so it always matches the sidebar /
+   active-row bg the dot sits on. */
+.dotOffline {
+  background-color: var(--bg-secondary);
+  box-shadow: inset 0 0 0 2px var(--status-offline);
+}
+.dmFriendRow:hover .dotOffline,
+.dmFriendRowActive .dotOffline {
+  background-color: var(--bg-secondary-hover);
+}
+.dmFriendName {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Unread DM — brighter, bolder name (Discord emphasises unread conversations). */
+.dmFriendNameUnread {
+  color: var(--header-primary);
+  font-weight: 600;
+}
+
+/* Red mention pill on a DM row — sits between the name and the close button;
+   the close button overlays it on hover (close is revealed, pill stays put). */
+.dmMentionBadge {
+  flex-shrink: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  margin-left: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--red-400);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Close (×) button — hidden by default; revealed on row hover / focus, or when
+   the row is the active conversation. Keyboard focus-visible also reveals it. */
+.dmFriendClose {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.1s ease, color 0.15s ease;
+}
+.dmFriendClose:hover {
+  color: var(--interactive-hover);
+}
+.dmFriendRow:hover .dmFriendClose,
+.dmFriendRow:focus-within .dmFriendClose,
+.dmFriendRowActive .dmFriendClose,
+.dmFriendClose:focus-visible {
+  opacity: 1;
+}

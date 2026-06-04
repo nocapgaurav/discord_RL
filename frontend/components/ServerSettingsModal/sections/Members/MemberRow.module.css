@@ -1,0 +1,206 @@
+/* One member row. Shares the grid template with the table header via the
+   inherited `--member-cols` custom property (set on `.table`). */
+
+.row {
+  display: grid;
+  grid-template-columns: var(--member-cols);
+  align-items: center;
+  column-gap: 16px;
+  height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.row:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+.cellCheck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--checkbox-border);
+  border-radius: 4px;
+  background-color: var(--members-control-bg);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.checkbox:hover {
+  border-color: var(--interactive-hover);
+}
+.checkbox:checked {
+  background-color: var(--brand-500);
+  border-color: var(--brand-500);
+}
+.checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 3px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.checkbox:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 1px;
+}
+.checkbox:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.checkbox:disabled:hover {
+  border-color: var(--checkbox-border);
+}
+
+.cellName {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nameLine {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.displayName {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crown {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--status-idle);
+}
+
+.username {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cell {
+  font-size: 13px;
+  color: var(--text-normal);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.joinMethod {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-link);
+}
+
+.joinCategory {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-normal);
+  min-width: 0;
+}
+
+.joinCategory svg {
+  flex-shrink: 0;
+  color: var(--interactive-normal);
+}
+
+.cellRoles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.addRole {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--bg-modifier-hover);
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+
+.addRole:hover {
+  background-color: var(--bg-modifier-active);
+  color: var(--interactive-hover);
+}
+
+.cellActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+
+.actionBtn:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--interactive-hover);
+}
+
+.actionBtn[aria-disabled="true"] {
+  color: var(--interactive-muted);
+  cursor: default;
+}
+
+.actionBtn[aria-disabled="true"]:hover {
+  background: none;
+  color: var(--interactive-muted);
+}

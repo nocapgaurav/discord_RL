@@ -1,0 +1,3303 @@
+/* ── Overlay — dark backdrop; modal floats with visible strip top+bottom ─── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Top/bottom padding keeps the modal from touching the viewport edge;
+     no left/right padding so the modal stretches the full width */
+  padding: 40px;
+  animation: fade-in 0.18s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Modal shell — fills the full viewport like Discord's settings modal ─── */
+.modal {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-primary);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.7);
+  animation: slide-in 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  /* High Contrast Mode — white box around the whole settings window. A real
+     border (not outline/inset-shadow) is used because the modal's opaque
+     full-bleed children would cover an inset shadow, and an outline on a
+     full-bleed element sits on the viewport edge. Transparent normally (1px of
+     box-sizing space, imperceptible) → white only in high contrast. */
+  border: 1px solid var(--hc-divider, transparent);
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Left Navigation panel — matches real Discord .s4 ────────────────────── */
+.nav {
+  flex: 0 0 auto;
+  width: 236px;
+  min-width: 236px;
+  background: var(--settings-sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0;
+  padding: 16px 0 0 12px;
+  /* High Contrast Mode — white line separating the sidebar from the content
+     (transparent normally; the columns are distinguished by background only). */
+  border-right: 1px solid var(--hc-divider, transparent);
+}
+
+/* ── Sticky header: user profile + search — never scrolls ───────────────── */
+.navSticky {
+  flex-shrink: 0;
+  width: 218px;
+  padding-top: 16px;
+  background: var(--settings-sidebar-bg);
+}
+
+/* ── Scrollable nav items (everything below sticky header) ──────────────── */
+.navScrollable {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 218px;
+  padding: 4px 0 20px 0;
+}
+
+.navScrollable::-webkit-scrollbar {
+  width: 4px;
+}
+.navScrollable::-webkit-scrollbar-track { background: transparent; }
+.navScrollable::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+}
+
+/* ── Nav header (avatar row inside sticky) ──────────────────────────────── */
+.navHeader {
+  padding: 0 0 8px;
+}
+
+/* Unified Discord-style user card */
+.navUserCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  background: rgba(151, 151, 159, 0.16);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+}
+
+.navUserCard:hover {
+  background: rgba(151, 151, 159, 0.24);
+}
+
+.navEditHint {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-family: var(--font-sans);
+}
+
+.navAvatarBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.navAvatarBox:hover {
+  background: var(--background-modifier-hover, rgba(255, 255, 255, 0.04));
+}
+
+.navAvatarBoxActive {
+  background: var(--background-modifier-selected, rgba(255, 255, 255, 0.08));
+}
+
+.navAvatarInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.navAvatarName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ── Nav search ─────────────────────────────────────────────────────────── */
+.navSearchWrap {
+  padding: 4px 0 6px;
+}
+
+.navSearchInner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+  /* High Contrast Mode — white box around the search bar (the wrapper, not the
+     transparent input inside it). */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+}
+
+.navSearchIcon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.navSearchInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+}
+
+.navSearchInput::placeholder {
+  color: var(--input-placeholder);
+}
+
+/* ── Nav group title — matches real Discord .s34 ─────────────────────────── */
+.navGroupTitle {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: var(--header-secondary);
+  margin: 8px 8px 4px 8px;
+  padding: 0;
+}
+
+/* ── Nav group divider — matches the border-bottom on real Discord .s26 ─── */
+.navGroupDivider {
+  height: 1px;
+  /* Uses the accent token so High Contrast turns it white like Discord. */
+  background: var(--background-modifier-accent, rgba(255, 255, 255, 0.08));
+  margin: 8px 0 0;
+}
+
+/* ── Nav items — matches real Discord .s28 ───────────────────────────────── */
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  /* Accessibility › UI Density — vary the vertical padding of settings nav rows. */
+  padding: var(--density-settings-nav-py, 8px) 8px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #a3a4ab;
+  font-family: var(--font-sans);
+  text-align: left;
+  transition: background 0.1s, color 0.1s;
+}
+
+.navItem:hover {
+  background: rgba(151, 151, 159, 0.08);
+  color: var(--interactive-hover);
+}
+
+/* High Contrast Mode — settings nav labels read near-white (they're a fixed
+   grey otherwise). The active item is already bright via .navItemActive. */
+:global(html[data-high-contrast="1"]) .navItem,
+:global(html[data-high-contrast="1"]) .navItemDisabled,
+:global(html[data-high-contrast="1"]) .navItemDisabled:hover {
+  color: #f5f6f8;
+}
+
+.navItemActive {
+  background: rgba(151, 151, 159, 0.16) !important;
+  color: var(--interactive-active) !important;
+}
+
+/* Non-interactive nav items (placeholder sections we deliberately don't open).
+   Keep the resting appearance but drop the click affordance — no hover
+   highlight, default cursor. The native `disabled` attribute also blocks the
+   click and removes the item from the tab order. */
+.navItemDisabled,
+.navItemDisabled:hover {
+  cursor: not-allowed;
+  background: transparent;
+  color: #a3a4ab;
+  /* Dim disabled sidebar entries so they read as unavailable at a glance. */
+  opacity: 0.5;
+}
+
+/* Sub-items indented under Account */
+.navSubGroup {
+  padding: 0;
+}
+
+.navSubItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 30px;
+  padding: 0 10px 0 32px;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--interactive-normal);
+  font-family: var(--font-sans);
+  text-align: left;
+  transition: background 0.1s, color 0.1s;
+  position: relative;
+}
+
+.navSubItem:hover {
+  background: var(--bg-modifier-hover);
+  color: var(--interactive-hover);
+}
+
+.navSubItemActive {
+  color: var(--interactive-active) !important;
+  font-weight: 500;
+}
+
+/* ── Tree-style sub-nav (Discord-faithful) ────────────────────────────────
+ * Continuous 2px guide line via the group's ::before, with each item
+ * carrying its own ::before for the active "pill" overlay. Item heights
+ * follow content (20px line-height × however many lines), so the active
+ * pill matches the actual row height — a 2-line label gets a 40px pill,
+ * a 1-line label gets a 20px pill.
+ * ──────────────────────────────────────────────────────────────────────── */
+.navTreeGroup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-left: 17px;
+  padding: 8px 0;
+}
+
+.navTreeGroup::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 2px;
+  background: rgba(151, 151, 159, 0.16);
+  border-radius: 1px;
+}
+
+.navTreeItem {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0 0 0 17px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #a3a4ab;
+  text-align: left;
+  transition: color 0.12s;
+}
+
+.navTreeItem::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: transparent;
+  border-radius: 1px;
+  transition: background 0.12s;
+}
+
+.navTreeItem:hover {
+  color: var(--interactive-hover);
+}
+
+.navTreeItemActive {
+  color: var(--header-primary);
+  font-weight: 500;
+}
+
+.navTreeItemActive::before {
+  background: #fff;
+}
+
+.navItemIcon {
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.navItemDanger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text-danger);
+  font-family: var(--font-sans);
+  text-align: left;
+  transition: background 0.1s, color 0.1s;
+}
+
+.navItemDanger:hover {
+  background: rgba(242, 63, 67, 0.1);
+  color: var(--text-danger);
+}
+
+/* Log Out is intentionally non-interactive — keep the danger colour but drop
+   the click affordance (no hover highlight, default cursor). */
+.navItemDangerDisabled,
+.navItemDangerDisabled:hover {
+  cursor: default;
+  background: transparent;
+}
+
+.navDivider {
+  height: 1px;
+  background: var(--divider);
+  margin: 8px 10px;
+}
+
+.navVersionInfo {
+  padding: 8px 10px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navVersionNumber {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.navVersionLinks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Footer links are intentionally non-interactive — static text, no click
+   affordance (no pointer cursor, no hover underline). */
+.navVersionLink {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+/* ── Center section title ─────────────────────────────────────────────────── */
+/* The "Account" heading that sits between the nav and the content */
+.centerColumn {
+  flex: 0 0 auto;
+  width: 200px;
+  background: var(--bg-secondary);
+  padding-top: 60px;
+}
+
+/* ── Right Content area ──────────────────────────────────────────────────── */
+.content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  background: rgb(32, 32, 36);
+  /* `clip` (not `hidden`) so this panel can never become a scroll container.
+     The inner `.contentScroll` is the sole scroller; with `hidden`, a sub-section
+     `scrollIntoView()` (Appearance/Accessibility/Data&Privacy) would scroll THIS
+     element instead, dragging the fixed header (close button + divider) off-screen. */
+  overflow: clip;
+  position: relative;
+  border-radius: 0;
+}
+
+/* ── Fixed header: section name left, close button right ────────────────── */
+.contentHeader {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Left padding mirrors the content column offset so title aligns with body text */
+  padding: 0 8px 0 16px;
+  min-height: 49px;
+  /* Header↔body separator — faint normally, white in High Contrast Mode. */
+  border-bottom: 1px solid var(--hc-divider, rgba(255, 255, 255, 0.04));
+  background: rgb(32, 32, 36);
+  z-index: 5;
+}
+
+/* ── Search states ───────────────────────────────────────────────────────── */
+.navNoMatches {
+  padding: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.searchEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.searchEmptyIcon {
+  color: var(--text-muted);
+  opacity: 0.5;
+  margin-bottom: 4px;
+}
+
+.searchEmptyTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary);
+  margin: 0;
+}
+
+.searchEmptyHint {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 380px;
+}
+
+.contentHeaderTitle {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-primary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.contentScroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  /* Full width so the scrollbar sits at the far right edge of the panel */
+  width: 100%;
+  /* Center a ~740px content column: padding auto-grows on wider panels */
+  padding: 40px max(40px, calc(50% - 370px)) 80px max(40px, calc(50% - 370px));
+  scrollbar-color: #4a4c52 transparent;
+  scrollbar-width: thin;
+}
+
+.contentScroll::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+.contentScroll::-webkit-scrollbar-track {
+  background-color: transparent;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+}
+.contentScroll::-webkit-scrollbar-thumb {
+  background-color: #4a4c52;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  border-radius: 7px;
+  min-height: 40px;
+}
+.contentScroll::-webkit-scrollbar-thumb:hover {
+  background-color: #5d6068;
+  background-clip: padding-box;
+}
+.contentScroll::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+/* ── Close button — inside the content header ───────────────────────────── */
+.closeArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--modal-close-icon);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.closeBtn:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--header-primary);
+}
+
+.closeHint {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* ── Section heading ─────────────────────────────────────────────────────── */
+.sectionHeading {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary);
+  margin: 0 0 16px;
+}
+
+/* ── Info card ────────────────────────────────────────────────────────────── */
+.infoCard {
+  background: rgb(40, 40, 46);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+/* ── Info rows ────────────────────────────────────────────────────────────── */
+.infoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px;
+  gap: 16px;
+}
+
+.infoRowLeft {
+  flex: 1;
+  min-width: 0;
+}
+
+.infoRowLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--header-secondary);
+  margin-bottom: 4px;
+}
+
+.infoRowValue {
+  font-size: 16px;
+  color: var(--header-primary);
+  word-break: break-all;
+}
+
+.infoRowReveal {
+  font-size: 14px;
+  color: var(--text-link);
+  cursor: pointer;
+  margin-left: 6px;
+}
+
+.infoRowReveal:hover {
+  text-decoration: underline;
+}
+
+.infoRowEditBtn {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: none;
+  background: rgb(52, 52, 60);
+  color: var(--text-normal);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background 0.15s, color 0.15s;
+}
+
+.infoRowEditBtn:hover {
+  background: rgb(64, 64, 72);
+  color: var(--header-primary);
+}
+
+.infoRowDivider {
+  height: 1px;
+  background: var(--divider);
+  margin: 0 16px;
+}
+
+/* ── Chevron rows (MFA, devices) ─────────────────────────────────────────── */
+.mfaChevronRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.mfaChevronRow:hover {
+  background: var(--bg-modifier-hover);
+}
+
+.mfaChevronLeft {
+  font-size: 16px;
+  color: var(--header-primary);
+}
+
+.mfaChevronRight {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.mfaChevronIcon {
+  color: var(--text-muted);
+}
+
+/* ── Account standing ─────────────────────────────────────────────────────── */
+.standingRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+}
+
+.standingIcon {
+  flex-shrink: 0;
+  color: var(--text-positive);
+  margin-top: 2px;
+}
+
+.standingTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary);
+  margin-bottom: 4px;
+}
+
+.standingDesc {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ── Divider line ─────────────────────────────────────────────────────────── */
+.dividerLine {
+  height: 1px;
+  background: var(--divider);
+  margin: 24px 0 20px;
+}
+
+/* ── Sub-group ────────────────────────────────────────────────────────────── */
+.navSubGroup {
+  padding: 0;
+}
+
+/* ── Danger zone ─────────────────────────────────────────────────────────── */
+.dangerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.dangerTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary);
+  margin-bottom: 4px;
+}
+
+.dangerDesc {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 400px;
+  line-height: 1.4;
+}
+
+.dangerBtn {
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: none;
+  background: rgb(40, 40, 46);
+  color: var(--text-normal);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.dangerBtn:hover {
+  background: rgb(52, 52, 60);
+}
+
+.dangerBtnRed {
+  background: var(--red-400) !important;
+  color: white !important;
+}
+
+.dangerBtnRed:hover {
+  background: #c03537 !important;
+}
+
+/* ── Account content (Discord parity) ─────────────────────────────────────── */
+.accountContent {
+  max-width: 740px;
+  padding-bottom: 40px;
+}
+
+.acctSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.acctSectionHeading {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  color: var(--header-primary);
+  margin: 0 0 20px;
+}
+
+.acctSectionDivider {
+  height: 1px;
+  /* Faint normally, white in High Contrast Mode (was a hardcoded grey). */
+  background: var(--hc-divider, rgba(255, 255, 255, 0.12));
+  margin: 40px 0;
+}
+
+.acctRows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.acctRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 0;
+  min-height: 48px;
+}
+
+.acctRowLabel {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+
+.acctRowLabelGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.acctRowSubLabel {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+.acctRowControl {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  min-height: 40px;
+}
+
+.acctRowValue {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.acctRowValueMuted {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+.acctRowValueGroup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.acctRevealBtn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--brand-500);
+  cursor: pointer;
+}
+
+.acctRevealBtn:hover {
+  text-decoration: underline;
+}
+
+.acctEditBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  height: 40px;
+  padding: 7px 15px;
+  background-color: rgba(151, 151, 159, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  color: var(--modal-button-label);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.acctEditBtn:hover {
+  background-color: rgba(151, 151, 159, 0.16);
+}
+
+/* ── Chevron rows (MFA / Devices / Standing / Family) ─────────────────────── */
+.acctChevronRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  margin: 0 -12px;
+  min-height: 48px;
+  width: calc(100% + 24px);
+  background: transparent;
+  border: 0;
+  border-radius: 16px;
+  text-align: left;
+  font-family: var(--font-sans);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.acctChevronLabel {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+
+.acctChevronRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.acctChevronValue {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+
+.acctChevronIcon {
+  color: var(--interactive-normal);
+  flex-shrink: 0;
+}
+
+/* ── Account Standing / Family Center cards ───────────────────────────────── */
+.acctStandingRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin: 0 -12px;
+  width: calc(100% + 24px);
+  background: transparent;
+  border: 0;
+  border-radius: 16px;
+  text-align: left;
+  font-family: var(--font-sans);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.acctStandingIconBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background-color: rgba(35, 165, 90, 0.16);
+  border-radius: 8px;
+}
+
+.acctStandingIcon {
+  color: var(--text-positive);
+}
+
+.acctStandingBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.acctStandingTitle {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+
+.acctStandingDesc {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+/* ── Danger zone buttons ──────────────────────────────────────────────────── */
+.acctDisableBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 144px;
+  height: 40px;
+  padding: 7px 15px;
+  background-color: rgba(151, 151, 159, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  color: #f87e7a;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.acctDeleteBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 138px;
+  height: 40px;
+  padding: 7px 15px;
+  background-color: #d22d39;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ── Generic ─────────────────────────────────────────────────────────────── */
+.genericContent {
+  max-width: 740px;
+  padding-bottom: 40px;
+}
+
+.placeholderText {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 16px;
+}
+
+.accountBottomSpacer { height: 40px; }
+
+/* ── Unused from old card ─────────────────────────────────────────────────── */
+.infoCardDisplayName { display: none; }
+.infoCardUsername    { display: none; }
+.infoCardDivider     { display: none; }
+
+/* ── Appearance ───────────────────────────────────────────────────────────── */
+.appearanceWrap {
+  padding-bottom: 40px;
+}
+
+/* ── Accessibility preview — sticky inside contentScroll ─────────────────── */
+/*
+ * Negative margins break out of contentScroll's side padding so the preview
+ * spans the full panel width. position:sticky + top:-40px pins it flush to
+ * the scroll container's top edge (offsetting the 40px padding-top).
+ */
+.accStickyPreview {
+  position: sticky;
+  top: -40px;
+  z-index: 4;
+  margin: -40px calc(-1 * max(40px, calc(50% - 370px))) 0;
+  padding: 16px max(40px, calc(50% - 370px)) 16px;
+  background: rgb(32, 32, 36);
+  border-bottom: 1px solid var(--background-modifier-accent, rgba(255,255,255,0.06));
+}
+
+/* The scrollable body beneath the sticky preview */
+.accScrollBody {
+  padding-top: 24px;
+}
+
+.apSubHeading {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary);
+  margin: 0 0 20px;
+}
+
+.apBlockLabel {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--header-secondary);
+  margin: 0 0 12px;
+}
+
+/* ── Theme swatches ───────────────────────────────────────────────────────── */
+.apSwatchRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+/* Outer wrapper: contains swatch button + floating checkmark + label */
+.apSwatchOuter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.apSwatch {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s;
+  overflow: hidden;
+  flex-shrink: 0;
+  /* No default border here — applied via inline style for light swatch */
+  outline: none;
+}
+
+.apSwatch:hover {
+  transform: scale(1.06);
+}
+
+/* Highlight ring when active */
+.apSwatchActive {
+  box-shadow: 0 0 0 3px var(--brand-500);
+}
+
+/* Floating circle-checkmark — overlaps top-right corner of the swatch */
+.apSwatchCheckOuter {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--brand-500);
+}
+
+/* Swatch label below */
+.apSwatchLabel {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1;
+}
+
+.apSwatchSyncIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* ── Nitro promo banner ───────────────────────────────────────────────────── */
+.apNitroBanner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.apNitroBannerImg {
+  flex-shrink: 0;
+  width: 80px;
+  height: 60px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.apNitroBannerImgPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-nitro);
+  border-radius: 6px;
+}
+
+.apNitroBannerText {
+  flex: 1;
+  min-width: 0;
+}
+
+.apNitroBannerTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--header-primary);
+  margin: 0 0 4px;
+}
+
+.apNitroBannerTitle em {
+  font-style: italic;
+}
+
+.apNitroBannerDesc {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.apNitroBannerBtn {
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 4px;
+  border: none;
+  background: var(--brand-500);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.apNitroBannerBtn:hover {
+  background: var(--brand-560);
+}
+
+/* ── Colour Themes section ────────────────────────────────────────────────── */
+.apColourSection {
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.apColourHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.apColourTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--header-primary);
+  margin: 0 0 2px;
+}
+
+.apColourNitroIcon {
+  display: inline;
+}
+
+.apColourSub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.apNitroLink {
+  color: var(--text-link);
+  cursor: pointer;
+}
+
+.apNitroLink:hover {
+  text-decoration: underline;
+}
+
+.apColourActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.apColourPreviewBtn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 4px;
+  border: 1px solid var(--interactive-normal);
+  background: transparent;
+  color: var(--header-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.apColourPreviewBtn:hover {
+  background: var(--bg-modifier-hover);
+  border-color: var(--header-primary);
+}
+
+.apColourUnlockBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background: white;
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  box-shadow: 0 0 0 2px var(--brand-500);
+  transition: box-shadow 0.15s;
+}
+
+.apColourUnlockBtn:hover {
+  box-shadow: 0 0 0 2px var(--brand-560);
+}
+
+.apColourGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.apColourSwatch {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  cursor: default;
+  border: 2px solid transparent;
+}
+
+.apColourSwatchCustom {
+  position: relative;
+  border: 2px solid var(--color-pink-500);
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.apNewBadge {
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  background: #ed4245;
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 1px 4px;
+  border-radius: 3px;
+  line-height: 14px;
+  text-transform: none;
+}
+
+/* ── Toggle rows ──────────────────────────────────────────────────────────── */
+.apToggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  gap: 16px;
+}
+
+.apToggleLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+  flex: 1;
+}
+
+/* ── Related Settings ─────────────────────────────────────────────────────── */
+.apRelatedTitle {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--header-secondary);
+  margin: 0 0 8px;
+}
+
+.apRelatedRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.1s;
+  /* High Contrast Mode — white box around the Related Settings card. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+}
+
+.apRelatedRow:hover {
+  background: var(--bg-modifier-hover);
+}
+
+.apRelatedIcon {
+  flex-shrink: 0;
+  color: var(--interactive-normal);
+}
+
+.apRelatedText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.apRelatedLabel {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary);
+}
+
+.apRelatedDesc {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.apRelatedChevron {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* ── Content & Social ─────────────────────────────────────────────────────── */
+.contentSocialWrap {
+  padding-bottom: 40px;
+}
+
+/* Top tab bar */
+.csTabs {
+  display: flex;
+  border-bottom: 1px solid var(--divider);
+  margin-bottom: 24px;
+}
+
+.csTab {
+  position: relative;
+  margin-bottom: -1px;
+  margin-right: 24px;
+  padding-bottom: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 14px;
+  color: var(--header-secondary);
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.csTab:hover {
+  color: var(--interactive-hover);
+}
+
+.csTabActive {
+  color: var(--brand-500);
+}
+
+.csTabActive::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--brand-500);
+  border-radius: 2px 2px 0 0;
+}
+
+.csTabDivider {
+  display: none;
+}
+
+.csPlaceholder {
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 16px 0;
+}
+
+/* Empty-state card (Connected Games tab, no data) */
+.csEmptyCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 48px;
+  background: var(--settings-section-bg);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.csEmptyTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-primary);
+  text-transform: uppercase;
+}
+
+.csEmptyDesc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--header-secondary);
+}
+
+/* Section title (h2 — Content, Social Permissions, Friend Requests) */
+.csSectionTitle {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 30px;
+  color: var(--header-primary);
+  margin: 0 0 20px;
+}
+
+/* Block wrapper (a sub-section inside a section) */
+.csBlock {
+  padding: 8px 0;
+}
+
+.csBlockHeader {
+  margin-bottom: 16px;
+}
+
+.csBlockTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.csBlockTitle {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-primary);
+  margin: 0 0 4px;
+}
+
+.csBlockDesc {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--header-secondary);
+  margin: 0;
+}
+
+.csLink {
+  color: var(--text-link);
+  text-decoration: none;
+}
+
+.csLink:hover {
+  text-decoration: underline;
+}
+
+/* Non-interactive link text (Data & Privacy / Content & Social "Learn more",
+   account links, "explore our feature guide"): rendered as inert <span>s, so
+   they keep the blue link colour but never navigate. They still receive hover
+   so a `not-allowed` cursor makes the disabled state read clearly; the hover
+   underline is suppressed. Compound selectors beat `.csLinkBtn`'s own cursor. */
+.csLinkDisabled,
+.csLinkBtn.csLinkDisabled {
+  cursor: not-allowed;
+}
+.csLink.csLinkDisabled:hover,
+.csLinkBtn.csLinkDisabled:hover {
+  text-decoration: none;
+}
+
+/* Disabled toggle row (e.g. the age-restricted toggles, off in this build):
+   dimmed + `not-allowed` cursor, with every descendant (the ToggleSwitch)
+   made pointer-transparent so it can't be toggled and the row's cursor shows
+   through on hover. */
+.csRowDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.csRowDisabled * {
+  pointer-events: none;
+}
+
+/* ── Accounts You've Blocked or Ignored ─────────────────────────────────── */
+.biSectionDesc {
+  margin: -12px 0 16px;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--header-secondary);
+}
+.csLinkBtn {
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--text-link);
+  cursor: pointer;
+}
+.csLinkBtn:hover {
+  text-decoration: underline;
+}
+.biCard {
+  margin-bottom: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--modal-panel-bg);
+  box-shadow:
+    rgba(2, 2, 3, 0.2) 0 1px 0 0,
+    rgba(5, 5, 6, 0.05) 0 1.5px 0 0,
+    rgba(2, 2, 3, 0.05) 0 2px 0 0;
+}
+.biCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background-color: rgba(151, 151, 159, 0.16);
+}
+.biCardIcon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(151, 151, 159, 0.16);
+  color: var(--interactive-normal);
+}
+.biCardHeaderText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.biCardTitle {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+.biCardCount {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text-normal);
+}
+.biRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+}
+.biRowLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.biRowText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.biName {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+.biUsername {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+.biActionBtn {
+  flex-shrink: 0;
+  min-width: 100px;
+  min-height: 38px;
+  padding: 7px 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--modal-button-label);
+  background-color: rgba(151, 151, 159, 0.16);
+  border: 1px solid rgba(151, 151, 159, 0.04);
+  cursor: pointer;
+}
+.biActionBtn:hover {
+  background-color: rgba(151, 151, 159, 0.24);
+}
+
+/* Sensitive content filters: rail + right column, separated by 48px gap */
+.csSensitiveGrid {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+/* Left rail — filter type tabs (Mature Sexual Media / Graphic Media) */
+.csFilterTabs {
+  flex: 0 0 167px;
+  min-width: 167px;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.csFilterTab {
+  position: relative;
+  margin-bottom: 2px;
+  padding: 6px 10px;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--divider);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-secondary);
+  font-family: var(--font-sans);
+  text-align: left;
+  transition: color 0.12s;
+}
+
+.csFilterTab:hover {
+  color: var(--interactive-hover);
+}
+
+.csFilterTabActive {
+  margin-left: -1px;
+  border-left: 2px solid var(--brand-500);
+  color: var(--brand-500);
+}
+
+/* Right column — dropdowns per context + helper description */
+.csFilterDropdowns {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.csDropdownRow {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  align-items: center;
+  padding: 4px 0;
+  min-height: 48px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.csDropdownRow:last-of-type {
+  border-bottom: 1px solid var(--divider);
+}
+
+.csDropdownLabel {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+
+.csDropdownWrap {
+  position: relative;
+  justify-self: end;
+  min-width: 140px;
+}
+
+.csDropdownBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 140px;
+  min-height: 40px;
+  padding: 8px 8px 8px 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+  transition: background 0.12s;
+}
+
+.csDropdownBtn:hover {
+  background: var(--bg-modifier-hover);
+}
+
+.csDropdownValue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.csDropdownIcon {
+  flex-shrink: 0;
+  color: var(--header-primary);
+}
+
+.csDropdownText {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.csDropdownChevron {
+  color: var(--header-primary);
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.csDropdownChevronOpen {
+  transform: rotate(180deg);
+}
+
+.csDropdownMenu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 140px;
+  background: var(--settings-section-bg);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  overflow: hidden;
+  padding: 0;
+}
+
+.csDropdownOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--header-secondary);
+  font-family: var(--font-sans);
+  text-align: left;
+  transition: background 0.1s, color 0.1s;
+}
+
+.csDropdownOption:hover {
+  background: var(--bg-modifier-hover);
+  color: var(--header-primary);
+}
+
+.csDropdownOptionLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.csDropdownOptionActive {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--header-primary);
+  font-weight: 500;
+}
+
+.csDropdownOptionActive:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.csDropdownOptionCheck {
+  color: var(--brand-500);
+  flex-shrink: 0;
+}
+
+/* Filter description below the dropdown rows */
+.csFilterDesc {
+  padding: 0;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--header-secondary);
+  margin: 0;
+}
+
+/* Radio group for DM spam filter */
+.csRadioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 4px 0 4px;
+}
+
+/* Visually hidden native radio — preserves keyboard and a11y semantics */
+.csRadioInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.csRadioRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.csRadio {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--interactive-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  transition: border-color 0.15s;
+}
+
+.csRadioRow:hover .csRadio {
+  border-color: var(--interactive-hover);
+}
+
+.csRadioChecked {
+  border-color: var(--brand-500) !important;
+  background: var(--brand-500);
+}
+
+.csRadioDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+}
+
+.csRadioText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.csRadioLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+}
+
+.csRadioDesc {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Checkbox group (Friend Requests) */
+.csCheckGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.csCheckRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.csCheckbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand-500);
+  cursor: pointer;
+}
+
+.csCheckLabel {
+  font-size: 14px;
+  color: var(--header-primary);
+}
+
+/* ── Toggle row: label+desc left, switch right ──────────────────────────── */
+.csToggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+}
+
+.csToggleRowCompact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+}
+
+.csToggleLabels {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.csToggleLabel {
+  color: var(--header-primary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.csToggleDesc {
+  color: var(--header-secondary);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* ── Scope picker (Social Permissions) ──────────────────────────────────── */
+.csScopeRow {
+  padding: 16px 0 4px;
+}
+
+.csScopeBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px 3px 8px;
+  min-height: 38px;
+  background-color: rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.csScopeBar:hover {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.csScopeBarOpen,
+.csScopeBarOpen:hover {
+  border-color: var(--brand-500);
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.csScopeInput {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+
+.csScopeInput::placeholder {
+  color: var(--header-secondary);
+}
+
+/* Searchable popover anchored to the scope bar */
+.csScopeMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 0;
+  background: var(--settings-section-bg);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  cursor: default;
+}
+
+.csScopeOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--header-primary);
+  text-align: left;
+  transition: background 0.1s;
+}
+
+.csScopeOption:hover {
+  background: var(--bg-modifier-hover);
+}
+
+.csScopeOptionActive {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.csScopeOptionActive:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.csScopeOptionLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.csScopeOptionName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.csScopeOptionCheck {
+  color: var(--header-primary);
+  flex-shrink: 0;
+}
+
+.csScopeEmpty {
+  padding: 12px 16px;
+  color: var(--header-secondary);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* Server chip — 24px avatar (image or letter fallback) */
+.csServerChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--bg-tertiary);
+  color: var(--header-primary);
+}
+
+.csServerChipImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.csServerChipFallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--bg-tertiary);
+  color: var(--header-primary);
+  font-weight: 600;
+  flex-shrink: 0;
+  /* Default = 24px chip (used in the per-server list). */
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}
+
+/* 18px variant — used inside the selected-server pill in the dropdown. */
+.csServerChipFallbackSmall {
+  width: 18px;
+  height: 18px;
+  font-size: 9px;
+}
+
+.csScopeChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: -4px;
+  background-color: var(--brand-500);
+  color: #fff;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.csScopeLabel {
+  flex: 1;
+  color: var(--header-primary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.csScopeChevron {
+  color: var(--header-primary);
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+/* ── Data & Privacy ─────────────────────────────────────────────────────── */
+.dpSectionDesc {
+  margin: -12px 0 16px;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--header-secondary);
+}
+
+.dpRelatedSettings {
+  margin-top: 16px;
+  padding-top: 8px;
+}
+
+.dpRelatedHeading {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.dpRelatedCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  text-align: left;
+  transition: background 0.12s;
+}
+
+.dpRelatedCard:hover {
+  background: var(--bg-modifier-hover);
+}
+
+.dpRelatedCard:disabled,
+.dpRelatedCard[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.dpRelatedIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: rgba(151, 151, 159, 0.06);
+  border-radius: 8px;
+  color: var(--header-primary);
+  flex-shrink: 0;
+}
+
+.dpRelatedTextWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.dpRelatedTitle {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+
+.dpRelatedDesc {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--header-secondary);
+}
+
+.dpRelatedChevron {
+  color: var(--header-secondary);
+  flex-shrink: 0;
+}
+
+.dpRequestBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 125px;
+  min-height: 38px;
+  padding: 7px 15px;
+  background: var(--brand-500);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.dpRequestBtn:hover {
+  background: var(--brand-560);
+}
+
+.dpRequestBtn:disabled,
+.dpRequestBtn[aria-disabled="true"] {
+  opacity: 0.55;
+  /* No `pointer-events: none` here — it would hide the cursor. The button
+     carries no onClick so it's inert regardless, and aria-disabled keeps it
+     out of the a11y action surface. */
+  cursor: not-allowed;
+  background: var(--brand-500);
+}
+
+/* ── Messages sub-section (Appearance → Messages) ────────────────────────── */
+
+.msgGroupHeading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--header-secondary);
+  margin: 0 0 16px;
+}
+
+/* Each toggle row: label left, toggle right */
+.msgToggleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+}
+
+.msgToggleLeft {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Dim the label/subtitle of a disabled (not-yet-implemented) toggle so the row
+   reads as disabled. Matches the ToggleSwitch's own 0.5 disabled opacity for a
+   uniform look — no double-dimming since this only targets the text column. */
+.msgToggleLeftDisabled {
+  opacity: 0.5;
+}
+
+/* Dim + fully disable an entire sub-section (e.g. Theme controls, Streamer Mode)
+   that isn't wired up in this offline env. `pointer-events: none` makes every
+   control inside unclickable; the 0.5 opacity gives the disabled look without
+   double-dimming the toggles (they render at full opacity inside the 0.5 box). */
+.apSectionDisabled {
+  opacity: 0.5;
+  /* Theme controls are disabled in this offline build. The wrapper shows a
+     `not-allowed` cursor; every descendant is made pointer-transparent so none
+     of them can be clicked and the wrapper's cursor shows through on hover. */
+  cursor: not-allowed;
+}
+.apSectionDisabled * {
+  pointer-events: none;
+}
+
+.msgToggleLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+}
+
+.msgToggleLabelDisabled {
+  color: var(--text-muted);
+}
+
+.msgToggleSubtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Spoiler dropdown */
+.msgDropdownWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.msgDropdownBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  min-width: 200px;
+  padding: 0 12px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--divider);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--header-primary);
+  font-family: var(--font-sans);
+  justify-content: space-between;
+  transition: border-color 0.12s;
+  /* High Contrast Mode — crisp white border around the dropdown box. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+}
+
+.msgDropdownBtn:hover {
+  border-color: var(--interactive-hover);
+}
+
+/* Open state — blurple focus ring like Discord's combobox. */
+.msgDropdownBtnOpen,
+.msgDropdownBtnOpen:hover {
+  border-color: var(--brand-500);
+}
+
+/* Chevron flips to point up while the menu is open. */
+.msgDropdownChevron {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+.msgDropdownChevronOpen {
+  transform: rotate(180deg);
+}
+
+.msgDropdownMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 240px;
+  background: var(--bg-floating);
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.24);
+  /* High Contrast Mode — white box around the dropdown menu. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+  z-index: 100;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.msgDropdownOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+  text-align: left;
+  transition: background 0.1s, color 0.1s;
+}
+
+.msgDropdownOption:hover {
+  background: var(--bg-modifier-hover);
+  color: var(--header-primary);
+}
+
+/* Selected row — subtle highlight + white text + trailing checkmark. */
+.msgDropdownOptionActive,
+.msgDropdownOptionActive:hover {
+  background: var(--bg-modifier-selected);
+  color: var(--header-primary);
+}
+
+.msgDropdownCheck {
+  flex-shrink: 0;
+  color: var(--header-primary);
+}
+
+/* Favourites BETA row */
+.msgFavRow {
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  /* Favourites is a UI-only BETA showcase — the whole section is non-interactive
+     in this build. The row shows a `not-allowed` cursor; its interactive children
+     (Learn more, Preview, Get Nitro) are made pointer-transparent below so they
+     can't be clicked and the row's cursor shows through on hover. */
+  cursor: not-allowed;
+}
+.msgFavRow .msgLearnMore,
+.msgFavRow .msgPreviewBtn,
+.msgFavRow .msgNitroBtn {
+  pointer-events: none;
+}
+
+.msgFavLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.msgBetaBadge {
+  background: var(--brand-500);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  line-height: 16px;
+}
+
+.msgFavDesc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.msgLearnMore {
+  color: var(--text-link);
+  cursor: pointer;
+}
+
+.msgLearnMore:hover {
+  text-decoration: underline;
+}
+
+.msgFavActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.msgPreviewBtn {
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 4px;
+  border: 1px solid var(--interactive-normal);
+  background: transparent;
+  color: var(--header-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.msgPreviewBtn:hover {
+  background: var(--bg-modifier-hover);
+  border-color: var(--header-primary);
+}
+
+.msgNitroBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 4px;
+  border: none;
+  background: var(--gradient-nitro-btn);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: opacity 0.15s;
+}
+
+.msgNitroBtn:hover {
+  opacity: 0.9;
+}
+
+/* ── Section divider between Appearance sub-sections ────────────────────── */
+.apSectionDivider {
+  height: 1px;
+  background: var(--background-modifier-accent, rgba(255,255,255,0.06));
+  margin: 32px 0;
+}
+
+/* Whole accessibility sub-section shown but disabled (effects not yet wired):
+   dimmed + non-interactive. */
+.accSectionDisabled {
+  opacity: 0.4;
+  /* Disabled in this offline build. The wrapper shows a `not-allowed` cursor;
+     every descendant is pointer-transparent so none can be clicked and the
+     wrapper's cursor shows through on hover. */
+  cursor: not-allowed;
+}
+.accSectionDisabled * {
+  pointer-events: none;
+}
+
+/* ── Streamer Mode "if enabled" sub-heading ─────────────────────────────── */
+.smSubheading {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--header-secondary);
+  margin: 16px 0 8px 0;
+}
+
+/* ── Spacer utilities (replace inline style={{ height }} ) ──────────────── */
+.spacer40 { height: 40px; }
+.spacer60 { height: 60px; }
+
+/* ── Bold label variant (replaces inline fontWeight: 700) ───────────────── */
+.labelBold { font-weight: 700; }
+
+/* ── Bottom-margin on paragraph (replaces inline marginBottom: 16) ──────── */
+.mb16 { margin-bottom: 16px; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Accessibility — Preview panel
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.accPreviewWrap {
+  margin-bottom: 0;
+}
+
+.accPreviewLabel {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--header-secondary);
+  margin-bottom: 8px;
+}
+
+/* Title-case "Preview" label matching Discord's style */
+.accPreviewLabelTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--header-secondary);
+  margin-bottom: 8px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.accPreviewBox {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 8px;
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 24px 16px 24px 24px;
+  max-height: 220px;
+  overflow: hidden;
+  /* High Contrast Mode — white box around the preview. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+}
+
+/* Message list */
+.accPreviewMessages {
+  display: flex;
+  flex-direction: column;
+  /* Reflects Accessibility › Space Between Message Groups, live. */
+  gap: var(--message-group-gap, 16px);
+  list-style: none;
+  overflow: hidden;
+}
+
+.accPreviewMsg {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.accPreviewMsgAvatar,
+.accPreviewMsgAvatarGhost {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--brand-500);
+}
+
+.accPreviewMsgAvatarGhost {
+  background: transparent;
+}
+
+.accPreviewMsgBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.accPreviewMsgHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.accPreviewMsgAuthor {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--header-primary);
+}
+
+.accPreviewMsgTime {
+  font-size: 12px;
+  color: var(--text-muted);
+  /* DOM order is time→author; cozy shows author first via flex order. */
+  order: 1;
+}
+
+/* ── Compact chat-display preview ─────────────────────────────────────────────
+   Mirrors the real chat: no avatar, "[time] [author] message" inline, reactions
+   below. Driven by the global data-chat-display attribute so it updates live. */
+:global(html[data-chat-display="compact"]) .accPreviewMsgAvatarSlot {
+  display: none;
+}
+:global(html[data-chat-display="compact"]) .accPreviewMsgHeader {
+  display: inline;
+  margin-bottom: 0;
+}
+:global(html[data-chat-display="compact"]) .accPreviewMsgText {
+  display: inline;
+}
+:global(html[data-chat-display="compact"]) .accPreviewMsgTime {
+  margin-right: 6px;
+}
+:global(html[data-chat-display="compact"]) .accPreviewMsgAuthor {
+  margin-right: 6px;
+}
+
+.accPreviewMsgText {
+  color: var(--text-normal);
+  line-height: 1.375;
+  transition: font-size 0.15s;
+}
+
+.accPreviewLink {
+  color: var(--text-link);
+  cursor: pointer;
+}
+
+.accPreviewReactions {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.accPreviewReaction,
+.accPreviewReactionActive {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.06);
+  color: var(--text-muted);
+}
+
+.accPreviewReactionActive {
+  background: rgba(88,101,242,0.24);
+  border: 1px solid var(--brand-500);
+  color: var(--interactive-active);
+}
+
+/* Right column: avatar stack + example button */
+.accPreviewRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.accPreviewAvatarStack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.accPreviewAvatarWrap {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.accPreviewAvatarCircle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-mod-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.accPreviewAvatarGlyph {
+  color: #fff;
+}
+
+.accStatusIdle,
+.accStatusDnd,
+.accStatusOnline {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid var(--bg-tertiary);
+}
+
+.accStatusIdle  { background: var(--status-idle); }
+.accStatusDnd   { background: var(--status-dnd); }
+.accStatusOnline { background: var(--status-online); }
+
+/* DND — red circle with a white centre bar (Discord's "do not disturb" mark). */
+.accStatusDnd::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 7px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--bg-tertiary);
+}
+
+/* Online on mobile — Discord shows a green rounded "phone" outline instead of
+   the dot. Rendered as a small bordered pill anchored to the bottom-right. */
+.accStatusMobile {
+  position: absolute;
+  bottom: -3px;
+  right: -4px;
+  width: 12px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--status-online);
+  border: 2px solid var(--bg-tertiary);
+  box-shadow: inset 0 0 0 1.5px var(--bg-tertiary);
+}
+
+.accPreviewBtn {
+  background: var(--brand-500);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ── Accessibility settings blocks ────────────────────────────────────────── */
+
+.accSettingBlock {
+  margin-bottom: 24px;
+}
+
+/* ── Accessibility radio group ───────────────────────────────────────────── */
+
+.accRadioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.accRadioRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.accRadioLabel {
+  font-size: 16px;
+  color: var(--text-normal);
+}
+
+/* ── TTS slider labels + preview button ──────────────────────────────────── */
+
+.accTtsTicks {
+  margin-bottom: 2px;
+}
+
+.accTtsLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.accTtsPreviewBtn {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 8px;
+  border: none;
+  background: var(--brand-500);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+/* ── Font-size slider ─────────────────────────────────────────────────────── */
+
+.accSliderWrap {
+  margin-top: 16px;
+}
+
+/* Step labels — absolutely positioned so each label centres over its notch
+   (matches the thumb-inset track positions). */
+.accSliderTicks {
+  position: relative;
+  height: 18px;
+  margin-bottom: 12px;
+}
+
+.accSliderTick {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.accSliderTickActive {
+  color: var(--text-positive);
+  font-weight: 600;
+}
+
+/* Track area: gray rail + blurple fill + step notches + white thumb, with a
+   transparent native range input on top for keyboard/drag interaction. */
+.accSliderTrackArea {
+  position: relative;
+  height: 16px;
+}
+
+.accSliderTrack,
+.accSliderFill {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 4px;
+  border-radius: 2px;
+}
+.accSliderTrack {
+  left: 0;
+  right: 0;
+  background: var(--bg-mod-strong);
+}
+.accSliderFill {
+  left: 0;
+  background: var(--brand-500);
+}
+
+/* Step notch — a short vertical tick that protrudes above/below the rail. */
+.accSliderNotch {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--bg-mod-strong);
+}
+
+.accSliderThumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Transparent native input — drives interaction; its 16px thumb travel matches
+   the decorative thumb's `pos()` inset, so the two stay aligned. */
+.accSliderInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  z-index: 3;
+}
+.accSliderInput::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.accSliderInput::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+}
+.accSliderInput::-moz-range-track {
+  background: transparent;
+}
+.accSliderInput::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  opacity: 0;
+}
+
+/* ── Visual Density blocks (UI Density / Chat Display / Spacing) ──────────── */
+
+.vdBlock {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--divider, rgba(255, 255, 255, 0.08));
+}
+
+.vdBlock:last-child {
+  border-bottom: none;
+}
+
+.vdBlock .msgToggleSubtitle {
+  margin-top: 4px;
+}
+
+/* Radio group */
+.vdRadioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 12px;
+}
+
+.vdRadioRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.vdRadioInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.vdRadioIndicator {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-muted);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.vdRadioRow:hover .vdRadioIndicator {
+  border-color: var(--header-primary);
+}
+
+.vdRadioIndicatorSelected {
+  border-color: var(--brand-500);
+  background: var(--brand-500);
+}
+
+.vdRadioRow:hover .vdRadioIndicatorSelected {
+  border-color: var(--brand-500);
+}
+
+.vdRadioDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.vdRadioLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+  line-height: 20px;
+}
+
+.vdRadioTextWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.vdRadioOptDesc {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 18px;
+}
+
+.vdRadioRow {
+  align-items: flex-start;
+}
+
+.vdRadioIndicator {
+  margin-top: 0;
+}
+
+.accLearnMore {
+  color: var(--text-link, var(--brand-500));
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.accLearnMore:hover {
+  text-decoration: underline;
+}
+
+/* TTS-rate labels — Slower / x1.0 (near start) / spacer / Faster (end) */
+.ttsRateLabels {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 0 2px;
+}
+
+.ttsRateLabels > :first-child {
+  margin-right: 56px;
+}
+
+.ttsRateLabelSpacer {
+  flex: 1;
+}
+
+.ttsRateMidLabel {
+  color: var(--status-online, #23a55a);
+}
+
+.ttsRateMidLabelActive {
+  color: var(--status-online, #23a55a);
+  font-weight: 700;
+}
+
+/* Focus ring for keyboard accessibility */
+.vdRadioInput:focus-visible + .vdRadioIndicator {
+  box-shadow: 0 0 0 2px var(--brand-500-alpha-30, rgba(88, 101, 242, 0.3));
+}
+
+/* Spacing slider */
+.vdSpacingWrap {
+  padding-top: 16px;
+}
+
+.vdSpacingTicks {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  padding: 0 2px;
+}
+
+.vdSpacingTick {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  min-width: 0;
+  text-align: center;
+  line-height: 16px;
+}
+
+.vdSpacingTickActive {
+  color: var(--header-primary);
+  font-weight: 600;
+}
+
+.vdSpacingSlider {
+  width: 100%;
+  accent-color: var(--brand-500);
+  cursor: pointer;
+  height: 4px;
+}

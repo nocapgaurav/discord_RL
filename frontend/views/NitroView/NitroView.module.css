@@ -1,0 +1,765 @@
+/* ── Shell ────────────────────────────────────────────────────────────────── */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--nitro-bg);
+  position: relative;
+}
+
+/* ── Sub-nav (in-page tabs) ───────────────────────────────────────────────── */
+.subNav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  min-height: 56px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background-color: rgba(13, 13, 18, 0.55);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+  z-index: 5;
+}
+.subNavLogo { color: white; flex-shrink: 0; }
+.subNavTabs { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; }
+.subNavTab {
+  position: relative;
+  height: 40px;
+  padding: 0 12px;
+  background: transparent;
+  border: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--header-secondary);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.subNavTab:hover { color: white; }
+.subNavTabActive { color: white; }
+.subNavTabActive::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 2px;
+  background: white;
+  border-radius: 1px;
+}
+.subNavRight { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.iconBtn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 0;
+  border-radius: 6px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.iconBtn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); color: white; }
+.iconBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.giftBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--brand-560);
+  border: 0;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.giftBtn:hover { background: var(--brand-500); }
+
+/* ── Scroll container ─────────────────────────────────────────────────────── */
+.scroll {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+.scroll::-webkit-scrollbar { width: 8px; }
+.scroll::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thin-thumb);
+  border-radius: 4px;
+}
+
+/* ── Section wrapper ──────────────────────────────────────────────────────── */
+.section {
+  padding: 64px 48px;
+  max-width: 1160px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.displayHeading {
+  font-size: 36px;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: white;
+  text-align: center;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+/* ── Shared CTA pair (hero + closing) ─────────────────────────────────────── */
+.ctaSubscribe,
+.ctaGift {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 8px;
+  border: 0;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.05s ease;
+}
+.ctaSubscribe {
+  background: white;
+  color: var(--nitro-bg);
+}
+.ctaSubscribe:hover { background: var(--nitro-cta-hover); }
+.ctaSubscribe:active { transform: translateY(1px); }
+.ctaGift {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+}
+.ctaGift:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 560px;
+  padding: 96px 24px 64px;
+  text-align: center;
+  background:
+    radial-gradient(80% 100% at 50% 0%, rgba(168, 85, 247, 0.85), transparent 70%),
+    radial-gradient(60% 80% at 10% 30%, rgba(124, 58, 237, 0.55), transparent 70%),
+    radial-gradient(60% 80% at 90% 30%, rgba(236, 72, 153, 0.4), transparent 70%),
+    linear-gradient(180deg, #6b21a8 0%, #2a1538 60%, var(--nitro-bg) 100%);
+  overflow: hidden;
+}
+.heroTitle {
+  position: relative;
+  font-size: 64px;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.02;
+  margin: 0 auto 32px;
+  color: white;
+  text-transform: uppercase;
+  max-width: 880px;
+}
+.heroCtaRow {
+  position: relative;
+  display: inline-flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.heroFinePrint {
+  position: relative;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* Decorative floating chunks */
+.heroDecorStar,
+.heroDecorKey,
+.heroDecorOrb,
+.heroDecorWumpus {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(0.5px);
+}
+.heroDecorStar {
+  left: 10%;
+  top: 28%;
+  width: 56px;
+  height: 56px;
+  background: radial-gradient(circle, #d8b4fe 0%, #7c3aed 70%);
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.6);
+}
+.heroDecorKey {
+  left: 14%;
+  top: 64%;
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle, #f0abfc 0%, #c026d3 70%);
+  box-shadow: 0 0 30px rgba(217, 70, 239, 0.7);
+}
+.heroDecorOrb {
+  right: 18%;
+  top: 26%;
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle, #818cf8 0%, #4338ca 70%);
+  filter: blur(2px);
+  opacity: 0.7;
+}
+.heroMascot {
+  position: absolute;
+  right: 6%;
+  top: 28%;
+  width: 260px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 30px rgba(167, 139, 250, 0.5));
+}
+
+/* ── Feature card (Xbox Game Pass) ────────────────────────────────────────── */
+.featureCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 32px;
+  background: linear-gradient(135deg, #1a1a22 0%, #14141a 100%);
+  border-radius: 16px;
+  padding: 40px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+.featureCardBody { display: flex; flex-direction: column; gap: 16px; }
+.featureCardTitle {
+  font-size: 30px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  line-height: 1.15;
+}
+.featureCardList {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.featureCardList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: white;
+}
+.bullet {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+.cardSubscribeBtn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 0;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background 0.15s ease;
+}
+.cardSubscribeBtn:hover { background: rgba(255, 255, 255, 0.14); }
+.cardLink {
+  font-size: 13px;
+  color: var(--text-link);
+  text-decoration: none;
+  margin-top: 8px;
+}
+.cardLink:hover { text-decoration: underline; }
+.featureCardArt {
+  position: relative;
+  border-radius: 12px;
+  background:
+    linear-gradient(135deg, rgba(15, 88, 23, 0.4) 0%, rgba(46, 23, 88, 0.4) 100%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.04) 0 80px,
+      rgba(255, 255, 255, 0.08) 80px 160px
+    );
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.xboxArt {
+  font-size: 28px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.04em;
+}
+
+/* ── Two-column mini cards ────────────────────────────────────────────────── */
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.miniCard {
+  background: linear-gradient(135deg, #1a1a22 0%, #14141a 100%);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.miniCardArt {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.miniCardVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.miniCardTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+.miniCardDesc {
+  font-size: 15px;
+  color: var(--header-secondary);
+  margin: 0;
+  line-height: 1.45;
+}
+.ghostBtn {
+  align-self: flex-start;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 0;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background 0.15s ease;
+}
+.ghostBtn:hover { background: rgba(255, 255, 255, 0.14); }
+.ghostBtn:disabled,
+.ghostBtn:disabled:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.35);
+  cursor: not-allowed;
+}
+
+/* ── Best of Nitro: featured landscape cards ─────────────────────────────── */
+.featuredCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 40px;
+  background: linear-gradient(135deg, #1a1a22 0%, #14141a 100%);
+  border-radius: 16px;
+  padding: 40px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+/* Reverse order — art on the left, text on the right */
+.featuredCardArtFirst .featuredCardBody { grid-column: 2; }
+.featuredCardArtFirst .featuredCardArt  { grid-column: 1; grid-row: 1; }
+
+.featuredCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.featuredCardTitle {
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  line-height: 1.15;
+}
+.featuredCardDesc {
+  font-size: 16px;
+  color: var(--header-secondary);
+  margin: 0;
+  line-height: 1.5;
+  max-width: 440px;
+}
+.featuredCardArt {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.featuredCardVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ── Best of Nitro: smaller 2-col grid ───────────────────────────────────── */
+.bestGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.bestCard {
+  position: relative;
+  background: linear-gradient(135deg, #1a1a22 0%, #14141a 100%);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.bestCardArt {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.bestCardVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.tone_purple .bestCardArt {
+  background: radial-gradient(circle at 70% 50%, #a78bfa 0%, #6d28d9 40%, transparent 70%),
+              linear-gradient(135deg, #2e1065 0%, #1e1b4b 100%);
+}
+.tone_blue .bestCardArt {
+  background: radial-gradient(circle at 50% 50%, #60a5fa 0%, #1e3a8a 40%, transparent 70%),
+              linear-gradient(135deg, #0c1230 0%, var(--nitro-bg) 100%);
+}
+.tone_pink .bestCardArt {
+  background: radial-gradient(circle at 40% 60%, #f0abfc 0%, #be185d 40%, transparent 70%),
+              linear-gradient(135deg, #3b0764 0%, #1e1b4b 100%);
+}
+.tone_violet .bestCardArt {
+  background: radial-gradient(circle at 60% 40%, #818cf8 0%, #4c1d95 40%, transparent 70%),
+              linear-gradient(135deg, #1e1b4b 0%, var(--nitro-bg) 100%);
+}
+.bestCardBody { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.bestCardTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+.bestCardDesc {
+  font-size: 15px;
+  color: var(--header-secondary);
+  margin: 0;
+  line-height: 1.45;
+  flex: 1;
+}
+
+/* ── Plans ────────────────────────────────────────────────────────────────── */
+.plansGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 720px;
+  margin: 16px auto 0;
+}
+.planCard {
+  position: relative;
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  min-height: 480px;
+}
+.plan_basic {
+  background: linear-gradient(180deg, #1f2a3a 0%, #14141a 100%);
+}
+.plan_premium {
+  background:
+    radial-gradient(80% 60% at 80% 20%, rgba(168, 85, 247, 0.5), transparent 70%),
+    linear-gradient(180deg, #3b1c5a 0%, #1a1226 100%);
+}
+.popularBadge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #1f1530;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.6);
+}
+.planMascot {
+  position: absolute;
+  right: -20px;
+  top: 14px;
+  width: 160px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 20px rgba(167, 139, 250, 0.55));
+}
+.planTier {
+  font-size: 28px;
+  font-style: italic;
+  font-weight: 800;
+  color: white;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.planPriceRow { display: flex; align-items: baseline; gap: 4px; }
+.planPrice { font-size: 38px; font-weight: 800; color: white; }
+.planPriceUnit { font-size: 14px; color: var(--header-secondary); }
+.planYearly { font-size: 14px; color: var(--header-secondary); }
+.planDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 16px 0 4px;
+}
+.planPlus {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+}
+.planFeatures {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.planFeatures li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: white;
+}
+.planFeatureIcon {
+  width: 20px;
+  flex-shrink: 0;
+  text-align: center;
+  color: var(--header-secondary);
+}
+.planSubscribePrimary,
+.planSubscribeSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  border: 0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: background 0.15s ease;
+}
+.planSubscribePrimary {
+  background: white;
+  color: var(--nitro-bg);
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.4);
+}
+.planSubscribePrimary:hover { background: var(--nitro-cta-hover); }
+.planSubscribeSecondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+.planSubscribeSecondary:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* ── Compare table ────────────────────────────────────────────────────────── */
+.compareTable {
+  position: relative;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.popularOutline {
+  position: absolute;
+  top: 0;
+  right: 16px;
+  width: 200px;
+  height: 100%;
+  box-sizing: border-box;
+  border: 2px solid var(--brand-500);
+  border-radius: 16px;
+  background: radial-gradient(80% 30% at 50% 0%, rgba(168, 85, 247, 0.18), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.compareHead {
+  display: grid;
+  grid-template-columns: 1fr 160px 200px;
+  align-items: center;
+  padding: 24px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.compareHeadTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+}
+.compareHeadCol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: white;
+}
+.compareHeadColPopular {
+  position: relative;
+  padding: 12px 0 8px;
+  z-index: 1;
+}
+.compareHeadLabel { font-size: 14px; font-weight: 600; }
+.compareHeadPrice { font-size: 13px; color: var(--header-secondary); }
+.popularBadgeSmall {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f1530;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.6);
+  white-space: nowrap;
+}
+
+.compareGroup { display: flex; flex-direction: column; }
+.compareGroupHeader { padding: 24px 16px 12px; }
+.compareGroupTitle { font-size: 16px; font-weight: 700; color: white; margin: 0; }
+.compareGroupNote {
+  display: block;
+  font-size: 13px;
+  color: var(--text-link);
+  text-decoration: none;
+  margin-top: 4px;
+}
+.compareGroupNote:hover { text-decoration: underline; }
+
+.compareRow {
+  display: grid;
+  grid-template-columns: 1fr 160px 200px;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.compareRowLabel { font-size: 15px; color: white; }
+.compareRowCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+}
+.compareRowCellPopular {
+  position: relative;
+  z-index: 1;
+}
+.cellCheck { color: white; }
+.cellCross { color: var(--header-secondary); }
+.cellText { color: white; font-weight: 500; }
+
+/* ── Closing CTA ──────────────────────────────────────────────────────────── */
+.closing {
+  position: relative;
+  padding: 96px 24px 160px;
+  text-align: center;
+  background:
+    radial-gradient(60% 80% at 50% 80%, rgba(168, 85, 247, 0.6), transparent 70%),
+    radial-gradient(40% 60% at 30% 50%, rgba(124, 58, 237, 0.4), transparent 70%),
+    linear-gradient(180deg, var(--nitro-bg) 0%, #2a1538 70%, #6b21a8 100%);
+  overflow: hidden;
+}
+.closingMascot {
+  width: 200px;
+  height: auto;
+  margin: 0 auto 24px;
+  display: block;
+  filter: drop-shadow(0 10px 28px rgba(167, 139, 250, 0.4));
+}
+.closingHeading {
+  font-size: 64px;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.02;
+  color: white;
+  margin: 0 0 32px;
+  text-transform: uppercase;
+}
+.closingCta {
+  display: inline-flex;
+  gap: 12px;
+}
+
+/* ── Responsive trims ─────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .heroTitle, .closingHeading { font-size: 48px; }
+  .featureCard { grid-template-columns: 1fr; }
+  .featuredCard { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+  .featuredCardArtFirst .featuredCardBody { grid-column: 1; grid-row: 2; }
+  .featuredCardArtFirst .featuredCardArt  { grid-column: 1; grid-row: 1; }
+  .bestGrid, .twoCol, .plansGrid { grid-template-columns: 1fr; }
+  .compareHead, .compareRow { grid-template-columns: 1fr 80px 100px; }
+}

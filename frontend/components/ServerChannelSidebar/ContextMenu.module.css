@@ -1,0 +1,192 @@
+.menu {
+  position: fixed;
+  z-index: 1100;
+  min-width: 188px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background-color: var(--menu-bg);
+  box-shadow: 0 8px 16px var(--elevation-low);
+  /* High Contrast Mode — white box around context / dropdown menus. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.topSlot {
+  margin: 2px 0 6px;
+}
+.itemWrap { position: relative; }
+.item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--interactive-normal);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.itemLabel { flex: 1; white-space: nowrap; }
+.itemLabelStack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.itemLabelStack .itemLabel {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.itemSublabel {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--text-muted);
+}
+.itemTall { height: 52px; }
+.item:hover .itemSublabel { color: var(--white); }
+.trailingIcon { flex-shrink: 0; margin-left: 8px; }
+/* Checkbox in a menu row's trailing slot (e.g. notification suppress flags,
+   Hide Muted Channels). Unchecked: dark fill; checked: blurple + white tick. */
+.trailingIcon input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border-radius: 4px;
+  background: var(--menu-checkbox-bg);
+  border: 1px solid var(--interactive-normal);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+.trailingIcon input[type="checkbox"]:checked {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+}
+/* Centered tick — positioned via translate from the box center, not fixed
+   left/top offsets (which drifted off-center). */
+.trailingIcon input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 4px;
+  height: 8px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+/* Non-interactive checkbox indicator (the row's own click toggles state — we
+   must NOT nest an <input> inside the row's <button>). Same look as the legacy
+   .trailingIcon input[type="checkbox"] above. */
+.checkboxBox {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin-left: 8px;
+  border-radius: 4px;
+  background: var(--menu-checkbox-bg);
+  border: 1px solid var(--interactive-normal);
+  position: relative;
+  flex-shrink: 0;
+}
+.checkboxBoxChecked {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+}
+.checkboxBoxChecked::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 4px;
+  height: 8px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Radio indicator — outline circle by default, filled blurple when selected.
+ * Sits in the trailing slot of a notification-settings popover row. */
+.radioDot {
+  flex-shrink: 0;
+  margin-left: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--interactive-normal);
+  box-sizing: border-box;
+  background: transparent;
+  position: relative;
+}
+.radioDotSelected {
+  border-color: var(--brand-500);
+  background-color: var(--brand-500);
+}
+.radioDotSelected::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background-color: var(--white);
+}
+.separator {
+  height: 1px;
+  margin: 4px 0;
+  background-color: var(--divider);
+}
+
+/* Flyout submenu (Mute durations, Notification levels) */
+.flyout {
+  position: absolute;
+  top: -6px;
+  left: 100%;
+  margin-left: 6px;
+  min-width: 188px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background-color: var(--menu-bg);
+  box-shadow: 0 8px 16px var(--elevation-low);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.flyoutLeft {
+  left: auto;
+  right: 100%;
+  margin-left: 0;
+  margin-right: 6px;
+}
+.item:hover {
+  background-color: var(--bg-mod-strong);
+  color: var(--white);
+}
+.itemIcon {
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.disabled:hover {
+  background-color: transparent;
+  color: var(--interactive-normal);
+}
+.danger {
+  color: var(--menu-danger-text);
+}
+.danger:hover {
+  background-color: var(--menu-danger-hover-bg);
+  color: var(--menu-danger-text);
+}

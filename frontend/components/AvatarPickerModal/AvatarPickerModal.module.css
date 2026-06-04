@@ -1,0 +1,466 @@
+/* ── Overlay ──────────────────────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fade-in 0.15s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Dialog card ──────────────────────────────────────────────────────────── */
+.dialog {
+  background: var(--bg-primary);
+  border-radius: 16px;
+  width: 560px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  animation: slide-in 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px 0;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary);
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--interactive-normal);
+  border-radius: 50%;
+  transition: color 0.15s, background 0.15s;
+}
+
+.closeBtn:hover {
+  color: var(--header-primary);
+  background: var(--bg-modifier-hover);
+}
+
+/* ── Body ─────────────────────────────────────────────────────────────────── */
+.body {
+  display: flex;
+  gap: 8px;
+  padding: 16px 16px 12px;
+  height: 300px;
+}
+
+/* ── Upload zone ──────────────────────────────────────────────────────────── */
+.uploadZone {
+  flex: 1;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  color: var(--text-muted);
+}
+
+.uploadZone:hover:not(:disabled) {
+  background: var(--bg-modifier-hover);
+}
+
+.uploadZone:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.uploadIcon {
+  color: var(--text-muted);
+}
+
+.uploadLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}
+
+/* ── GIF grid (right side — disabled) ────────────────────────────────────── */
+.gifSection {
+  flex: 1;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gifGrid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+}
+
+.gifCell {
+  border-radius: 2px;
+}
+
+.gifCell1 {
+  background: var(--gradient-gif-cell-1);
+}
+
+.gifCell2 {
+  background: var(--gradient-gif-cell-2);
+}
+
+.gifCell3 {
+  background: var(--gradient-gif-cell-3);
+}
+
+.gifCell4 {
+  background: var(--gradient-gif-cell-4);
+}
+
+.gifOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.gifOverlayIcon {
+  color: #fff;
+}
+
+.gifOverlayText {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  font-family: var(--font-sans);
+}
+
+/* ── Banner hint ─────────────────────────────────────────────────────────── */
+.bannerHint {
+  margin: 0 16px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  line-height: 1.4;
+}
+
+/* ── Error message ────────────────────────────────────────────────────────── */
+.errorMsg {
+  margin: 0 16px 8px;
+  font-size: 13px;
+  color: var(--text-danger);
+}
+
+/* ── Recent Avatars ───────────────────────────────────────────────────────── */
+.recentSection {
+  padding: 4px 16px 16px;
+}
+
+.recentTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--header-primary);
+  margin-bottom: 2px;
+  font-family: var(--font-sans);
+}
+
+.recentDesc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  font-family: var(--font-sans);
+}
+
+.recentRow {
+  display: flex;
+  gap: 8px;
+}
+
+.recentAvatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.recentAvatarEmpty {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recentAvatarSilhouette {
+  color: var(--text-muted);
+}
+
+/* ── Footer — Nitro upsell ────────────────────────────────────────────────── */
+.footer {
+  background: var(--bg-secondary);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footerText {
+  font-size: 14px;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+}
+
+.footerNitroLink {
+  color: var(--brand-500);
+  font-weight: 600;
+}
+
+.getNitroBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 18px;
+  background: #fff;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: not-allowed;
+  opacity: 0.8;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.recentAvatarImg {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+/* ── Edit phase dialog ────────────────────────────────────────────────────── */
+.editDialog {
+  background: var(--bg-primary);
+  border-radius: 16px;
+  width: 480px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  animation: slide-in 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Crop canvas wrapper — canvas fills dialog width ─────────────────────── */
+.cropWrapper {
+  display: flex;
+  justify-content: center;
+  padding: 8px 20px 0;
+}
+
+.cropCanvas {
+  display: block;
+  cursor: grab;
+  user-select: none;
+}
+
+.cropCanvasDragging {
+  cursor: grabbing;
+}
+
+/* ── Zoom + Rotate row ────────────────────────────────────────────────────── */
+.zoomRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px 10px;
+}
+
+.zoomIconSm {
+  color: var(--interactive-normal);
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+.zoomIconLg {
+  color: var(--interactive-normal);
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+.zoomSlider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-modifier-active);
+  outline: none;
+  cursor: pointer;
+}
+
+.zoomSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: grab;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 0.1s;
+}
+
+.zoomSlider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.15);
+}
+
+.zoomSlider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  cursor: grab;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Rotate button — circular icon button, right of slider ───────────────── */
+.rotateBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: var(--bg-secondary);
+  border: none;
+  border-radius: 50%;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+.rotateBtn:hover {
+  background: var(--bg-modifier-hover);
+  color: var(--interactive-hover);
+}
+
+/* ── Edit footer bar — Reset left, Cancel+Apply right ────────────────────── */
+.editFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px 16px;
+}
+
+.editFooterRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Reset — blue link-style text, left side */
+.resetLinkBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-link);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  padding: 0 4px;
+  height: 38px;
+  border-radius: 3px;
+  transition: text-decoration 0.1s;
+}
+
+.resetLinkBtn:hover {
+  text-decoration: underline;
+}
+
+/* Cancel — secondary */
+.cancelBtn {
+  height: 38px;
+  padding: 0 20px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-normal);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.cancelBtn:hover {
+  background: var(--bg-modifier-hover);
+}
+
+/* Apply — blue primary */
+.applyBtn {
+  height: 38px;
+  padding: 0 24px;
+  background: var(--brand-500);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.applyBtn:hover:not(:disabled) {
+  background: var(--brand-560);
+}
+
+.applyBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

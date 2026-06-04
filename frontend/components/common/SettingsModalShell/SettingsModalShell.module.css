@@ -1,0 +1,167 @@
+/* ════════════ Shared settings-modal chrome ════════════ */
+
+@keyframes settings-shell-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes settings-shell-slide-in {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Overlay ─────────────────────────────────────────────────────── */
+.overlayFloating {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Leave the 72px server rail visible on the left */
+  padding: 40px 40px 40px 82px;
+  background: var(--modal-backdrop);
+  animation: settings-shell-fade-in 0.18s ease;
+}
+.overlayFullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: row;
+  background-color: var(--bg-primary);
+  animation: settings-shell-fade-in 0.12s ease;
+}
+
+/* ── Modal wrapper ───────────────────────────────────────────────── */
+.modalFloating {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  max-width: 940px;
+  background: var(--bg-primary);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px var(--overlay-scrim);
+  animation: settings-shell-slide-in 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.modalFullscreen {
+  display: flex;
+  flex-direction: row;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Content region (non-scrolling; holds the close button + scroller) ── */
+.contentRegion {
+  flex: 1 1 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+.modalFloating .contentRegion {
+  border-radius: 0 8px 8px 0;
+}
+/* Fullscreen settings: ~31% sidebar / ~69% content (matches Discord). The
+   sidebar carries flex-grow 31, so content takes 69 from a 0 basis. The
+   content surface is the darker settings ash so panel/card sections (e.g. the
+   Members table at --bg-primary) read as raised — and so the close-button
+   column on the right shares the same shade (no lighter seam). */
+.modalFullscreen .contentRegion {
+  flex: 69 1 0;
+  background: var(--settings-content-bg);
+}
+
+.contentScrollFloating {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 40px 40px 80px 40px;
+}
+.contentScrollFullscreen {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.contentScrollFloating::-webkit-scrollbar { width: 8px; }
+.contentScrollFloating::-webkit-scrollbar-track { background: transparent; }
+.contentScrollFloating::-webkit-scrollbar-thumb {
+  background: var(--bg-floating);
+  border-radius: 4px;
+}
+.contentScrollFullscreen::-webkit-scrollbar { width: 16px; }
+.contentScrollFullscreen::-webkit-scrollbar-track {
+  background: transparent;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  border-radius: 8px;
+}
+.contentScrollFullscreen::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  border-radius: 8px;
+}
+.contentScrollFullscreen::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5);
+  background-clip: padding-box;
+}
+
+/* ── Close button + ESC hint ─────────────────────────────────────── */
+.closeAreaFloating {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+/* Fullscreen: close is an in-flow column at the end of the content row, pinned
+   at top:60 while the content scrolls. */
+.closeColumnFullscreen {
+  flex: 0 0 auto;
+  align-self: stretch;
+  position: sticky;
+  top: 0;
+  margin-right: 40px;
+  padding-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--interactive-normal);
+  background: transparent;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.closeBtn:hover {
+  background-color: var(--bg-modifier-hover);
+  border-color: var(--header-primary);
+  color: var(--header-primary);
+}
+.closeAreaFloating .closeBtn { width: 32px; height: 32px; }
+.closeHint {
+  color: var(--interactive-normal);
+  font-weight: 600;
+  text-align: center;
+}
+.closeAreaFloating .closeHint { font-size: 10px; letter-spacing: 0.06em; color: var(--text-muted); }
+.closeColumnFullscreen .closeHint { font-size: 13px; line-height: 13px; }

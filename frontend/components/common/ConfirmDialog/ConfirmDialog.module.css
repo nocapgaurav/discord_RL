@@ -1,0 +1,104 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  /* Above the fullscreen Settings shell (content z-index 1200) so confirm
+     dialogs opened from within Settings sit on top. */
+  z-index: 1300;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.dialog {
+  position: relative;
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  background-color: var(--bg-secondary);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  padding: 24px;
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--interactive-normal);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.close:hover {
+  color: var(--interactive-hover);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--header-primary);
+  margin: 0 32px 8px 0;
+}
+
+.body {
+  font-size: 16px;
+  line-height: 1.375;
+  color: var(--header-secondary);
+}
+
+.footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+/* Single-button (acknowledgement-only) variant — the lone confirm button
+   stretches to the full footer width via its existing `flex: 1`. */
+.footerSingle {
+  /* Hook for future tweaks; currently no overrides needed. */
+}
+
+.cancelBtn,
+.confirmBtn {
+  flex: 1;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cancelBtn {
+  background-color: var(--bg-mod-strong);
+  color: var(--text-normal);
+}
+.cancelBtn:hover {
+  background-color: rgba(78, 80, 88, 0.85);
+}
+
+.confirmPrimary {
+  background-color: var(--brand-500);
+  color: var(--white);
+}
+.confirmPrimary:hover {
+  background-color: var(--brand-560);
+}
+
+.confirmDanger {
+  background-color: var(--red-400);
+  color: var(--white);
+}
+.confirmDanger:hover {
+  background-color: var(--red-500);
+}

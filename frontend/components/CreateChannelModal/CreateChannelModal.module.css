@@ -1,0 +1,240 @@
+/* ── Overlay backdrop ───────────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Modal card ─────────────────────────────────────────────────────────── */
+.modal {
+  position: relative;
+  width: 460px;
+  max-width: calc(100vw - 32px);
+  background-color: var(--bg-secondary);
+  border-radius: 4px;
+  box-shadow: 0 8px 16px var(--elevation-low);
+  overflow: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.header {
+  padding: 16px;
+}
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--header-primary);
+  line-height: 1.25;
+}
+.subtitle {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--header-secondary);
+}
+.close {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--interactive-normal);
+  background: none;
+}
+.close:hover { color: var(--interactive-hover); }
+
+/* ── Body ───────────────────────────────────────────────────────────────── */
+.body {
+  padding: 0 16px 8px;
+}
+.sectionLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--header-secondary);
+  margin: 12px 0 8px;
+}
+
+/* "A new channel will be created with the same permissions…" — duplicate mode. */
+.duplicateHint {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--header-secondary);
+}
+.duplicateHint strong {
+  color: var(--header-primary);
+  font-weight: 600;
+}
+
+/* ── Channel type rows ──────────────────────────────────────────────────── */
+.typeList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.typeRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background-color: var(--bg-tertiary);
+  text-align: left;
+  cursor: pointer;
+}
+.typeRow:hover { background-color: var(--bg-modifier-hover); }
+.typeRowActive { background-color: var(--bg-modifier-selected); }
+.typeRowDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.typeRowDisabled:hover { background-color: var(--bg-tertiary); }
+.typeNameRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.typeIcon {
+  color: var(--interactive-normal);
+  flex-shrink: 0;
+}
+.typeText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.typeName {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+}
+.typeDesc {
+  font-size: 14px;
+  color: var(--header-secondary);
+  line-height: 1.2;
+}
+
+/* ── Channel name field ─────────────────────────────────────────────────── */
+.nameField {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 3px;
+  background-color: var(--input-background);
+}
+.nameField:focus-within { box-shadow: 0 0 0 1px var(--brand-500); }
+.namePrefix {
+  color: var(--interactive-normal);
+  flex-shrink: 0;
+}
+.nameInput {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: none;
+  color: var(--text-normal);
+  font-size: 16px;
+  outline: none;
+}
+.nameInput::placeholder { color: var(--text-muted); }
+
+/* ── Private channel toggle ─────────────────────────────────────────────── */
+.privateRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 20px;
+}
+.privateIcon {
+  color: var(--interactive-normal);
+  flex-shrink: 0;
+}
+.privateText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.privateTitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+}
+.privateDesc {
+  font-size: 14px;
+  color: var(--header-secondary);
+  line-height: 1.3;
+}
+
+/* ── Switch ─────────────────────────────────────────────────────────────── */
+.switch {
+  flex-shrink: 0;
+  width: 40px;
+  height: 24px;
+  border-radius: 14px;
+  background-color: var(--switch-off);
+  position: relative;
+  transition: background-color 0.15s;
+  cursor: pointer;
+}
+.switchOn { background-color: var(--brand-500); }
+.switchKnob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--white);
+  transition: transform 0.15s;
+}
+.switchOn .switchKnob { transform: translateX(16px); }
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.footer {
+  margin-top: 16px;
+  padding: 16px;
+  background-color: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.cancel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--header-primary);
+  background: none;
+  padding: 2px 16px;
+}
+.cancel:hover { text-decoration: underline; }
+.cancel:disabled { opacity: 0.5; cursor: not-allowed; }
+.create {
+  min-width: 130px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 3px;
+  background-color: var(--brand-500);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+.create:hover:not(:disabled) { background-color: var(--brand-560); }
+.create:disabled { opacity: 0.5; cursor: not-allowed; }

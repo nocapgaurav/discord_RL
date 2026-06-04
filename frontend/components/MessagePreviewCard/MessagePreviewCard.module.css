@@ -1,0 +1,65 @@
+/* Discord's delete/report modal renders the message in its standard channel-
+ * row layout: 40px avatar floats absolutely on the left, content gets a
+ * 72px left padding so it doesn't collide. Padding-y 10px matches the
+ * modal's preview card. The card itself (background + border-radius) lives
+ * on the parent ConfirmDangerModal's .preview wrapper. */
+.row {
+  position: relative;
+  padding: 2px 16px 2px 72px;
+  min-height: 22px;
+  word-break: break-word;
+}
+.avatarSlot {
+  position: absolute;
+  left: 16px;
+  top: 2px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 22px;
+}
+.author {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+}
+.timestamp {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.content {
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--text-normal);
+  white-space: break-spaces;
+}
+.attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+.attachmentImage {
+  max-width: 300px;
+  max-height: 300px;
+  width: auto;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+  object-fit: contain;
+}
+.attachmentFile {
+  display: inline-block;
+  font-size: 14px;
+  color: var(--text-normal);
+  background-color: var(--bg-secondary);
+  padding: 6px 10px;
+  border-radius: 4px;
+}

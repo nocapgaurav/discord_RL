@@ -1,0 +1,107 @@
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: var(--bg-tertiary);
+  box-shadow: rgba(2, 2, 3, 0.15) 0 0 0 1px;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.permName {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.roleCount {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.category {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.sep {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.elevated {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-tab-selected);
+}
+
+.moderator {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.description {
+  font-size: 14px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.ownerTag {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.empty {
+  padding: 24px 8px;
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+}

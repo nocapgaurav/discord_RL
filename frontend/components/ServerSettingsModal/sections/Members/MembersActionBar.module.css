@@ -1,0 +1,88 @@
+/* Floating, centred over the content region (sidebar ~31% / content ~69%). */
+.bar {
+  position: fixed;
+  bottom: 24px;
+  left: 65.5%;
+  transform: translateX(-50%);
+  z-index: 1250;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 660px;
+  max-width: calc(69% - 48px);
+  height: 54px;
+  box-sizing: border-box;
+  padding: 10px 16px;
+  background-color: var(--menu-bg);
+  border: 1px solid var(--app-frame-border);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  animation: members-action-bar-in 0.15s ease;
+}
+
+@keyframes members-action-bar-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.peopleIcon {
+  flex-shrink: 0;
+  color: var(--button-secondary-bg);
+}
+
+.count {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--header-primary);
+  white-space: nowrap;
+}
+
+.clear {
+  flex-shrink: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--text-link);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.clear:hover {
+  text-decoration: underline;
+}
+
+.banBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 3px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background-color: var(--red-500);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.banBtn:hover {
+  background-color: var(--red-400);
+}

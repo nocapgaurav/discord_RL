@@ -1,0 +1,272 @@
+/* ── Right-side search results pane — 419px wide, anchored under the
+   channel header (matches Discord's TOON .searchResultsWrap dims). */
+
+.pane {
+  width: 419px;
+  min-width: 419px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-secondary);
+  border-left: 1px solid var(--background-modifier-accent, rgba(255, 255, 255, 0.06));
+  min-height: 0;
+  font-family: var(--font-sans);
+}
+
+/* ── Top bar: count + Filters + Sort + close ───────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--background-modifier-accent, rgba(255, 255, 255, 0.06));
+  flex-shrink: 0;
+}
+
+.count {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--header-secondary);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.headerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--interactive-normal);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.headerBtn:hover {
+  color: var(--interactive-hover);
+  background-color: var(--bg-modifier-hover);
+}
+.btnGlyph { color: inherit; }
+.btnChevron { color: var(--interactive-muted); margin-left: 2px; }
+
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.closeBtn:hover {
+  color: var(--interactive-hover);
+  background-color: var(--bg-modifier-hover);
+}
+
+/* ── Sort dropdown menu ────────────────────────────────────────────────── */
+
+.sortWrap { position: relative; }
+.sortMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 220px;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  /* Ash-theme floating menu — same fix as the search dropdown above
+     (--menu-bg = #393b41, vs --bg-floating which can be pure-dark). */
+  background-color: var(--menu-bg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+  z-index: 50;
+}
+.sortItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  background: none;
+  border-radius: 4px;
+  color: var(--header-primary);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sortItem:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+.radio {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--interactive-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.radioOn {
+  border-color: var(--brand-500, #5865F2);
+}
+.radioDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--brand-500, #5865F2);
+}
+
+/* ── Body / channel groups / results ───────────────────────────────────── */
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+}
+.body::-webkit-scrollbar { width: 6px; }
+.body::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thin-thumb, rgba(255, 255, 255, 0.08));
+  border-radius: 3px;
+}
+
+.empty {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.group {
+  margin-bottom: 16px;
+}
+.groupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+  font-size: 13px;
+}
+.groupChannel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--header-primary);
+}
+.groupChannelIcon { color: var(--text-muted); flex-shrink: 0; }
+.groupKind {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row {
+  display: block;
+}
+.rowBtn {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background-color: var(--bg-tertiary);
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+.rowBtn:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+.rowContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.rowHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.rowName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rowTime {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.rowBody {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-normal);
+  word-wrap: break-word;
+  /* Clamp at 4 lines so a long message doesn't push other rows offscreen. */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Yellow/amber match highlight — Discord uses a brighter version of the
+   mention background. */
+.match {
+  background-color: rgba(250, 166, 26, 0.3);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* "Jump" label — fades in on row hover only, sits top-right. */
+.jumpHint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-link, #00aff4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.08s ease-out;
+}
+.rowBtn:hover .jumpHint { opacity: 1; }

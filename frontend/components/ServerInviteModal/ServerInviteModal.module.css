@@ -1,0 +1,134 @@
+/* Local extras for ServerInviteModal — most styling is reused from
+   GroupDMCreateModal.module.css (base) + CreateInviteModal.module.css. */
+
+/* Fallback bubble for an icon-less group DM row — a solid round avatar with a
+   centered people glyph, matching Discord's group rows in the invite picker. */
+.groupAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--brand-500);
+  color: var(--white);
+}
+
+/* Search row — pill input with a leading magnifier, matching OG Discord (the
+   shared .searchBox has no icon slot, so we render our own here). */
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  margin: 12px 0;
+  padding: 0 12px;
+  box-sizing: border-box;
+  background-color: var(--input-background, #1e1f22);
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  color: var(--text-muted, #949ba4);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text-normal, #dbdee1);
+  font-family: var(--font-sans);
+  font-size: 15px;
+}
+
+.searchInput::placeholder {
+  color: var(--text-muted, #949ba4);
+}
+
+/* Footer label — OG uses sentence case, normal weight (the shared .linkLabel is
+   uppercase + bold). Override locally without touching the settings modal. */
+.linkLabel {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary, #f2f3f5);
+}
+
+/* ── Spacing overrides — OG Discord uses a roomier 24px horizontal gutter and a
+   wider modal than the GroupDM base (16px). Applied alongside the base classes
+   on this modal only; the shared GroupDM/CreateInvite CSS is untouched. */
+.modal {
+  width: 480px;
+}
+
+.header {
+  padding: 16px 24px 8px;
+}
+
+.subhead {
+  margin: 0 24px 12px;
+}
+
+/* The search row + friend list + link section all sit in the 24px gutter. */
+.searchRow {
+  margin: 12px 24px;
+  width: auto;
+}
+
+/* Fixed list height so the modal doesn't shrink as search narrows the matches —
+   the list keeps its size and just shows empty space below (matches OG). The
+   base class sets `flex: 1; min-height: 0`, which otherwise collapses the list
+   to fit few results; pin both height and min-height to override that. */
+.friendList {
+  height: 360px;
+  min-height: 360px;
+  max-height: 360px;
+  padding: 0 16px;
+}
+
+.friendRow {
+  height: 52px;
+  padding: 0 8px;
+  gap: 14px;
+}
+
+/* Name + handle stacked vertically; flex-grows so the Invite button is always
+   pushed to the right edge — even on group rows that have no handle. */
+.meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Handle sits UNDER the name (not beside it), muted — matches OG. */
+.handle {
+  font-size: 13px;
+  color: var(--text-muted, #949ba4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Disabled "send a server invite link" footer — grayed out and
+   non-interactive (use the per-friend Invite buttons instead). */
+.disabledSection {
+  opacity: 0.45;
+  pointer-events: none;
+  user-select: none;
+}
+
+.linkSection {
+  margin: 0 24px;
+  padding-top: 16px;
+}

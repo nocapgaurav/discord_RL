@@ -1,0 +1,111 @@
+/* Portal-based tooltip — positioned in fixed coords by Tooltip.tsx.
+   `left`/`top` are the trigger's center-x and the tooltip's top edge;
+   we translate by -50% on x so the tooltip is centered horizontally. */
+
+/* Dimmed second line under the label (e.g. "Muted" on a muted server). Its
+   presence left-aligns the body so the two lines stack flush, matching Discord. */
+.sublabel {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.tooltip:has(.sublabel) {
+  text-align: left;
+}
+
+.tooltip {
+  position: fixed;
+  background: var(--bg-tooltip);
+  color: var(--header-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  /* `pre` (not `nowrap`) so labels that embed an explicit "\n" render on
+     multiple lines (e.g. the timestamp tooltip's "… at 6:53\nPM"), while
+     plain single-line labels still never wrap on width. */
+  white-space: pre;
+  text-align: center;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.24);
+  /* High Contrast Mode — white box around tooltips. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+}
+
+/* Arrow — rotated 10×10 square that overlaps the tooltip's edge by half its
+   height so it forms a continuous speech-bubble tail. Background matches the
+   tooltip body; only the two outward-facing border edges are visible. */
+.arrow {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--bg-tooltip);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* Success variant — green body + matching green arrow. Used for the
+   "Copied !" confirmation after a click-to-copy. The white text stays
+   readable against the green background. */
+.tooltipSuccess {
+  background: var(--status-online, #23a559);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+.tooltipSuccess .arrow {
+  background: var(--status-online, #23a559);
+}
+
+/* Top / bottom variants are centered horizontally on the trigger. */
+.posTop,
+.posBottom {
+  transform: translateX(-50%);
+}
+/* Right / left variants are centered vertically on the trigger. */
+.posRight,
+.posLeft {
+  transform: translateY(-50%);
+}
+
+/* Top variant — tooltip above the trigger, arrow at the BOTTOM pointing down. */
+.posTop .arrow {
+  bottom: -6px;
+  /* hide the two top-facing diamond edges; keep the two bottom-facing ones */
+  border-top-color: transparent;
+  border-left-color: transparent;
+}
+
+/* Bottom variant — tooltip below the trigger, arrow at the TOP pointing up. */
+.posBottom .arrow {
+  top: -6px;
+  border-bottom-color: transparent;
+  border-right-color: transparent;
+}
+
+/* Right variant — tooltip to the RIGHT of the trigger, arrow on the LEFT
+   edge pointing left (centered vertically; arrowShift nudges it on Y). */
+.posRight .arrow {
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  border-top-color: transparent;
+  border-right-color: transparent;
+}
+
+/* Left variant — tooltip to the LEFT of the trigger, arrow on the RIGHT edge. */
+.posLeft .arrow {
+  right: -6px;
+  left: auto;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+}

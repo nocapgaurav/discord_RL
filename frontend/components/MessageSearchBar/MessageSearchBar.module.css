@@ -1,0 +1,325 @@
+/* ── Channel-header message search bar + filter dropdown ──────────────────
+   The bar replaces the static "Search ${guildName}" placeholder div in the
+   channel header. Dropdown is anchored to the bottom-right of the bar and
+   stays inside the channel header's stacking context so it never overflows
+   the app frame's overflow:hidden. */
+
+.wrap {
+  position: relative;
+  width: 240px;
+  flex-shrink: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background-color: var(--bg-tertiary);
+  /* High Contrast Mode — white box around the search bar. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+}
+.bar[aria-expanded="true"] {
+  background-color: var(--input-background, var(--bg-tertiary));
+  outline: 1px solid var(--bg-modifier-active);
+  outline-offset: -1px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-normal);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  outline: none;
+}
+.input::placeholder {
+  color: var(--input-placeholder, var(--text-muted));
+}
+
+.endBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  border-radius: 3px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+button.endBtn:hover {
+  color: var(--interactive-hover);
+  background-color: var(--bg-modifier-hover);
+}
+
+/* ── Dropdown popover ──────────────────────────────────────────────────── */
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  /* TOON .s1 — 356 wide, 12/8 padding, 8px radius, soft drop shadow. */
+  width: 356px;
+  max-height: 480px;
+  /* Ash floating-menu color — matches the TOON's oklab(0.350185 ...) ≈
+     #393b41 (var --menu-bg). Using --bg-floating here would render the
+     pure-dark #111214 instead, mismatching the ash theme. */
+  background-color: var(--menu-bg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+  padding: 12px 8px;
+  overflow-y: auto;
+  z-index: 200;
+  /* Matches Discord's font + line-height inside the popover. */
+  font-family: var(--font-sans);
+  color: var(--header-primary);
+}
+.dropdown::-webkit-scrollbar { width: 4px; }
+.dropdown::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thin-thumb, rgba(255, 255, 255, 0.08));
+  border-radius: 2px;
+}
+
+/* TOON .s3 — section header row ("Filters"). 24px tall, 12px weight 600. */
+.sectionHeader {
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--header-secondary);
+}
+
+/* TOON .s2 — 4px gap between rows. */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.empty {
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Generic dropdown row — TOON .s5/.s6: 44px tall, 8px padding, 8px radius,
+   icon + two-line text (title + syntax/hint). */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 44px;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+}
+.row:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+/* Disabled has-picker row — sound / video etc. Stays visible so the user
+   knows the filter exists in Discord, but reads as un-clickable. */
+.rowDisabled,
+.rowDisabled:hover {
+  cursor: not-allowed;
+  background-color: transparent;
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.rowIcon {
+  flex-shrink: 0;
+  color: var(--interactive-normal);
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  flex: 1;
+}
+/* TOON .s8 — 14px/500 weight, 18px line-height, pure white. */
+.rowTitle {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--white, #fff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* TOON .s9 — 4px gap row holding syntax + hint. */
+.rowHint {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 18px;
+  /* Default color = the muted "hint" tone (TOON .s11). */
+  color: var(--interactive-normal);
+}
+/* TOON .s10 — "from:" / "in:" / "has:" syntax glyph: 14px/600, lighter gray. */
+.syntax {
+  font-family: inherit;
+  color: var(--header-secondary);
+  font-weight: 600;
+}
+
+/* Member picker — name + handle layout. */
+.memberRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.memberDisplay {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.memberHandle {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── Recent-search history ─────────────────────────────────────────────── */
+
+/* Header row: "History" label + clear-all trash button on the right. */
+.historyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  margin-top: 8px;
+}
+.historyHeaderLabel {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--header-secondary);
+}
+.clearBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: 3px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.clearBtn:hover {
+  color: var(--interactive-hover);
+  background-color: var(--bg-modifier-hover);
+}
+
+/* History entry — magnifier glyph + the search rendered as syntax + chips. */
+.historyRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+}
+.historyRow:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+.historyTokens {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Free-text portion of a recorded search. */
+.historyText {
+  font-size: 14px;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* `from:` / `in:` / `mentions:` / `has:` token — gray syntax prefix + a pill. */
+.historyToken {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.historyChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background-color: var(--bg-modifier-hover);
+  min-width: 0;
+}
+.chipIcon {
+  flex-shrink: 0;
+  color: var(--interactive-normal);
+}
+.chipLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Channel picker row name (no avatar, just hashtag/volume icon + name). */
+.channelName {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}

@@ -1,0 +1,35 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  margin: 16px;
+  /* Stick the intro (and the messages after it) to the bottom of the scroll
+     area when the thread is short, matching Discord's chat alignment. */
+  margin-top: auto;
+}
+.iconWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--bg-modifier-active);
+  color: var(--interactive-normal);
+}
+.iconLock {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  color: var(--interactive-normal);
+}
+.title {
+  margin: 8px 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  color: var(--header-primary);
+}
+.sub { font-size: 16px; color: var(--header-secondary); }
+.owner { color: var(--header-primary); font-weight: 600; }
+.privateHint { margin-top: 4px; font-size: 16px; color: var(--header-secondary); }

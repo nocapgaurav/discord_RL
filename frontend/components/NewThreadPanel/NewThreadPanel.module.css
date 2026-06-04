@@ -1,0 +1,139 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 480px;
+  max-width: 480px;
+  background-color: var(--bg-primary);
+  border-left: 1px solid var(--app-frame-border);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 8px 8px 8px 16px;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--app-frame-border);
+}
+.title { display: flex; align-items: center; gap: 8px; }
+.titleIcon { color: var(--header-secondary); opacity: 0.6; }
+.titleText { font-size: 16px; font-weight: 600; color: var(--header-primary); }
+.headerIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  color: var(--interactive-normal);
+  background: none;
+}
+.headerIcon:hover { color: var(--interactive-hover); background-color: var(--bg-modifier-hover); }
+
+/* ── Body: thread name + private toggle, bottom-aligned above the composer ── */
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+}
+.iconWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background-color: var(--bg-modifier-active);
+  color: var(--interactive-normal);
+}
+.iconLock {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  color: var(--interactive-normal);
+}
+.label {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+}
+.input {
+  margin-bottom: 24px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--bg-modifier-active);
+  border-radius: 8px;
+  background-color: var(--bg-search-input);
+  color: var(--text-normal);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  outline: none;
+}
+.checkboxRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 16px;
+  color: var(--header-secondary);
+  cursor: pointer;
+}
+.checkboxRow input { width: 24px; height: 24px; flex-shrink: 0; cursor: pointer; }
+.privateHint {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--header-secondary);
+}
+
+/* ── Starter-message composer ──────────────────────────────────────────────── */
+.composerWrap { flex-shrink: 0; padding: 0 16px 16px; }
+.error {
+  margin: 0 0 8px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-danger);
+}
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 16px;
+  border-radius: 8px;
+  background-color: var(--bg-secondary);
+}
+.composerError { box-shadow: 0 0 0 1px var(--text-danger); }
+.composerInput {
+  flex: 1;
+  min-height: 44px;
+  max-height: 200px;
+  padding: 11px 0;
+  border: none;
+  background: none;
+  outline: none;
+  resize: none;
+  color: var(--text-normal);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  line-height: 22px;
+}
+.composerInput::placeholder { color: var(--input-placeholder); }
+.emojiBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 44px;
+  flex-shrink: 0;
+  color: var(--interactive-normal);
+  background: none;
+}
+.emojiBtn:hover { color: var(--interactive-hover); }

@@ -1,0 +1,132 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+
+.cards {
+  display: flex;
+  gap: 8px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 142px;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--bg-modifier-faint);
+}
+
+.cardActive {
+  border-color: var(--brand-500);
+}
+
+.cardLocked {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--brand-500), var(--role-style-avatar-end));
+}
+
+.previewBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.previewName {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--role-style-accent);
+  line-height: 14px;
+}
+
+.previewMsg {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--header-primary);
+}
+
+/* ── Boosting banner ────────────────────────────────────────────────────────── */
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--bg-modifier-faint);
+  border-radius: 8px;
+  background: var(--bg-modifier-faint);
+}
+
+.bannerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bannerTitle {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  background: var(--boost-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bannerSub {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--header-secondary);
+}
+
+.bannerBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--boost-border);
+  border-radius: 8px;
+  background: var(--bg-modifier-hover);
+  color: var(--header-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: not-allowed;
+}

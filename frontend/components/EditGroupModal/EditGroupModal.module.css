@@ -1,0 +1,137 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px 16px;
+}
+
+/* Round 96px icon with a pencil overlay at the top-right. */
+.iconBtn {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--bg-modifier-hover, rgba(255, 255, 255, 0.06));
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.15s ease;
+}
+/* Brighten the circle slightly on hover (Discord's editable-icon affordance). */
+.iconBtn:hover {
+  background-color: var(--bg-modifier-active, rgba(255, 255, 255, 0.1));
+}
+.iconMedia {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+/* Default (no custom icon): the two-person silhouette glyph centered in the
+   gray circle. */
+.iconPlaceholder {
+  display: flex;
+  width: 96px;
+  height: 96px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--interactive-normal);
+  transition: color 0.15s ease;
+}
+/* Glyph brightens with the circle on hover. */
+.iconBtn:hover .iconPlaceholder {
+  color: var(--interactive-hover);
+}
+.iconPencil {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  /* Solid badge. The ring/"carve-out" is a border in the MODAL background
+     colour (--bg-primary), so the badge reads as punched out of the icon
+     circle the way Discord renders it. */
+  background-color: var(--edit-badge-bg);
+  border: 3px solid var(--bg-primary);
+  color: var(--interactive-normal);
+  transition: filter 0.15s ease, color 0.15s ease;
+}
+/* Hovering anywhere on the icon brightens the pencil badge (lightens the solid
+   --edit-badge-bg via filter so it never goes translucent) + its glyph. */
+.iconBtn:hover .iconPencil {
+  filter: brightness(1.18);
+  color: var(--interactive-hover);
+}
+
+.removeIcon {
+  margin-top: 10px;
+  border: 0;
+  background: none;
+  color: var(--text-danger, #f23f43);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.removeIcon:hover {
+  text-decoration: underline;
+}
+
+.nameInput {
+  width: 100%;
+  margin-top: 20px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--input-border, rgb(113, 142, 181));
+  border-radius: 4px;
+  background-color: var(--channel-textarea, rgba(0, 0, 0, 0.3));
+  color: var(--text-normal);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  outline: none;
+}
+.nameInput::placeholder {
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+}
+.cancelBtn,
+.saveBtn {
+  flex: 1;
+  height: 44px;
+  border: 0;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.cancelBtn {
+  background-color: var(--button-secondary-bg, #4e5058);
+  color: #fff;
+}
+.cancelBtn:hover {
+  background-color: var(--button-secondary-bg-hover, #6d6f78);
+}
+.saveBtn {
+  background-color: var(--brand-500, #5865f2);
+  color: #fff;
+}
+.saveBtn:hover {
+  background-color: var(--brand-560, #4752c4);
+}
+.cancelBtn:disabled,
+.saveBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

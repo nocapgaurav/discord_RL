@@ -1,0 +1,149 @@
+/* Forum "Get Started" onboarding checklist — moderator-only panel. */
+
+.panel {
+  margin: 8px 0 12px 0;
+  background-color: var(--settings-section-bg);
+  border: 1px solid rgba(151, 153, 159, 0.16);
+  border-radius: 12px;
+}
+
+.body {
+  padding: 16px;
+}
+
+/* ── Header row ─────────────────────────────────────────────────────────── */
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  color: var(--header-primary, #f2f3f5);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.count {
+  margin: 0;
+  color: var(--header-primary, #f2f3f5);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.modOnly {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--text-muted, #949ba4);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding-left: 8px;
+  color: var(--interactive-normal, #b5bac1);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.iconButton:hover {
+  color: var(--interactive-hover, #dbdee1);
+}
+
+/* ── Steps list ─────────────────────────────────────────────────────────── */
+.steps {
+  margin: 16px 0 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step {
+  list-style: none;
+}
+
+.stepButton {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  padding: 12px 18px;
+  background-color: var(--bg-tertiary);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+}
+
+.stepButton:hover {
+  background-color: var(--bg-modifier-hover, rgba(78, 80, 88, 0.32));
+}
+
+/* Status circle — empty ring when incomplete, filled green check when done. */
+.statusDot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border: 2px solid var(--interactive-muted, #4e5058);
+  border-radius: 50%;
+  color: var(--white, #ffffff);
+}
+
+.statusDotDone {
+  border-color: transparent;
+  background-color: var(--green-630);
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.stepTitle {
+  color: var(--header-primary, #f2f3f5);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.stepDescription {
+  margin-top: 4px;
+  color: var(--text-normal, #dbdee1);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+/* Completed rows dim their text (Discord greys out a done step). */
+.stepTitleDone,
+.stepDescriptionDone {
+  opacity: 0.5;
+}
+
+.stepChevron {
+  flex-shrink: 0;
+  align-self: center;
+  color: var(--interactive-normal, #b5bac1);
+}

@@ -1,0 +1,157 @@
+.root {
+  max-width: 660px;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--header-primary);
+}
+
+.desc {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--header-secondary);
+}
+
+/* ── Default Permissions (@everyone) card ───────────────────────────────────── */
+.defaultCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 74px;
+  margin-top: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.defaultCard:hover {
+  background: var(--bg-modifier-hover);
+}
+
+.defaultIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  color: var(--header-secondary);
+  flex-shrink: 0;
+}
+
+.defaultText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.defaultTitle {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+
+.defaultSub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--header-secondary);
+}
+
+.defaultChevron {
+  color: var(--interactive-normal);
+  flex-shrink: 0;
+}
+
+/* ── Search + Create row ────────────────────────────────────────────────────── */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.searchWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.createBtn {
+  flex-shrink: 0;
+  height: 40px;
+  white-space: nowrap;
+}
+
+.helper {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--header-secondary);
+}
+
+.helperLink {
+  color: var(--text-link, #00a8fc);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.helperLink:hover {
+  text-decoration: underline;
+}
+
+/* ── Column headers + list ──────────────────────────────────────────────────── */
+.tableHead {
+  display: flex;
+  align-items: center;
+  margin-top: 24px;
+  padding: 0 8px 8px;
+}
+
+.colRoles {
+  flex: 0 0 273px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--header-secondary);
+}
+
+.colMembers {
+  flex: 0 0 112px;
+  margin-left: 16px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--header-secondary);
+}
+
+.colActions {
+  flex: 1 0 88px;
+  margin-left: 16px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.empty {
+  margin: 16px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}

@@ -1,0 +1,77 @@
+{
+  "description": "Manifest of third-party static assets shipped under frontend/public/. Source of truth for the `pnpm assets` downloader — `assets` key feeds download-assets.mjs (video/image downloads); `emoji` key feeds build-emoji.mjs (Twemoji SVG + metadata pipeline).",
+  "assets": [
+    {
+      "dest": "public/images/clyde.png",
+      "sha256": "8f782f8ce761f522c13157bb2df929b5252f39a7011448bbe61f87296ab2d923",
+      "notes": "Clyde bot avatar — used as the author icon for system / ephemeral notifications."
+    },
+    {
+      "dest": "public/svg/illustrations/integrations.svg",
+      "sha256": "8671b634885a7e88ba6fcc505689dfb043a4246c0dea2704cd590cb0504ba76f",
+      "notes": "Channel-settings Integrations empty-state illustration (workshop scene)."
+    },
+    {
+      "dest": "public/videos/unlock-more-orbs.webm",
+      "sha256": "1950d090a67ef578499d21526718bbbbc01d5799318f64435930ecef3e524241",
+      "notes": "Nitro 'Unlock more Orbs' What's-New promo. Source URL TBD."
+    },
+    {
+      "dest": "public/videos/same-name-new-look.webm",
+      "sha256": "49f36bae4adf729fd7fef602c1abc8b1ce163f72edee89a64ad44970f5fff986",
+      "notes": "Nitro 'Same name. New look.' What's-New promo. Source URL TBD."
+    },
+    {
+      "dest": "public/videos/show-style-video.webm",
+      "sha256": "e7d9b53851e0284950b6f412687855eab36053ea225fb42c852dfc52d58e7da3",
+      "notes": "Nitro 'Show off your style' Best-of-Nitro tile. Source URL TBD."
+    },
+    {
+      "dest": "public/videos/changing-themes.webm",
+      "sha256": "f1a6a6b7512e50f319f8749704e31d40eb06d028c854d9fb86ba89ae05cc907d",
+      "notes": "Nitro 'Make this place your space' (themes) tile. Source URL TBD."
+    },
+    {
+      "dest": "public/videos/emoji-video.webm",
+      "sha256": "02961143ce638d79f492867d3c300377396dc5c8c5dfd1eff4ce091a448ab675",
+      "notes": "Nitro 'Up your emoji game' tile. Source URL TBD."
+    },
+    {
+      "dest": "public/videos/better-quality-video.webm",
+      "sha256": "2951de28d84d4fcba8b5c4db54b094b98dca5bfb168d77d356e9896708768a5f",
+      "notes": "Nitro 'No limits, all fun' (HD upload) tile. Source URL TBD."
+    },
+    {
+      "dest": "public/images/friends/space-pink-wumpus.svg",
+      "sha256": "c238360a11bda645ca5f7f6d43837a29398e8a4b835d513abd86cccee781fc79",
+      "notes": "Pink space wumpus mascot — Nitro hero + plan card. Source URL TBD."
+    },
+    {
+      "dest": "public/images/friends/space-green-wumpus.svg",
+      "sha256": "accc04586d71e1f7d9c6539ecccbc9866e70cf72db47047fbfe755b5c624f241",
+      "notes": "Green space wumpus mascot — Nitro Basic plan header. Source URL TBD."
+    },
+    {
+      "dest": "public/images/friends/jumping-wumpus.png",
+      "sha256": "30b4235a9a15735cae3f814c3389942356e6138fe5651945028afff3b421202b",
+      "notes": "Jumping wumpus — closing CTA on the Nitro page. Source URL TBD."
+    },
+    {
+      "dest": "public/images/friends/safety-shield.svg",
+      "sha256": "b099f8b8ffaa4811bd561c478085dff21e3e9997bbf27fa5a9ccf3d80ba51870",
+      "notes": "Safety shield illustration — hero on the 'Report Submitted' success step of the report-user flow."
+    },
+    {
+      "dest": "public/images/friends/wumpus.svg",
+      "sha256": "819bb47a631ebc67552c8f04ed0592dc60aa2c7574c2f4420a255fa7386271dc",
+      "notes": "Add-Friend empty-state wumpus. Source URL TBD."
+    }
+  ],
+  "emoji": {
+    "source": "@discordapp/twemoji (SVG glyphs) + unicode-emoji-json (metadata)",
+    "license": "Twemoji: CC-BY 4.0 (Twitter/jdecked). unicode-emoji-json: MIT.",
+    "builder": "scripts/build-emoji.mjs",
+    "output": "public/emoji/svg/*.svg + public/emoji/emoji-data.json",
+    "note": "Codepoint-named SVGs; emoji-data.json is the categorized picker dataset."
+  }
+}

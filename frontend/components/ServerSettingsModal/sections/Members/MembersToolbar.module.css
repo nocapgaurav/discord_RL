@@ -1,0 +1,62 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* sits inside the table card — horizontal inset matches the table rows (16px) */
+  padding: 16px 16px 14px;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--header-primary);
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchWrap {
+  width: 260px;
+}
+
+/* Solid control fill on the SearchInput pill (overrides its translucent
+   default) to match the page-size select + row checkboxes. */
+.searchWrap > div {
+  background-color: var(--members-control-bg);
+}
+
+.toolBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--members-toolbtn-bg);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--interactive-normal);
+  white-space: nowrap;
+}
+
+.toolBtn:hover {
+  background-color: var(--select-option-bg-hover);
+  color: var(--interactive-hover);
+}
+
+.prune {
+  color: var(--button-danger-text);
+}
+
+.prune:hover {
+  color: var(--button-danger-text);
+}

@@ -1,0 +1,568 @@
+/* ─────────────────────────────────────────────────────────────────────────
+ * Stickers section — Server Settings modal
+ * Pixel values mirror the reference Discord capture for this page.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+/* Outer column override — Stickers uses a wider 660px content column than
+ * the default 560px ServerSettings main column. */
+.column {
+  max-width: 660px;
+  gap: 24px;
+}
+
+/* ── "Get Boosted" hero (empty-state top banner) ───────────────────────────
+   Purple→pink gradient card with translucent boost-gem decorations in the
+   corners and a centered title / blurb / two white CTA buttons. */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: 40px 24px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-image: linear-gradient(95deg, #4a55d6 0%, #8b3fe8 55%, #c452d6 100%);
+}
+.heroGem {
+  position: absolute;
+  color: var(--white);
+  opacity: 0.18;
+  pointer-events: none;
+}
+.heroGemLeft {
+  left: -28px;
+  bottom: -34px;
+  transform: rotate(-12deg);
+}
+.heroGemRight {
+  right: -36px;
+  top: -40px;
+  transform: rotate(14deg);
+}
+.heroContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 420px;
+  text-align: center;
+}
+.heroTitle {
+  margin: 0;
+  color: var(--white);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+}
+.heroDesc {
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.heroButtons {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+.heroBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 130px;
+  height: 38px;
+  padding: 2px 16px;
+  background-color: var(--white);
+  color: var(--black);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  cursor: pointer;
+}
+.heroBtn:hover {
+  background-color: var(--nitro-cta-hover);
+}
+
+/* ── Compact "Get Boosted" promo banner (shown when all slots are full) ────
+   Horizontal blue→purple gradient bar: gem icon, title + one-line blurb, and a
+   white "Boost Server" button. Mirrors the reference toon (.s1). */
+.promoBanner {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  padding: 16px;
+  border-radius: 8px;
+  color: var(--white);
+  background-image: linear-gradient(90deg, rgb(52, 66, 217) 0%, rgb(155, 68, 247) 100%);
+}
+.promoGem {
+  flex-shrink: 0;
+  width: 28px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+}
+.promoBody {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 16px;
+}
+.promoTitle {
+  margin: 0 0 4px;
+  color: var(--white);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.promoText {
+  margin: 0;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+.promoBtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  height: 40px;
+  padding: 3px 11px;
+  background-color: var(--white);
+  color: var(--black);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  cursor: pointer;
+}
+.promoBtn:hover {
+  background-color: var(--nitro-cta-hover);
+}
+
+/* ── Upload instructions block (filled-state top region) ───────────────── */
+.instructions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.instructionsHeading {
+  margin: 0;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.instructionsText {
+  margin: 0;
+  color: var(--text-normal);
+  font-size: 12px;
+  line-height: 16px;
+}
+.instructionsLink {
+  color: var(--text-link);
+  text-decoration: none;
+  cursor: pointer;
+}
+.instructionsLink:hover { text-decoration: underline; }
+
+/* ── Boost timeline (pink stepper down the left edge) ──────────────────────
+   Each step is a flex row: a fixed 40px dot-gutter on the left (the connector
+   line is drawn behind the dot) and the step content on the right. */
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+.step {
+  position: relative;
+  padding-left: 40px;
+  padding-bottom: 24px;
+}
+/* Connector line — drawn from the dot's centre down to the next step's dot.
+   Colour reflects progress: reached steps are pink, locked steps are gray. */
+.step::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 10px;
+  bottom: -10px;
+  width: 2px;
+  background-color: var(--interactive-muted);
+}
+/* A step's downward connector is pink ONLY when the NEXT node is also reached.
+   "Free Slots" is the last reached node, so its connector (into the locked
+   levels) stays gray — hence pink is applied to "No Server Boost" alone. */
+.stepConnectorPink::before {
+  background-color: var(--boost-pink);
+}
+/* Locked steps keep the default gray connector — marker class for clarity. */
+.stepLocked::before {
+  background-color: var(--interactive-muted);
+}
+.stepLast::before {
+  display: none;
+}
+
+/* Dots sit in the 40px gutter, vertically aligned to the first line of text. */
+.dot {
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.dotPink {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background-color: var(--boost-pink);
+}
+/* Reached "Free Slots" node — 16px base scaled ×1.625 ≈ 26px, with the
+   reference drop shadow and a 10px white filled checkmark. */
+.dotCheck {
+  width: 26px;
+  height: 26px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background-color: var(--boost-pink);
+  color: var(--white);
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 4px 8px 0px;
+}
+.dotGray {
+  width: 12px;
+  height: 12px;
+  margin-left: 4px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background-color: var(--interactive-muted);
+}
+.stepContent {
+  min-width: 0;
+}
+
+/* ── "No Server Boost" plain text step ─────────────────────────────────── */
+.plainTitle {
+  margin: 0;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.plainText {
+  margin: 4px 0 0;
+  color: var(--text-normal);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* ── Boost level / free-slots panel (card with header + body) ──────────── */
+.panel {
+  background-color: rgba(151, 151, 159, 0.04);
+  border: 1px solid var(--app-frame-border);
+  border-radius: 8px;
+  box-shadow: rgba(0, 0, 0, 0.14) 0px 1px 4px 0px;
+  overflow: hidden;
+}
+
+/* Header shares the panel's surface — no darker bar, no divider, so it reads
+   as one continuous card with the sticker grid directly below it. */
+.headerSlots {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+}
+.headerSlotsInfo {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.headerSlotsTitle {
+  margin: 0;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.headerSlotsText {
+  margin: 0;
+  color: var(--text-normal);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+/* Free-slots upload button — brand-blue, matches the reference. */
+.uploadBtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 134px;
+  height: 32px;
+  padding: 3px 11px;
+  background-color: var(--brand-500);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  cursor: pointer;
+}
+.uploadBtn:hover {
+  background-color: var(--brand-560);
+}
+/* Shown only when every slot is full — green, per the reference (.s5 #006c37). */
+.unlockBtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 134px;
+  height: 32px;
+  padding: 3px 11px;
+  background-color: #006c37;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  cursor: pointer;
+}
+.unlockBtn:hover {
+  background-color: var(--button-positive-hover);
+}
+
+.headerLocked {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background-color: rgba(151, 151, 159, 0.08);
+  border-bottom: 1px solid var(--app-frame-border);
+  border-radius: 8px 8px 0 0;
+}
+.headerLockedShield {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  color: var(--interactive-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.headerLockedTitleWrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.headerLockedTitle {
+  margin: 0;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.headerLockedBoosts {
+  flex-shrink: 0;
+  color: var(--text-normal);
+  font-size: 14px;
+  line-height: 20px;
+}
+.headerLockedLock {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  color: var(--interactive-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Locked body (level 2/3) — sticker preview, copy, buy button ───── */
+.lockedBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+}
+.lockedSticker {
+  display: block;
+  width: 88px;
+  height: 60px;
+  margin-bottom: 16px;
+}
+.lockedText {
+  margin: 0 0 16px;
+  color: var(--text-normal);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+}
+.buyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  height: 40px;
+  padding: 0 16px;
+  background-color: var(--button-positive);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+/* ── Sticker grid (5 columns of 116px tiles, 10px gap) ─────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  padding: 0 16px 16px;
+}
+
+/* ── Empty slot placeholder (dashed box + grayscale peeling-wumpus svg) ──
+   Mirrors the reference toon (.s1): faint fill + dashed border. */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  border: 1px dashed var(--border-subtle);
+  border-radius: 8px;
+  background-color: rgba(151, 151, 159, 0.04);
+}
+.placeholderImg {
+  width: 70px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ── Individual sticker tile ───────────────────────────────────────── */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 140px;
+  padding: 12px;
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.tileImageWrap {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tileImage {
+  object-fit: contain;
+}
+.tileName {
+  width: 100%;
+  margin: 0;
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.tileUploader {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tileUploaderAvatar {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--brand-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 9px;
+  font-weight: 700;
+  overflow: hidden;
+}
+.tileUploaderName {
+  color: var(--text-normal);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+/* ── Hover action buttons (edit + remove) — column on the right ───── */
+.tileActions {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+.tile:hover .tileActions {
+  opacity: 1;
+  pointer-events: auto;
+}
+.tileActionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 24px;
+  background-color: var(--bg-primary);
+  color: var(--interactive-normal);
+  border: 1px solid rgba(30, 31, 34, 0.6);
+  box-shadow: rgba(0, 0, 0, 0.28) 0px 1px 5px 0px;
+  cursor: pointer;
+  padding: 0;
+}
+.tileActionBtn:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+.tileActionBtnDanger {
+  color: var(--text-danger);
+}

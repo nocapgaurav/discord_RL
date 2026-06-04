@@ -1,0 +1,110 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/inject_rl_components.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": ".*\\b(new\\s+table|new\\s+model|new\\s+migration|new\\s+component|new\\s+page|new\\s+view|create\\s+(?:a\\s+)?(?:table|model|migration|component|page|view)|build\\s+(?:a\\s+)?(?:new|from\\s+scratch)|implement\\s+(?:a\\s+|the\\s+)?(?:feature|page|view|flow|screen|module)|add\\s+(?:a\\s+|the\\s+)?(?:feature|page|view|flow|screen|module|endpoint))\\b.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '\\n[reuse-first reminder] Feature implementation likely involves new code. Before writing ANY new file (component, service, model, migration, page), run /before-write or invoke reuse-scout / schema-guard. The agent (not the user) is responsible for triggering this check whenever a new file is about to be created. See docs/REUSE_CHECKLIST.md.'"
+          }
+        ]
+      },
+      {
+        "matcher": "[\\s\\S]*(@coderabbitai|coderabbit\\.ai|coderabbit-ai|CodeRabbit|coderabbit|_:warning:\\s*Potential\\s+issue_|_:hammer_and_wrench:\\s*Refactor\\s+suggestion_|_:pencil2:\\s*Nitpick_|Actionable\\s+comments\\s+posted|Outside\\s+diff\\s+range\\s+comments|Comments\\s+suppressed\\s+due\\s+to\\s+low\\s+confidence|Summary\\s+by\\s+CodeRabbit|```suggestion)[\\s\\S]*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '\\n[coderabbit auto-delegation] The submitted prompt looks like CodeRabbit review content (matched on a known marker \\u2014 @coderabbitai mention, suggestion block, Potential issue / Refactor suggestion / Nitpick header, or similar). The main agent MUST auto-delegate to the coderabbit-fixer subagent (model: sonnet) WITHOUT waiting for /fix-coderabbit. Dispatcher protocol: parse each comment\\u2019s target file; for EACH target file acquire a per-file lock via `bash .claude/lib/session-lock.sh acquire cr-fixer:<file-sha1-12> $CLAUDE_SESSION_ID --note <path>` BEFORE spawning \\u2014 if acquire fails (exit 2), another Claude window is already fixing that file, so skip with \\u201cdeferring to other window\\u201d note and move to the next target. For new files (lock acquired) spawn a fresh coderabbit-fixer with run_in_background:true (parallel Agent calls in one message when multiple), passing CR_LOCK_KEY + CR_SESSION_ID into the prompt so the fixer can release on exit. For files already owned by an in-flight fixer in THIS session forward the comment via SendMessage. Track every spawn in the in-flight registry and surface the \\u201c## In-flight\\u201d block on every subsequent turn while any fixer is alive. Apply SAFE fixes automatically, surface STRUCTURAL via AskUserQuestion using the rich-context template (file:line in question text, each option spells out the concrete change and why a decision is needed), ALWAYS halt on FLAGGED branch-intent regions. See .claude/agents/coderabbit-fixer.md \\u201cDetection signals\\u201d + \\u201cConcurrency model\\u201d + \\u201cPer-file concurrency lock\\u201d, and CLAUDE.md \\u201cAuto-delegation triggers\\u201d + \\u201cMulti-window concurrency\\u201d + \\u201cLong-Running Processes\\u201d.'"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/block-destructive-git.js"
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e 'const i=JSON.parse(require(\"fs\").readFileSync(0,\"utf8\"));const p=(i.tool_input&&(i.tool_input.file_path||i.tool_input.filePath))||\"\";const fs=require(\"fs\");let exists=false;try{exists=fs.existsSync(p)}catch(e){}let msg=\"\";if(/backend\\/app\\/models\\/.*\\.py$/.test(p)&&!exists){msg=\"\\n[pre-write] new model at \"+p+\" — recommended: invoke schema-guard first to check for an existing table.\"}else if(/backend\\/alembic\\/versions\\/.*\\.py$/.test(p)&&!exists){msg=\"\\n[pre-write] new migration at \"+p+\" — recommended: invoke schema-guard first; confirm single Alembic head.\"}else if(/backend\\/app\\/services\\/.*\\.py$/.test(p)&&!exists){msg=\"\\n[pre-write] new service at \"+p+\" — recommended: invoke reuse-scout first.\"}else if(/frontend\\/components\\/common\\/[A-Z][^/]*\\/[A-Z][^/]*\\.tsx$/.test(p)&&!exists){msg=\"\\n[pre-write] new shared atom at \"+p+\" — recommended: invoke reuse-scout first (forking a common atom is the #1 duplication source).\"}else if(/frontend\\/app\\/.*\\/page\\.tsx$/.test(p)&&!exists){msg=\"\\n[pre-write] new page at \"+p+\" — keep page.tsx a thin wrapper; real composition lives in views/<Name>View.\"}if(msg)process.stdout.write(msg)'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e 'const i=JSON.parse(require(\"fs\").readFileSync(0,\"utf8\"));const p=(i.tool_input&&(i.tool_input.file_path||i.tool_input.filePath))||\"\";if(/backend\\/alembic\\/versions\\/.*\\.py$/.test(p)){process.stdout.write(\"\\n[schema-guard] migration edited — verify schema-guard ran; update SCHEMA_REUSE.md if reusable.\")}else if(/backend\\/app\\/models\\/.*\\.py$/.test(p)){process.stdout.write(\"\\n[schema-guard] model edited — verify FK/filter cols have index=True; update DATABASE_SCHEMA.md + SCHEMA_REUSE.md.\")}else if(/backend\\/app\\/services\\/.*\\.py$/.test(p)){process.stdout.write(\"\\n[reuse + query-perf] service edited — check for duplication; verify selectinload/joinedload on growing-table cascades; no N+1.\")}else if(/frontend\\/components\\/common\\/.*\\.tsx$/.test(p)){process.stdout.write(\"\\n[reuse] shared atom edited — if new, did reuse-scout approve? If extended, add a variant prop (don\\u2019t branch internally). Update COMMON_COMPONENTS.md.\")}else if(/frontend\\/components\\/.*\\.tsx$/.test(p)){process.stdout.write(\"\\n[reuse] frontend component edited — if new, check COMMON_COMPONENTS.md first.\")}else if(/frontend\\/app\\/.*\\.tsx$/.test(p)){process.stdout.write(\"\\n[ui-fidelity] page edited — no hardcoded data, no inline /api/ strings, no inline <svg>, no direct fetch, no inline static style.\")}else if(/frontend\\/views\\/.*\\.tsx$/.test(p)){process.stdout.write(\"\\n[ui-fidelity] view edited — no hardcoded data, no inline <svg>, no inline static style. Screenshot the affected route before declaring done.\")}'"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e 'const i=JSON.parse(require(\"fs\").readFileSync(0,\"utf8\"));const p=(i.tool_input&&(i.tool_input.file_path||i.tool_input.filePath))||\"\";const c=(i.tool_input&&(i.tool_input.content||i.tool_input.new_string))||\"\";if(/mutationFetcher/.test(c)&&!/\\bmutate\\s*\\(/.test(c)){process.stdout.write(\"\\n[swr-invalidation] \"+p+\" has mutationFetcher but no mutate(...) — UI will show stale data. Add the invalidation.\")}'"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/write-validation-marker.js"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/invalidate-validation-marker.js"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/record-session-touch.js"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/stop-validation-gate.js"
+          }
+        ]
+      }
+    ]
+  }
+}

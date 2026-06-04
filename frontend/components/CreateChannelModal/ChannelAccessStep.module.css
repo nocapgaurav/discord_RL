@@ -1,0 +1,219 @@
+/* Step-2 "Add members or roles" — shares the modal shell from
+   CreateChannelModal; these styles cover the header subtitle, the search +
+   list, and the Back/Skip footer. */
+
+.header {
+  padding: 16px;
+}
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--header-primary);
+  line-height: 1.25;
+}
+.close {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--interactive-normal);
+  background: none;
+}
+.close:hover { color: var(--interactive-hover); }
+.subtitle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--header-secondary);
+}
+.subtitleIcon {
+  position: relative;
+  display: inline-flex;
+  color: var(--interactive-normal);
+}
+.subtitleLock {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+}
+
+.body {
+  padding: 0 16px 8px;
+}
+
+/* Token input — selected role/member pills + an inline text field. */
+.tokenInput {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  min-height: 40px;
+  border-radius: 3px;
+  background-color: var(--input-background);
+}
+.tokenInput:focus-within { box-shadow: 0 0 0 1px var(--brand-500); }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--bg-modifier-selected);
+  color: var(--header-primary);
+  font-size: 14px;
+}
+.pillDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.pillRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.pillRemove:hover { color: var(--interactive-hover); }
+.searchInput {
+  flex: 1;
+  min-width: 100px;
+  height: 26px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--text-normal);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  outline: none;
+}
+.searchInput::placeholder { color: var(--text-muted); }
+
+.hint {
+  margin: 8px 2px 0;
+  font-size: 12px;
+  color: var(--header-secondary);
+}
+
+.list {
+  margin-top: 12px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+.sectionHeading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--header-secondary);
+  margin: 4px 0 8px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.row:hover { background-color: var(--bg-modifier-hover); }
+.rowOn { background-color: var(--bg-modifier-selected); }
+/* Right-aligned "Role" tag on role rows. */
+.rowTag {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+/* Member username handle shown after the display name. */
+.memberHandle {
+  font-size: 14px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.emptyRow {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Checkbox chrome — mirrors GroupDMCreateModal's check square. */
+.check {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--interactive-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+}
+.checkOn {
+  background-color: var(--brand-500);
+  border-color: var(--brand-500);
+}
+
+.memberName {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Footer (Back / Skip|Create) — matches the parent modal footer. */
+.footer {
+  margin-top: 16px;
+  padding: 16px;
+  background-color: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.back {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--header-primary);
+  background: none;
+  padding: 2px 16px;
+}
+.back:hover { text-decoration: underline; }
+.back:disabled { opacity: 0.5; cursor: not-allowed; }
+.create {
+  min-width: 130px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 3px;
+  background-color: var(--brand-500);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+.create:hover:not(:disabled) { background-color: var(--brand-560); }
+.create:disabled { opacity: 0.5; cursor: not-allowed; }

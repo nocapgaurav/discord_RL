@@ -1,0 +1,49 @@
+/* App shell — top bar over a rail + framed content row */
+.shell {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+}
+
+/* Body row: ServerRail | Content (sidebar + children) */
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  /* Positioning context for the user-panel overlay below — the panel needs to
+     escape `.content`'s overflow:hidden so it can visually span rail+sidebar. */
+  position: relative;
+  overflow: hidden;
+}
+
+/* User panel overlay — pinned to the bottom-left of `.body`, spanning the
+   server rail (80px) AND the channel/DM sidebar (resizable, default 240px).
+   `--dm-sidebar-width` is published by `DMSidebar.tsx` on each width change
+   and removed on unmount, so the overlay tracks the user's resized sidebar
+   and falls back to the default on routes where DMSidebar isn't mounted.
+   Width math: rail(80) + sidebar(dynamic) - left-inset(8) = 72 + sidebar. */
+.userPanelOverlay {
+  position: absolute;
+  /* Flush to the very bottom so no rail icon peeks BELOW the panel — the rail
+     scrolls cleanly behind it (matches Discord, where the last server icon sits
+     behind/at the user panel, not in a gap under it). */
+  bottom: 0;
+  left: 8px;
+  width: calc(72px + var(--dm-sidebar-width, 240px));
+  z-index: 5;
+}
+
+/* Inset content card: everything right of the rail, framed with a rounded
+   top-left corner and a hairline top + left border (matches Discord). */
+.content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  border-top: 1px solid var(--app-frame-border);
+  border-left: 1px solid var(--app-frame-border);
+  border-radius: 12px 0 0 0;
+  overflow: hidden;
+}

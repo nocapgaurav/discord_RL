@@ -1,0 +1,41 @@
+/* Discord-style diagonal facepile — two avatars merged into one circle.
+   The back face fills the top-left, the front face fills the bottom-right,
+   and the back face is masked to carve out a circular notch where the front
+   overlays it — matching Discord's `svg-mask-diagonal-facepile-back-*`
+   without depending on the surrounding surface color. */
+
+.wrap {
+  position: relative;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.face {
+  position: absolute;
+  width: 66.6667%;
+  height: 66.6667%;
+}
+
+.back {
+  top: 0;
+  left: 0;
+  /* Cut a 57%-of-side circular notch out of the back face at its bottom-right
+     corner — that's where the front face overlays. 50% of side would touch
+     the front circle exactly; the extra ~7% gives a ~2px visual gap on a 48px
+     container (scales proportionally for other sizes). */
+  -webkit-mask-image: radial-gradient(
+    circle farthest-side at 100% 100%,
+    transparent 57%,
+    #000 57%
+  );
+  mask-image: radial-gradient(
+    circle farthest-side at 100% 100%,
+    transparent 57%,
+    #000 57%
+  );
+}
+
+.front {
+  top: 33.3333%;
+  left: 33.3333%;
+}

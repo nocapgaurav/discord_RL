@@ -1,0 +1,257 @@
+/* ── ServerRail — 80px dark-tertiary column ──────────────────────────────── */
+.rail {
+  width: 80px;
+  min-width: 80px;
+  height: 100%;
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 8px between every rail item (icons + divider) so they don't crowd. */
+  gap: 8px;
+  padding-top: 0;
+  /* High Contrast Mode — white box around the server-rail column. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+  /* Reserve 64px at the bottom for the user-panel overlay (56px panel +
+     8px inset) — mirrors TOON .s2's `margin-bottom: 50px`. */
+  padding-bottom: 64px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+  position: relative;
+}
+.rail::-webkit-scrollbar { display: none; }
+
+/* ── Home / Discord logo button ─────────────────────────────────────────── */
+.homeBtn {
+  width: 80px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  position: relative;
+}
+.homeBtn .pill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--header-primary);
+  transition: height 0.15s ease;
+  height: 0;
+}
+.homeBtn:hover .pill { height: 20px; }
+.homeActive .pill { height: 40px !important; }
+
+.homeIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background-color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  transition: background-color 0.15s ease;
+  flex-shrink: 0;
+}
+.homeBtn:hover .homeIcon,
+.homeActive .homeIcon {
+  background-color: var(--brand-500);
+}
+
+/* ── Horizontal rule ────────────────────────────────────────────────────── */
+.divider {
+  width: 32px;
+  height: 2px;
+  background-color: rgba(255,255,255,0.08);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+/* ── Generic server item wrapper ────────────────────────────────────────── */
+.item {
+  position: relative;
+  width: 80px;
+  /* Accessibility › UI Density — vary the slot height around the fixed 48px
+     server icon (icon stays centred, so it never clips). This is what spaces
+     the server list tighter / wider. */
+  height: var(--density-rail-item-height, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.item .pill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--header-primary);
+  transition: height 0.15s ease;
+  height: 0;
+}
+/* Discord pill states, per TOON .s20 / .s25 / .s27:
+   - idle:    no pill          (height: 0)
+   - hover:   small (20px)     (.item:hover .pill)
+   - unread:  short (8px)      (.itemUnread .pill)
+   - hover+unread: grows to 28px so the pill still reacts
+   - selected: full (40px)     (.itemSelected .pill — always wins) */
+.item:hover .pill { height: 20px; }
+.itemUnread .pill { height: 8px; }
+.itemUnread:hover .pill { height: 28px; }
+.itemSelected .pill { height: 40px !important; }
+
+/* ── Mention / unread count badge — bottom-right of server icon ───────────
+   TOON .s14 (positioner) + .s15 (visual): red circle (#da3e44), white 12px
+   700 weight, min 16×16, auto-widens for 2+ digit counts (up to 22px for
+   "35" / "70"). Positioned bottom-right of the 40px icon. */
+.mentionBadge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Perfect circle for a single digit: equal min-width & height, border-radius
+     ≥ half-height, line-height: 1 so the glyph isn't clipped top/bottom. Only
+     widens into a pill for 2+ digit counts (padding kicks in then). */
+  min-width: 22px;
+  height: 22px;
+  /* Lock a single-digit badge to a perfect circle: width tracks height via
+     aspect-ratio, and min-width holds the floor. 2+ digit counts overflow the
+     square and widen into the rounded pill. */
+  aspect-ratio: 1;
+  width: auto;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: var(--badge-red);
+  border: 3px solid var(--bg-secondary);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── Server icon (acronym or image) ─────────────────────────────────────── */
+.serverIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background-color: var(--server-icon-default-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-normal);
+  overflow: hidden;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  user-select: none;
+  flex-shrink: 0;
+}
+.item:hover .serverIcon {
+  background-color: var(--brand-500);
+  color: white;
+}
+.itemSelected .serverIcon {
+  background-color: var(--brand-500);
+  color: white;
+}
+
+/* ── Unread-DM avatar (rail icon below Home) ─────────────────────────────── */
+/* DM rail items match the 48px icon row height; the rail's `gap` provides the
+   vertical breathing room (no extra slot padding needed). */
+.dmRailSlot { height: 48px; }
+/* 48px positioning context so the mention badge anchors to the icon's
+   bottom-right corner (overlapping it), not the wider 80px slot. */
+.dmRailIcon {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+.dmRailAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* DM avatars stay circular (people, not servers). */
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+/* 1:1 avatar fills the slot and clips to the circle. */
+.dmRailAvatar:not(.dmRailAvatarGroup) { overflow: hidden; }
+/* Group DM: the 40px facepile sits on a transparent background at rest; the
+   brand-blue circle only appears on hover / when the DM is selected. */
+.item:hover .dmRailAvatarGroup,
+.itemSelected .dmRailAvatarGroup {
+  background-color: var(--brand-500);
+}
+/* Only GROUP DMs enlarge on hover — the merged facepile sits at 40px inside the
+   48px slot so both circles fit; 1:1 avatars don't scale. */
+.item:hover .dmRailAvatarGroup {
+  transform: scale(1.1);
+}
+/* The badge sits ON the icon (bottom-right), overlapping it. */
+.dmRailIcon .mentionBadge {
+  bottom: -2px;
+  right: -2px;
+}
+
+/* Guild icon + acronym fallback now live in the shared
+   components/common/GuildIcon atom. */
+
+/* ── Circle action buttons (Add / Discover / Download) ──────────────────── */
+.circleIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background-color: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+.circleGreen { color: var(--rail-add-server-green); }
+.item:hover .circleGreen {
+  background-color: var(--rail-add-server-green);
+  color: var(--white);
+}
+.circleBlue { color: var(--rail-discover-blue); }
+.item:hover .circleBlue {
+  background-color: var(--rail-discover-blue);
+  color: var(--white);
+}
+
+/* Disabled rail item (Discover / Download Apps) — non-interactive, with a
+   not-allowed cursor and no hover affordances. */
+.itemDisabled {
+  cursor: not-allowed;
+}
+.itemDisabled:hover .pill {
+  height: 0;
+}
+.itemDisabled:hover .circleBlue {
+  background-color: var(--bg-secondary);
+  color: var(--rail-discover-blue);
+}

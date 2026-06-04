@@ -1,0 +1,380 @@
+/* ── Container ────────────────────────────────────────────────────────────── */
+.nitroSection {
+  margin-top: 20px;
+  border: 1px solid rgba(88, 101, 242, 0.6);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(88, 101, 242, 0.04);
+}
+
+/* ── Per-server header ────────────────────────────────────────────────────── */
+.nitroHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nitroUnlockBtn {
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+
+/* ── Two-column grid ──────────────────────────────────────────────────────── */
+.nitroTwoCol {
+  display: grid;
+  grid-template-columns: 1fr 230px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── Left column ──────────────────────────────────────────────────────────── */
+.nitroLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Title block ──────────────────────────────────────────────────────────── */
+.nitroTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nitroTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary);
+}
+
+.nitroDesc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ── Field group (each setting row) ──────────────────────────────────────── */
+.nitroFieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nitroFieldLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--header-secondary);
+}
+
+/* ── Theme swatch row ─────────────────────────────────────────────────────── */
+.nitroThemeRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.nitroColorGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.nitroSwatchWrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: not-allowed;
+  flex-shrink: 0;
+}
+
+.nitroSwatch {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+}
+
+.nitroSwatchPrimary {
+  background: #7b2d8b;
+}
+
+.nitroSwatchAccent {
+  background: #2d6e3e;
+}
+
+.nitroSwatchPen {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 50%;
+  color: #fff;
+  pointer-events: none;
+}
+
+.nitroColorLabel {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── Button row ───────────────────────────────────────────────────────────── */
+.nitroBtnRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nitroFillBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 16px;
+  background: var(--brand-500);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: not-allowed;
+  opacity: 0.7;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+
+.nitroOutlineBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--text-normal);
+  border: 1px solid var(--interactive-muted);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: not-allowed;
+  opacity: 0.7;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+
+/* ── Badge note ───────────────────────────────────────────────────────────── */
+.nitroBadgeNote {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── Right column ─────────────────────────────────────────────────────────── */
+.nitroRight {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── "Nitro Preview" label ────────────────────────────────────────────────── */
+.nitroPreviewLabel {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--header-secondary);
+}
+
+/* ── NEON SPACE theme button ──────────────────────────────────────────────── */
+.neonSpaceBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  height: 34px;
+  background: linear-gradient(90deg, #0d0f1a 0%, #1a1040 50%, #0d0f1a 100%);
+  border: 1px solid rgba(88, 101, 242, 0.4);
+  border-radius: 20px;
+  cursor: not-allowed;
+  gap: 8px;
+  opacity: 0.9;
+}
+
+.neonSparkle {
+  font-size: 11px;
+  color: #a8b3ff;
+  flex-shrink: 0;
+}
+
+.neonSpaceText {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #a8b3ff;
+  font-family: var(--font-sans);
+}
+
+/* ── Mini profile preview card ────────────────────────────────────────────── */
+.nitroPreviewCard {
+  background: var(--bg-floating);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), rgba(255,255,255,0.06) 0 0 0 1px;
+}
+
+.nitroCardBanner {
+  width: 100%;
+  height: 56px;
+  background: linear-gradient(135deg, #7b2d8b 0%, #4752c4 60%, #2d5a8b 100%);
+}
+
+.nitroCardAvatarRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 10px 6px;
+  margin-top: -22px;
+}
+
+.nitroCardAvatarWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.nitroCardAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 4px solid var(--bg-floating);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+}
+
+.nitroCardStatus {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green-360);
+  border: 2px solid var(--bg-floating);
+}
+
+.nitroCardAddStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  background: var(--bg-secondary);
+  border: none;
+  border-radius: 10px;
+  font-size: 10px;
+  color: var(--text-muted);
+  cursor: not-allowed;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  margin-bottom: 2px;
+  flex-shrink: 0;
+}
+
+.nitroCardInfo {
+  padding: 4px 10px 10px;
+}
+
+.nitroCardName {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--header-primary);
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.nitroCardUsernameRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nitroCardUsername {
+  font-size: 11px;
+  color: var(--header-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nitroCardBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  background: var(--brand-500);
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+.nitroFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+
+.nitroFooterText {
+  font-size: 14px;
+  color: var(--text-normal);
+}
+
+.nitroLink {
+  color: var(--text-link);
+  font-weight: 500;
+}
+
+.nitroGetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 18px;
+  background: #fff;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: not-allowed;
+  opacity: 0.8;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+}

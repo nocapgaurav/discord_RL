@@ -1,0 +1,161 @@
+/* Forum-channel Overview tab — sections beyond the shared OverviewContent. */
+
+/* Post Guidelines editor is taller for forums. */
+.guidelines {
+  min-height: 200px;
+}
+
+.sectionHelp {
+  margin: 0 0 12px 0;
+  color: var(--header-secondary, #b5bac1);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.subheading {
+  margin: 0 0 8px 0;
+  color: var(--header-primary, #f2f3f5);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.labelSpaced {
+  margin-top: 16px;
+}
+
+/* ── Primary (blurple) button — Create Tag / Select emoji ───────────────── */
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  height: 38px;
+  padding: 7px 15px;
+  background-color: var(--brand-500, #5865f2);
+  color: var(--white, #ffffff);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.primaryButton:hover {
+  background-color: var(--brand-560, #4752c4);
+}
+
+/* ── Tags list ──────────────────────────────────────────────────────────── */
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* Round blurple "+" button that opens the Create Tag modal. */
+.tagAddButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  color: var(--white, #ffffff);
+  background-color: var(--brand-500, #5865f2);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.tagAddButton:hover {
+  background-color: var(--brand-560, #4752c4);
+}
+
+/* ── Require-tags checkbox ──────────────────────────────────────────────── */
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--header-secondary, #b5bac1);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  accent-color: var(--brand-500, #5865f2);
+  cursor: pointer;
+}
+
+/* ── Default Reaction ───────────────────────────────────────────────────── */
+.reactionRow {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.reactionPickerWrap {
+  position: relative;
+}
+
+.reactionPreview {
+  position: relative;
+  flex: 1;
+  max-width: 530px;
+  min-height: 140px;
+  padding: 16px;
+  background-color: var(--bg-secondary, #2b2d31);
+  border: 1px solid rgba(151, 153, 159, 0.16);
+  border-radius: 8px;
+}
+
+.previewLines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 60%;
+}
+
+.previewLine,
+.previewLineShort {
+  height: 10px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.previewLineShort {
+  width: 70%;
+}
+
+.previewThumb {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.previewReaction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  padding: 4px 8px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  color: var(--header-secondary, #b5bac1);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+}

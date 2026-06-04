@@ -1,0 +1,136 @@
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+
+.help {
+  margin: 0;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+.input {
+  width: 100%;
+  max-width: 400px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  background-color: var(--input-bg-inset);
+  color: var(--text-normal);
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--brand-500);
+}
+
+.input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.colorRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.defaultSwatch {
+  width: 50px;
+  height: 50px;
+  border-radius: 4px;
+  border: 0;
+  background-color: var(--role-default-color);
+  cursor: pointer;
+}
+
+.presets {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.presetRow {
+  display: flex;
+  gap: 10px;
+}
+
+.preset {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  border: 0;
+  cursor: pointer;
+}
+
+.swatchSelected {
+  outline: 2px solid var(--white);
+  outline-offset: 1px;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--divider);
+}
+
+.toggleText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 480px;
+}
+
+.toggleTitle {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+
+.toggleHelp {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+.viewAsWrap {
+  display: inline-flex;
+}
+
+.viewAsBtn {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--bg-modifier-hover);
+  color: var(--text-normal);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.viewAsBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

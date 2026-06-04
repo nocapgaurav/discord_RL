@@ -1,0 +1,176 @@
+/* ── DnD-aware server rail layer ─────────────────────────────────────────── */
+
+/* Wrapper around the rail's draggable region (between the home divider and
+   the static action buttons). Adopts the same 80px column geometry. */
+.dndArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80px;
+  flex-shrink: 0;
+}
+
+/* Invisible full-rail drop zone backing the empty-space extraction target.
+   Spans the whole rail column (its positioned ancestor is `.rail`) so dnd-kit
+   can measure a rect over the empty area below the icons. `pointer-events:none`
+   keeps it from ever intercepting clicks — dnd-kit detects it by rect math,
+   not DOM events. */
+.railRoot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Each top-level slot is the rail's standard 80×48 cell so the DnD layer
+   visually matches the pre-DnD rail. */
+.slot {
+  position: relative;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Discord's vertical rhythm between guild icons — each slot is the 48px
+     icon cell; without this gap the filled tiles stack flush and touch. */
+  margin-bottom: 8px;
+  /* Stop the browser's native drag / text-selection from stealing the pointer
+     gesture before dnd-kit's sensor activates. */
+  user-select: none;
+  -webkit-user-drag: none;
+  touch-action: none;
+}
+
+/* While the item is being dragged, fade its in-place footprint so the
+   DragOverlay floating preview reads as "the active one". */
+.slotDragging {
+  opacity: 0.4;
+}
+
+/* ── Insertion indicator (4×32 vertical pill between siblings) ──────────── */
+.dropIndicator {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--brand-500);
+  pointer-events: none;
+  transition: transform 80ms ease;
+  z-index: 3;
+}
+.dropIndicatorBefore { top: -2px; }
+.dropIndicatorAfter { bottom: -2px; }
+
+/* ── Merge ring on the target icon ──────────────────────────────────────── */
+.mergeRing::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 16px;
+  right: 16px;
+  border: 2px solid var(--brand-500);
+  border-radius: 16px;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px var(--brand-500-alpha-18);
+}
+
+/* ── Folder mini-grid (collapsed tile) ──────────────────────────────────── */
+.folderTile {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background-color: var(--bg-modifier-faint);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  padding: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-radius 0.15s ease;
+  user-select: none;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.folderTile:hover {
+  background-color: var(--brand-500-alpha-30);
+}
+
+/* When the folder has a custom color, render a faint background tint on top
+   of the base modifier so it stays legible in dark mode. */
+.folderTileTinted {
+  background-image: linear-gradient(0deg, var(--folder-tint), var(--folder-tint));
+}
+
+.folderSlot {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: var(--text-muted);
+}
+
+/* +N overflow badge — fills the 4th slot when folder has >4 guilds. */
+.folderOverflow {
+  background-color: var(--bg-tertiary);
+  color: var(--text-normal);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* ── Folder expanded (column of children inline in the rail) ────────────── */
+/* The tinted container is inset from the 80px rail (64px, centred) so it
+   doesn't touch the list-space borders. The 80px child slots overflow it and
+   stay centred, so each 48px icon sits over the tint while the hover/active
+   pill still lands at the rail's left edge (outside the container). `gap`
+   adds a little breathing room between stacked servers. */
+.folderExpanded {
+  width: 64px;
+  background-color: var(--bg-modifier-faint);
+  background-image: linear-gradient(0deg, var(--folder-tint, transparent), var(--folder-tint, transparent));
+  border-radius: 18px;
+  padding: 4px 0 8px;
+  margin: 2px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* The open-folder header — 80×24 click target with a small down-caret. */
+.folderHeader {
+  width: 80px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--interactive-normal);
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.folderHeader:hover {
+  color: var(--interactive-hover);
+}
+
+/* ── DragOverlay preview ────────────────────────────────────────────────── */
+.dragPreview {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-drag-overlay);
+  transform: rotate(-4deg);
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+}

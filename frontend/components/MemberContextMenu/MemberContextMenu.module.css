@@ -1,0 +1,6 @@
+/* Colored role dot shown on the left of each role row in the Roles submenu. */
+.roleDot {
+  display: inline-block;
+  border-radius: 50%;
+  flex-shrink: 0;
+}

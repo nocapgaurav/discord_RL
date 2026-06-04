@@ -1,0 +1,6 @@
+
+# Generated emoji assets (pnpm assets / postinstall)
+/public/emoji/
+
+# Runtime user uploads (avatars, banners, guild icons, emojis, stickers)
+/public/uploads/

@@ -1,0 +1,12 @@
+{
+  "session_id": "2e4f6a9c-7e8a-4355-8d90-1f942951b2db",
+  "started_at": "2026-06-01T14:29:01.650Z",
+  "last_touched": "2026-06-01T14:52:39.236Z",
+  "files": [
+    "backend/app/api/sql.py",
+    "frontend/components/ServerSettingsModal/sections/Invites/CreateInviteModal.tsx",
+    "frontend/components/UserSettingsModal/AccessibilityContent.tsx",
+    "frontend/scripts/build-gifs.mjs",
+    "frontend/scripts/build-stickers.mjs"
+  ]
+}

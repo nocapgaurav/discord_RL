@@ -1,0 +1,35 @@
+/* Generic empty-state shell — centered illustration on top, then a bold
+   heading, then a body line. Upstream candidate to rl_components. */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 56px 24px;
+  color: var(--text-muted);
+}
+
+.illustration {
+  margin-bottom: 28px;
+  color: var(--bg-modifier-active);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  line-height: 20px;
+}
+
+.body {
+  margin: 0;
+  max-width: 320px;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--text-muted);
+  font-weight: 400;
+}

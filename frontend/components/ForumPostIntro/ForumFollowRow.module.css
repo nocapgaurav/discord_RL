@@ -1,0 +1,71 @@
+/* Follow / Copy-Link divider row under a forum post's OP message. */
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-top: 1px solid rgba(151, 153, 159, 0.16);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.followButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 3px 11px;
+  color: var(--white, #fbfbfb);
+  background-color: rgba(152, 152, 158, 0.08);
+  border: 1px solid rgba(151, 153, 159, 0.04);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.followButton:hover {
+  background-color: rgba(152, 152, 158, 0.16);
+}
+
+.following {
+  color: var(--brand-400, #949cf7);
+}
+
+.iconButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--white, #fbfbfb);
+  background-color: rgba(152, 152, 158, 0.08);
+  border: 1px solid rgba(151, 153, 159, 0.04);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.iconButton:hover {
+  background-color: rgba(152, 152, 158, 0.16);
+}
+
+.copied {
+  position: absolute;
+  top: -26px;
+  right: 0;
+  padding: 4px 8px;
+  background-color: var(--bg-tertiary, #1e1f22);
+  border-radius: 4px;
+  color: var(--text-normal, #dbdee1);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}

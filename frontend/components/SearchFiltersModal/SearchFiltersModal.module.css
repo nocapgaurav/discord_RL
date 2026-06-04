@@ -1,0 +1,449 @@
+/* ── "Filters" modal — opens from the search dropdown's "More filters" row
+   AND from the results-pane Filters button. Matches Discord's TOON .s1: ash
+   floating-menu bg, 12px radius, 480px wide, 12px/24px shadow. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  max-height: min(800px, calc(100vh - 64px));
+  padding: 8px 0 16px;
+  /* Ash floating-menu — TOON .s1 oklab(0.350185 ...) ≈ var(--menu-bg). */
+  background-color: var(--menu-bg);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+  font-family: var(--font-sans);
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px 8px;
+  flex-shrink: 0;
+}
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--white);
+}
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: #c5c6ca;
+  cursor: pointer;
+}
+.closeBtn:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--interactive-hover);
+}
+
+/* ── Body ──────────────────────────────────────────────────────────────── */
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 24px;
+}
+.body::-webkit-scrollbar { width: 6px; }
+.body::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thin-thumb, rgba(255, 255, 255, 0.08));
+  border-radius: 3px;
+}
+
+.section {
+  padding: 12px 0 20px;
+}
+.section + .section {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 16px;
+}
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.sectionLabel {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--white);
+}
+.sectionDesc {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--header-secondary);
+}
+.sectionControl {
+  display: block;
+}
+
+/* ── Dropdown-style multi-select input shell ──────────────────────────── */
+
+.dropdownWrap {
+  position: relative;
+}
+.dropdownInput {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0 0 8px;
+  background-color: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: var(--white);
+}
+.dropdownInputOpen {
+  border-color: var(--brand-500, #5865f2);
+}
+.dropdownInputDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  min-height: 38px;
+  padding: 4px 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 6px 0 4px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  font-size: 13px;
+}
+.chipText {
+  white-space: nowrap;
+}
+.chipIcon {
+  color: var(--text-muted);
+}
+.chipRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.chipRemove:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--white);
+}
+
+.dropdownTextInput {
+  flex: 1;
+  min-width: 80px;
+  height: 24px;
+  padding: 0 4px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-size: 14px;
+  font-family: inherit;
+}
+.dropdownTextInput::placeholder {
+  color: var(--text-muted);
+}
+
+.placeholderText {
+  color: var(--text-muted);
+  font-size: 14px;
+  padding-left: 4px;
+}
+
+.chevronBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 38px;
+  margin: 0;
+  background: none;
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+}
+
+/* ── Native select fallback (Author Type / Pinned) ─────────────────────── */
+
+.nativeSelect {
+  appearance: none;
+  width: 100%;
+  height: 38px;
+  padding: 0 4px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.nativeSelect:disabled {
+  cursor: not-allowed;
+}
+.nativeSelect option {
+  background-color: var(--menu-bg);
+  color: var(--white);
+}
+
+/* ── Dropdown list popover (multi-select rows) ─────────────────────────── */
+
+.dropdownList {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  max-height: 260px;
+  overflow-y: auto;
+  background-color: var(--menu-bg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.24);
+}
+.dropdownList::-webkit-scrollbar { width: 6px; }
+.dropdownList::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thin-thumb, rgba(255, 255, 255, 0.08));
+  border-radius: 3px;
+}
+.dropdownEmpty {
+  padding: 12px;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.dropdownRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  color: var(--white);
+  font-size: 14px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dropdownRow:hover {
+  background-color: var(--bg-modifier-hover);
+}
+.dropdownRowDisabled,
+.dropdownRowDisabled:hover {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background-color: transparent;
+}
+.dropdownRowText {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dropdownRowIcon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid var(--interactive-muted);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.checkOn {
+  background-color: var(--brand-500, #5865f2);
+  border-color: var(--brand-500, #5865f2);
+}
+
+/* ── Date section ──────────────────────────────────────────────────────── */
+
+.addDateBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background-color: rgba(151, 151, 159, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.addDateBtn:hover {
+  background-color: rgba(151, 151, 159, 0.16);
+}
+
+.dateRow {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.dateMode,
+.dateInput {
+  height: 38px;
+  padding: 0 8px;
+  background-color: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 14px;
+}
+.dateMode { appearance: none; }
+.dateMode option {
+  background-color: var(--menu-bg);
+  color: var(--white);
+}
+.dateClear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.dateClear:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--white);
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+.clearBtn {
+  background: none;
+  border: none;
+  color: var(--brand-500, #5865f2);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 4px;
+}
+.clearBtn:hover {
+  text-decoration: underline;
+}
+.clearBtnDisabled,
+.clearBtnDisabled:hover {
+  opacity: 0.5;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cancelBtn,
+.applyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.cancelBtn {
+  background-color: rgba(151, 151, 159, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--white);
+}
+.cancelBtn:hover {
+  background-color: rgba(151, 151, 159, 0.16);
+}
+.applyBtn {
+  background-color: var(--brand-500, #5865f2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--white);
+}
+.applyBtn:hover {
+  filter: brightness(1.05);
+}
+.applyBtnDisabled,
+.applyBtnDisabled:hover {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: none;
+}

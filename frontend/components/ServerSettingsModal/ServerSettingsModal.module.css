@@ -1,0 +1,497 @@
+/* ════════════ Server Settings — nav + content (chrome lives in SettingsModalShell) ════════════ */
+
+/* ── Left sidebar region (nav hugs the centre line) ─────────────── */
+/* Discord's settings split is ~31% sidebar / ~69% content, with the nav
+   right-aligned against the centre divide. flex-basis 0 + the 31/69 grow
+   ratio keeps that proportion regardless of the content's intrinsic width. */
+.sidebarRegion {
+  flex: 31 1 0;
+  display: flex;
+  justify-content: flex-end;
+  background-color: var(--bg-secondary);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.sidebarRegion::-webkit-scrollbar { width: 0; }
+
+.nav {
+  width: 264px;
+  flex-shrink: 0;
+  padding: 60px 6px 60px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.navServerName {
+  flex-shrink: 0;
+  padding: 0 10px 6px;
+  color: var(--channels-default);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navGroupLabel {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  color: var(--channels-default);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navItem,
+.navItemDanger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-shrink: 0;
+  margin-bottom: 2px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--interactive-normal);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-align: left;
+  cursor: pointer;
+}
+.navItem:hover:not(:disabled) {
+  background-color: var(--bg-modifier-hover);
+  color: var(--text-normal);
+}
+.navItem:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.navItemActive,
+.navItemActive:hover {
+  background-color: var(--nav-item-active-bg);
+  color: var(--white);
+}
+.navItemDanger {
+  /* Softer salmon-red for the label + trash icon (icon inherits currentColor). */
+  color: var(--button-danger-text);
+}
+.navItemDanger:hover {
+  background-color: var(--button-danger-hover-bg);
+  color: var(--button-danger-text);
+}
+.navItemLabel {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.navItemTrailing {
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.navDivider {
+  flex-shrink: 0;
+  height: 1px;
+  margin: 8px 10px;
+  background-color: var(--app-frame-border);
+}
+
+/* ~3 nav-rows of empty space below "Delete Server" so the last item isn't
+   flush against the bottom of the scroll area. */
+.navBottomSpacer {
+  flex-shrink: 0;
+  height: 96px;
+}
+
+.main {
+  display: flex;
+  flex-direction: row;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 40px;
+  padding: 60px 40px 100px 40px;
+}
+.mainColumn {
+  flex: 1 1 auto;
+  max-width: 740px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* ── Placeholder for not-yet-built sections ─────────────────────── */
+.placeholder {
+  padding: 60px 40px;
+  max-width: 740px;
+}
+.placeholderText {
+  margin-top: 8px;
+  color: var(--interactive-normal);
+  font-size: 14px;
+}
+
+/* ── Headings / fields ──────────────────────────────────────────── */
+.sectionHeading {
+  margin: 0;
+  color: var(--white);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.sectionDesc {
+  margin: 8px 0 0;
+  color: var(--text-normal);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+.fieldLabel {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  margin-bottom: 8px;
+}
+.fieldLabelGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.fieldLabelGroup .fieldLabel { margin-bottom: 0; }
+.fieldHelper {
+  color: var(--interactive-normal);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+/* ── Text inputs / textarea ─────────────────────────────────────── */
+.inputWrap {
+  display: flex;
+  background-color: var(--input-wrap-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+}
+.textInput {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+.textArea {
+  width: 100%;
+  min-height: 88px;
+  padding: 12px 10px;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+}
+.textInput::placeholder,
+.textArea::placeholder { color: var(--input-placeholder); }
+.textInput:focus-visible,
+.textArea:focus-visible,
+.traitInput:focus-visible,
+.gameInput:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 1px;
+}
+
+/* ── Divider between fields ─────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background-color: var(--divider-subtle);
+}
+
+/* ── Icon controls (buttons are the shared common/Button atom) ──── */
+.inlineControl {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── Banner swatch grid ─────────────────────────────────────────── */
+.swatchGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.swatchWrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 64px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.swatchWrapSelected {
+  box-shadow: 0 0 0 2px var(--brand-selected-ring);
+}
+.swatch {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--app-frame-border);
+  border-radius: 8px;
+}
+
+/* ── Inline field-level error message (save/upload failure) ─────── */
+.fieldError {
+  margin-top: 8px;
+  color: var(--text-danger);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* ── Disabled section (visible but inactive) ────────────────────── */
+.sectionDisabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ── Traits ─────────────────────────────────────────────────────── */
+.traitGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.traitInputWrap {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  background-color: var(--input-wrap-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.traitEmoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  flex-shrink: 0;
+  color: var(--interactive-normal);
+}
+.traitInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px 0 2px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+.traitInput::placeholder { color: var(--input-placeholder); }
+
+/* ── Games ──────────────────────────────────────────────────────── */
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.legend {
+  padding: 0;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.fieldset .fieldHelper { margin-bottom: 8px; }
+.gameSearch {
+  display: flex;
+  align-items: center;
+  background-color: var(--input-wrap-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+}
+.gameInput {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+.gameInput::placeholder { color: var(--input-placeholder); }
+.gameSearchBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 38px;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+
+/* ── Private Profile ────────────────────────────────────────────── */
+.privateRow {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  align-items: flex-start;
+}
+.privateHalf {
+  flex: 1 1 50%;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.privatePreview {
+  flex: 1 1 50%;
+  min-width: 0;
+  transition: opacity 0.2s ease;
+}
+.privateInfo {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sampleDimmed { opacity: 0.5; }
+.sampleQ {
+  color: var(--white);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+}
+.toggle {
+  flex-shrink: 0;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+  background-color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.toggleOn { background-color: var(--brand-500); }
+.toggleKnob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--white);
+  transition: transform 0.15s ease;
+}
+.toggleOn .toggleKnob { transform: translateX(16px); }
+
+/* ── Live preview ───────────────────────────────────────────────── */
+/* Card chrome lives in components/common/ServerPreviewCard; these are the
+   `meta` content styles passed into it (stats / est / description). */
+.previewColumn {
+  flex: 0 0 300px;
+  align-self: flex-start;
+  position: sticky;
+  top: 60px;
+}
+
+/* Clickable icon in the live preview — hover reveals an edit (pencil) overlay,
+   clicking opens the same file picker as "Change Server Icon". */
+.previewIconBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.previewIconOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--overlay-scrim);
+  color: var(--white);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.previewIconBtn:hover .previewIconOverlay { opacity: 1; }
+.previewStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+.previewStat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--interactive-normal);
+  font-size: 14px;
+  line-height: 18px;
+}
+.dotOnline,
+.dotMember {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dotOnline { background-color: var(--status-online); }
+.dotMember { background-color: var(--text-muted); }
+.previewEst {
+  color: var(--interactive-normal);
+  font-size: 14px;
+  line-height: 18px;
+}
+.previewDesc {
+  margin-top: 8px;
+  color: var(--text-normal);
+  font-size: 14px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}

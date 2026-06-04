@@ -1,0 +1,389 @@
+/* ── Overlay ──────────────────────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fade-in 0.15s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Dialog ───────────────────────────────────────────────────────────────── */
+.dialog {
+  background: var(--bg-primary);
+  border-radius: 16px;
+  width: 480px;
+  overflow: visible;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  animation: slide-in 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px 16px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary);
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--interactive-normal);
+  border-radius: 50%;
+  transition: color 0.15s, background 0.15s;
+}
+
+.closeBtn:hover {
+  color: var(--header-primary);
+  background: var(--bg-modifier-hover);
+}
+
+/* ── Profile preview card ─────────────────────────────────────────────────── */
+.previewCard {
+  margin: 0 16px 16px;
+  background: var(--bg-floating);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: rgba(255, 255, 255, 0.08) 0 0 0 1px;
+}
+
+.previewBanner {
+  height: 90px;
+  width: 100%;
+}
+
+.previewBody {
+  padding: 0 16px 14px;
+}
+
+.previewAvatarRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: -28px;
+  margin-bottom: 12px;
+}
+
+.previewAvatarWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.previewAvatarRing {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 4px solid var(--bg-floating);
+  background: var(--bg-floating);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.previewStatusDot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 5px solid var(--bg-floating);
+  box-sizing: border-box;
+}
+
+/* Status bubble pill next to avatar */
+.previewBubble {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 6px;
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.previewName {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--header-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.previewUsernameRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.previewUsername {
+  font-size: 13px;
+  color: var(--header-secondary);
+  font-family: var(--font-sans);
+}
+
+.previewLegacyBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: #3ba55d;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ── Body: Status label + input ───────────────────────────────────────────── */
+.body {
+  padding: 0 16px 12px;
+}
+
+.fieldLabel {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--header-primary);
+  margin-bottom: 8px;
+  font-family: var(--font-sans);
+}
+
+.inputWrap {
+  display: flex;
+  align-items: center;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  height: 44px;
+  padding: 0 12px;
+  transition: border-color 0.15s;
+}
+
+.inputWrap:focus-within {
+  border-color: var(--brand-500);
+}
+
+/* Emoji button — interactive, opens the EmojiPicker. When a status emoji
+   has been picked, the char renders here in `.inputEmojiChar` instead of
+   the gray smiley icon. */
+.inputEmoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-right: 8px;
+  cursor: pointer;
+  transition: background-color 0.1s, color 0.1s;
+}
+.inputEmoji:hover {
+  background: var(--bg-modifier-hover, #35373c);
+  color: var(--interactive-hover, #dbdee1);
+}
+.inputEmojiChar {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Clear-X — circular gray pill, fades in when the input has content. Mirrors
+   the Discord reference (image 10 — `Set your status` modal with text). */
+.inputClearBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--background-modifier-accent, rgba(120, 124, 132, 0.32));
+  color: var(--interactive-normal, #b5bac1);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.1s, background-color 0.1s;
+}
+.inputClearBtn:hover {
+  color: var(--interactive-hover, #dbdee1);
+  background: var(--bg-modifier-hover, #4e5058);
+}
+
+/* ── Footer: expiry trigger (left) + Save (right) ─────────────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  gap: 12px;
+}
+
+/* Plain-text expiry trigger (no border/background) */
+.expiryWrap {
+  position: relative;
+}
+
+.expiryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--header-primary);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.expiryBtn:hover {
+  color: var(--interactive-hover);
+}
+
+.expiryChevron {
+  color: var(--text-muted);
+  transition: transform 0.15s;
+  flex-shrink: 0;
+}
+
+.expiryChevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Dropdown pops to the RIGHT of the trigger and UP, so it doesn't cover
+   the modal's preview / input. The dropdown extends past the modal's right
+   edge — `.dialog` already has `overflow: visible` for this. Matches the
+   Discord reference (image 5): "Clear after" floats to the right of the
+   "Clear tomorrow at …" trigger. */
+.expiryDropdown {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% + 8px);
+  min-width: 320px;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  z-index: 200;
+  padding: 4px 0;
+}
+
+.expiryHeader {
+  padding: 10px 12px 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}
+
+.expiryOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 14px;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.1s;
+  gap: 8px;
+}
+
+.expiryOption:hover {
+  background: var(--bg-modifier-hover);
+}
+
+.expiryOptionActive {
+  color: var(--header-primary);
+  font-weight: 500;
+}
+
+.expiryCheck {
+  color: var(--brand-500);
+  flex-shrink: 0;
+}
+
+/* Save button */
+.saveBtn {
+  height: 38px;
+  padding: 0 24px;
+  background: var(--brand-500);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background 0.15s;
+}
+
+.saveBtn:hover:not(:disabled) {
+  background: var(--brand-560);
+}
+
+.saveBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

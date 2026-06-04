@@ -1,0 +1,484 @@
+/* Mini-profile popover anchored above the bottom user-panel name+handle
+   block. Discord TOON layout: 300px card, banner strip, big avatar with
+   status dot, "Add Status" pill, name + handle, panels with Edit Profile
+   / presence picker / Switch Accounts rows. */
+
+.card {
+  background-color: #3f4049;
+  border-radius: 8px;
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.24),
+    0 0 0 1px rgba(0, 0, 0, 0.16);
+  padding: 0 12px 12px;
+  color: var(--ink-primary, #dbdee1);
+  font-family: var(--font-sans, "Segoe UI", system-ui, sans-serif);
+  overflow: hidden;
+  animation: mini-profile-enter 120ms ease-out;
+}
+
+@keyframes mini-profile-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.banner {
+  margin: 0 -12px;
+  height: 90px;
+  /* Static fallback when the user has no banner image/color (dynamic
+     banner_color is applied inline; banner_url sets a background-image). */
+  background-color: #4e505c;
+}
+
+.avatarWrap {
+  position: absolute;
+  top: 49px;
+  left: 12px;
+  width: 88px;
+  height: 88px;
+  padding: 6px;
+  background: #3f4049;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.statusDot {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 6px solid #3f4049;
+  box-sizing: content-box;
+}
+/* DND = red disk with a centered horizontal bar cut out (Discord's "do not
+   disturb" mark). Color is set inline (statusDotColor), so the cutout is keyed
+   off `data-status`. */
+.statusDot[data-status="dnd"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 11px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #3f4049;
+}
+
+.addStatus {
+  position: absolute;
+  top: 89px;
+  left: 104px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 12px 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #2b2d31;
+  color: var(--interactive-normal, #b5bac1);
+  font-size: 13px;
+  font-weight: 500;
+  font-style: italic;
+  cursor: pointer;
+  z-index: 1;
+  transition: background-color 0.1s;
+}
+/* Trailing "thought-cloud" bubbles connecting the pill back toward the
+   avatar: a medium one just below-left of the pill, and a smaller one
+   further down-left. Same surface as the pill so they read as one cloud. */
+.addStatus::before,
+.addStatus::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #2b2d31;
+  transition: background-color 0.1s;
+}
+.addStatus::before {
+  width: 17px;
+  height: 17px;
+  left: 4px;
+  top: -4px;
+}
+.addStatus::after {
+  width: 10px;
+  height: 10px;
+  left: -2px;
+  top: -13px;
+}
+.addStatus:hover::before,
+.addStatus:hover::after {
+  background: #35373c;
+}
+.addStatus:hover {
+  background: #35373c;
+  color: var(--interactive-hover, #dbdee1);
+}
+
+/* Active custom-status bubble — sits in the same row as the avatar to the
+   right, slightly lifted (margin-top: -28px) so it overlaps the banner's
+   bottom edge the way the .toon avatar speech-bubble does. On hover the
+   text fades to 0 opacity and the Edit / Clear action buttons fade in,
+   covering the same space. */
+.statusBubble {
+  position: absolute;
+  top: 89px;
+  left: 113px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  max-width: 200px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  background: #2b2d31;
+  color: var(--interactive-normal, #b5bac1);
+  font-size: 13px;
+  font-weight: 500;
+  font-style: italic;
+  z-index: 1;
+  cursor: default;
+}
+/* Matching thought-cloud trailing bubbles (see .addStatus). */
+.statusBubble::before,
+.statusBubble::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #2b2d31;
+}
+.statusBubble::before {
+  width: 17px;
+  height: 17px;
+  left: 4px;
+  top: -4px;
+}
+.statusBubble::after {
+  width: 10px;
+  height: 10px;
+  left: -2px;
+  top: -13px;
+}
+.statusBubbleText {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.1s;
+}
+.statusBubbleEmoji {
+  font-size: 13px;
+  line-height: 1;
+  font-style: normal;
+}
+.statusBubbleActions {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s;
+}
+.statusBubble:hover .statusBubbleText {
+  opacity: 0;
+}
+.statusBubble:hover .statusBubbleActions {
+  opacity: 1;
+  pointer-events: auto;
+}
+.statusBubbleAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  background: transparent;
+  color: var(--interactive-normal, #b5bac1);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.1s, background-color 0.1s;
+}
+.statusBubbleAction:hover {
+  color: var(--interactive-hover, #dbdee1);
+  background: #4a4b53;
+}
+
+.identity {
+  /* Clears the absolutely-positioned avatar (bottom edge ≈ 153px from the
+     card top; banner is 105px in flow, so push the identity down past the
+     avatar's lower half). */
+  padding: 52px 0 4px;
+}
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+/* `.name` no longer flex-grows — it sizes to its content so the copy
+   button hugs the name immediately to its right (per the .toon .s3:
+   gap 8 inside an inline-flex row, copy icon is at flex-grow:0 with
+   opacity:0 by default). The previous `flex: 1` pushed the copy icon
+   to the row's right edge — undesired. */
+.name {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--white, #ffffff);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Copy-username button — opaque only on row hover (default 0 opacity per
+   the .toon `.s7`), 16×16 icon, becomes brand-green when freshly copied so
+   the visual matches the green tooltip. */
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  background: transparent;
+  border-radius: 4px;
+  color: var(--interactive-normal, #b5bac1);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.1s, color 0.1s;
+  flex-shrink: 0;
+}
+.nameRow:hover .copyBtn,
+.copyBtn:focus-visible {
+  opacity: 1;
+}
+.copyBtn:hover {
+  color: var(--interactive-hover, #dbdee1);
+}
+.copyBtnCopied {
+  opacity: 1 !important;
+  color: var(--status-online, #23a559);
+}
+.handleRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+.handle {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--ink-primary, #dbdee1);
+}
+.handleBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--status-online, #23a559);
+  color: var(--white, #ffffff);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Inset panel inside the main card — slightly darker than the #3F4049
+   card body so the rows are visually grouped. */
+.panel {
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 8px;
+  padding: 4px;
+  margin-top: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-primary, #dbdee1);
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  transition: background-color 0.1s;
+}
+.row:hover,
+.rowActive {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rowIcon {
+  color: var(--interactive-normal, #b5bac1);
+  flex-shrink: 0;
+}
+.rowLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rowChevron {
+  color: var(--interactive-normal, #b5bac1);
+  flex-shrink: 0;
+}
+
+.rowDivider {
+  height: 1px;
+  background: var(--background-modifier-accent, rgba(78, 80, 88, 0.48));
+  margin: 0 4px;
+}
+
+.statusDotInline {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+.statusDotInline[data-status="dnd"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: #3f4049;
+}
+
+/* Submenu — SEPARATE floating panel rendered alongside the main card (NOT
+   a child appended at its bottom). Geometry from the .toon capture .s31:
+     300px wide, dark surface, 0.55px hairline border, 8px radius, 24px
+     bottom shadow. Each row .s33 is 36px tall (52px when there's a
+     sub-label), padding 8px, border-radius 2px, gap-from-dot 8px. */
+.submenuCard {
+  background: #3f4049;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+  animation: mini-profile-enter 120ms ease-out;
+}
+
+.submenuBody {
+  padding: 8px;
+}
+
+.submenuRow {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--interactive-normal, #b5bac1);
+  border-radius: 2px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  transition: background-color 0.1s, color 0.1s;
+}
+.submenuRow:hover,
+.submenuRowActive {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--interactive-hover, #dbdee1);
+}
+/* Disabled state — Manage Accounts is a stub in this single-user build.
+   Dims the row, kills hover-highlight, and shows a not-allowed cursor so
+   the user gets no false affordance. Wins over `.submenuRow:hover` thanks
+   to the chained selector below. */
+.submenuRowDisabled,
+.submenuRowDisabled:hover {
+  background: transparent;
+  color: var(--interactive-muted, #4e5058);
+  cursor: not-allowed;
+}
+
+.submenuDot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 12px;
+  margin-left: 4px;
+}
+.submenuDot[data-status="dnd"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: #3f4049;
+}
+
+.submenuLabels {
+  flex: 1;
+  min-width: 0;
+}
+.submenuLabel {
+  color: var(--white, #ffffff);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.submenuSubLabel {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-secondary, #949ba4);
+  line-height: 16px;
+  white-space: normal;
+}
+
+.submenuChevron {
+  color: var(--interactive-normal, #b5bac1);
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.submenuCheck {
+  color: var(--brand-experiment, #5865f2);
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.submenuDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 8px 4px;
+}

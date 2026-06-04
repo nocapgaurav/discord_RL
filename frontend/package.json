@@ -1,0 +1,41 @@
+{
+  "name": "rl_discord-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.4",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "assets": "node scripts/download-assets.mjs && node scripts/build-emoji.mjs && node scripts/build-stickers.mjs && node scripts/build-gifs.mjs",
+    "postinstall": "node scripts/build-emoji.mjs"
+  },
+  "dependencies": {
+    "@discordapp/twemoji": "^16.0.1",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@lexical/react": "^0.45.0",
+    "@lexical/utils": "^0.45.0",
+    "lexical": "^0.45.0",
+    "lottie-web": "^5.12.2",
+    "next": "15.0.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "swr": "2.2.5",
+    "unicode-emoji-json": "^0.9.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.15.0",
+    "eslint-config-next": "15.0.3",
+    "playwright": "^1.60.0",
+    "prettier": "3.3.3",
+    "typescript": "5.5.4"
+  }
+}

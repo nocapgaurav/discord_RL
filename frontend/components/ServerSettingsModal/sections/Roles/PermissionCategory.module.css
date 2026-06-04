@@ -1,0 +1,46 @@
+.category {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--header-primary);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--divider);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.permName {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+}
+
+.permDesc {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--text-muted);
+}

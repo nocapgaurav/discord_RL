@@ -1,0 +1,140 @@
+/* Server Settings → People → Members ("Recent Members" table).
+
+   Frontend-only notes: search + sort run client-side over the fetched page
+   (the endpoint takes only limit + after); the footer count is the page length,
+   not a grand total; the ROLES column shows a single colour-resolved top-role
+   pill + add-only "+"; Joined Discord / Signals / column filters / Prune are
+   visual stubs (no backing endpoint). */
+
+/* The whole page scrolls horizontally: the table card establishes a wide
+   intrinsic width (fixed columns), and `.content` stretches the intro to match,
+   so the toggle + toolbar actions land on the wide-right edge. The ESC column
+   is a sibling in the shell, so it stays fixed while this scrolls. The darker
+   page bg makes the #323339 card read as a distinct surface. */
+.root {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  /* page surface = the shell's darker content region (#2b2d31); the card
+     below sits at --bg-primary so it reads as raised. */
+  /* generous bottom space so the downward page-size dropdown opens fully */
+  padding: 60px 40px 180px 40px;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.content {
+  width: max-content;
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* The members table surface — the toolbar, table and footer sit on it. */
+.card {
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  border: 1px solid var(--app-frame-border);
+  border-radius: 8px;
+}
+
+/* ── Intro: "Server Members" + "Show Members In Channel List" toggle ──────── */
+.heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--header-primary);
+}
+
+.introRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.introText {
+  min-width: 0;
+}
+
+.subheading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--header-primary);
+}
+
+.introDesc {
+  margin: 8px 0 0;
+  max-width: 640px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+.tableWrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.loading {
+  padding: 24px 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.count strong {
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+/* Compact inline page-size dropdown embedded in "Showing [12▾] members of N". */
+.pageSizeSelect {
+  width: auto;
+  min-width: 64px;
+}
+
+/* Solid control fill on the trigger button (overrides the shared Select's
+   translucent default) to match the search field + row checkboxes. */
+.pageSizeSelect > button {
+  background-color: var(--members-control-bg);
+}
+
+.nicknameInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  background-color: var(--input-bg-inset);
+  color: var(--text-normal);
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.nicknameInput:focus-visible {
+  outline: none;
+  border-color: var(--brand-500);
+}

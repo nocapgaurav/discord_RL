@@ -1,0 +1,165 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1200;
+}
+.modal {
+  width: 540px;
+  max-width: 90vw;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background-color: var(--bg-secondary, #2b2d31);
+  color: var(--text-normal);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 8px;
+}
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--header-primary);
+}
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.closeBtn:hover { color: var(--interactive-hover); }
+
+.searchWrap {
+  position: relative;
+  margin: 0 16px 12px;
+}
+.searchInput {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 36px;
+  border: 1px solid rgb(88, 101, 242);
+  border-radius: 4px;
+  background-color: var(--channel-textarea, rgba(0, 0, 0, 0.3));
+  color: var(--text-normal);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  outline: none;
+}
+.searchInput::placeholder { color: var(--text-muted); }
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--interactive-normal);
+  pointer-events: none;
+}
+.clearBtn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--bg-modifier-hover, rgba(255, 255, 255, 0.08));
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.clearBtn:hover { color: var(--interactive-hover); }
+
+/* Drill-in breadcrumb — back arrow + category name. */
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 16px 12px;
+}
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.backBtn:hover { color: var(--interactive-hover); background-color: var(--bg-modifier-hover); }
+.crumbLabel {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary);
+}
+
+.grid {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 16px 16px;
+}
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 120px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--bg-floating, #1e1f22);
+  cursor: pointer;
+}
+.tile:hover { outline: 2px solid rgb(88, 101, 242); outline-offset: -2px; }
+.media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.tileLabel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4));
+  pointer-events: none;
+}
+.empty {
+  grid-column: 1 / -1;
+  padding: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}

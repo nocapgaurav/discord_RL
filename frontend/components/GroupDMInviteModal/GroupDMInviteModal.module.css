@@ -1,0 +1,154 @@
+/* Wider modal to match Discord's "Invite to Group DM" (480px vs the shared 440px). */
+.modalWide {
+  width: 480px;
+}
+
+/* Search box + Add button row (the create-modal uses a pills input instead). */
+.searchRow {
+  display: flex;
+  gap: 8px;
+  margin: 0 24px 12px;
+  align-items: flex-start;
+}
+/* Token input: selected friends render as wrapping chips before the text field.
+   Grows taller as chips wrap (min-height 40px), mirroring Discord. */
+.tokenInput {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 4px;
+  border: 1px solid var(--input-border, rgba(151, 151, 159, 0.2));
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.08);
+}
+.token {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 6px 0 10px;
+  border: 1px solid var(--input-border, rgba(151, 151, 159, 0.2));
+  border-radius: 4px;
+  background-color: var(--bg-secondary, #2b2d31);
+  color: var(--text-normal);
+  font-size: 14px;
+  font-family: var(--font-sans);
+}
+.tokenLabel {
+  white-space: nowrap;
+}
+.tokenRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--interactive-normal, #b5bac1);
+  cursor: pointer;
+}
+.tokenRemove:hover {
+  color: var(--interactive-hover, #dbdee1);
+}
+.tokenField {
+  flex: 1;
+  /* Small min-width so the field shares the chips' row when they fit and only
+     wraps to a new line once the row is genuinely full (Discord behaviour). */
+  min-width: 40px;
+  height: 30px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--text-normal);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  outline: none;
+}
+.tokenField::placeholder {
+  color: var(--text-muted);
+}
+.addBtn {
+  flex-shrink: 0;
+  width: 96px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 3px;
+  background-color: var(--brand-500, #5865f2);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.addBtn:hover {
+  background-color: var(--brand-560, #4752c4);
+}
+.addBtn:disabled {
+  background-color: var(--button-secondary-disabled-bg, rgb(63, 73, 167));
+  color: rgba(255, 255, 255, 0.5);
+  cursor: not-allowed;
+}
+
+/* Invite-link footer section. */
+.inviteSection {
+  padding: 16px;
+  border-top: 1px solid var(--divider, rgba(0, 0, 0, 0.2));
+  background-color: var(--bg-secondary, #2b2d31);
+}
+.inviteLabel {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--header-primary);
+}
+.inviteRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 4px 4px 10px;
+  border-radius: 4px;
+  background-color: var(--channel-textarea, rgba(0, 0, 0, 0.3));
+}
+.inviteInput {
+  flex: 1;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: var(--text-normal);
+  font-size: 15px;
+  font-family: var(--font-sans);
+  outline: none;
+  letter-spacing: 0.5px;
+}
+.inviteInput::placeholder {
+  color: var(--text-muted);
+  letter-spacing: normal;
+}
+.createBtn,
+.copyBtn {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 3px;
+  background-color: var(--brand-500, #5865f2);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.createBtn:hover,
+.copyBtn:hover {
+  background-color: var(--brand-560, #4752c4);
+}
+.inviteExpiry {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}

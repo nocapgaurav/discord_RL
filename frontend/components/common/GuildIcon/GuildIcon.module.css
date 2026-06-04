@@ -1,0 +1,14 @@
+.image {
+  display: block;
+  object-fit: cover;
+}
+
+/* Centered in the parent box (the consumer's container handles bg / radius). */
+.acronym {
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-align: center;
+  color: inherit;
+}

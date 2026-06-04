@@ -1,0 +1,277 @@
+/* ── Root row: channel column + optional thread column (each own header) ──── */
+.root {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+/* ── Main channel column ────────────────────────────────────────────────── */
+.main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  /* High Contrast Mode — white box around the channel/chat column. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+}
+
+/* ── Workspace row: channel content + optional thread panel ─────────────── */
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Breadcrumb (thread full-page header: parent › thread) ──────────────── */
+.crumbSep { color: var(--interactive-muted); flex-shrink: 0; }
+.crumbThread {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+/* Parent-channel breadcrumb is clickable — click to jump to the parent
+ * channel. Reset the <button> defaults and pick up hover from the name. */
+.crumbParent {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+.crumbParent:hover .headerName { text-decoration: underline; }
+.crumbParent:hover .headerHash { color: var(--interactive-normal); }
+
+/* ── Channel header ─────────────────────────────────────────────────────── */
+.header {
+  height: 48px;
+  min-height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 16px;
+  box-shadow: 0 1px 0 var(--channel-header-shadow);
+}
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.headerHash { color: var(--interactive-muted); flex-shrink: 0; }
+.headerIconWrap { position: relative; display: inline-flex; flex-shrink: 0; }
+.headerLockBadge {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  color: var(--interactive-muted);
+}
+.headerName {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Right-click target wrapping the header channel icon + name. Keeps the inline
+   icon/name layout while giving onContextMenu a single element to hang off. */
+.headerTitleTarget {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+/* "NEW" pill in the channel header context menu (Pin Channel to Top). */
+.newBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--white, #fff);
+  color: var(--black, #060607);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+/* Voice channel: the header is transparent over the stage gradient — no grey
+   bar, no shadow line. `.mainVoice` paints the gradient's top colour behind it
+   so it blends seamlessly into the `VoiceChannelStage` gradient below. */
+.mainVoice { background-color: #0b0c1a; }
+.headerVoice { box-shadow: none; }
+.headerIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.headerIcon:hover { color: var(--interactive-hover); }
+.headerIconActive { color: var(--interactive-active); }
+.headerSearch {
+  width: 240px;
+  height: 28px;
+  background-color: var(--bg-tertiary);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 8px;
+  font-size: 14px;
+  color: var(--input-placeholder);
+  cursor: pointer;
+}
+.headerSearchText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Messages scroll area ───────────────────────────────────────────────── */
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+}
+
+/* ── Welcome / empty state ──────────────────────────────────────────────── */
+.welcome {
+  padding: 8px 0 24px;
+}
+.welcomeIcon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--bg-modifier-selected);
+  color: var(--header-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.welcomeTitle {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--header-primary);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.welcomeSub {
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+/* ── Composer placeholder (static) ──────────────────────────────────────── */
+.composer {
+  flex-shrink: 0;
+  padding: 0 16px 24px;
+}
+.composerInner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--channel-textarea);
+  border-radius: 8px;
+  padding: 0 16px;
+  height: 44px;
+}
+.composerAdd {
+  color: var(--interactive-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.composerAdd:hover { color: var(--interactive-hover); }
+.composerPlaceholder {
+  flex: 1;
+  font-size: 16px;
+  color: var(--input-placeholder);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.composerIcons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--interactive-normal);
+  flex-shrink: 0;
+}
+
+/* ── Voice channel text-chat side panel ─────────────────────────────────────
+   Right-hand column shown alongside the voice stage; reuses the channel feed +
+   composer. Mirrors Discord's "Text chat for voice channel" panel. */
+.voiceChatPanel {
+  display: flex;
+  flex-direction: column;
+  width: 480px;
+  flex-shrink: 0;
+  min-height: 0;
+  background-color: var(--bg-primary, #313338);
+  border-left: 1px solid var(--background-modifier-accent, rgba(78, 80, 88, 0.24));
+}
+.voiceChatHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 16px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 0 0 var(--background-modifier-accent, rgba(78, 80, 88, 0.24));
+}
+.voiceChatHeaderIcon { color: var(--interactive-muted); flex-shrink: 0; }
+.voiceChatHeaderName {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.voiceChatClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: none;
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+.voiceChatClose:hover { color: var(--interactive-hover); }

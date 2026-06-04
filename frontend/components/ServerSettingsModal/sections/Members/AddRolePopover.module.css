@@ -1,0 +1,51 @@
+.popover {
+  position: fixed;
+  /* Above the Settings content (1200) AND the Mod View panel (1250) so the
+     add-role picker is usable from the table row and from Mod View's Roles "+". */
+  z-index: 1350;
+  width: 220px;
+  max-height: 300px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  background-color: var(--bg-floating);
+  border-radius: 8px;
+  box-shadow: var(--shadow-menu);
+  overflow: hidden;
+}
+
+.header {
+  padding: 4px 8px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.item:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+.empty {
+  padding: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}

@@ -1,0 +1,61 @@
+/* Forum "Sort & view" popover — anchored under the Sort & view chip. */
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+  padding: 8px;
+  background-color: var(--bg-floating, #111214);
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.24);
+}
+
+.sectionLabel {
+  padding: 6px 8px 4px;
+  color: var(--text-muted, #80848e);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.row:hover {
+  background-color: var(--brand-500, #5865f2);
+}
+
+.rowLabel {
+  color: var(--text-normal, #dbdee1);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.row:hover .rowLabel {
+  color: #fff;
+}
+
+.divider {
+  height: 1px;
+  margin: 6px 4px;
+  background-color: rgba(151, 153, 159, 0.16);
+}

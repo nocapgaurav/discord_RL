@@ -1,0 +1,71 @@
+/* Discord-style pill toggle — 48×24 px track, 18px thumb */
+
+.track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 48px;
+  height: 24px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+  /* High Contrast Mode — white border around the pill (no effect otherwise). */
+  outline: var(--hc-outline, none);
+  outline-offset: 1px;
+}
+
+.track:focus-visible {
+  box-shadow: 0 0 0 3px var(--brand-500);
+}
+
+.trackOn {
+  background-color: var(--brand-500);
+}
+
+.trackOff {
+  background-color: var(--bg-mod-strong);
+}
+
+.trackDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.thumb {
+  position: absolute;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumbOn {
+  transform: translateX(24px);
+}
+
+/* On/off indicator glyphs sit inside the white thumb. Hidden by default; shown
+   only when Accessibility › "Show on/off indicators" is on (root attribute).
+   The check shows on the ON track, the cross on the OFF track. */
+.thumbCheck,
+.thumbCross {
+  display: none;
+}
+:global(html[data-onoff-indicators="1"]) .trackOn .thumbCheck,
+.trackAlwaysIndicator.trackOn .thumbCheck {
+  display: block;
+  color: var(--brand-500);
+}
+:global(html[data-onoff-indicators="1"]) .trackOff .thumbCross,
+.trackAlwaysIndicator.trackOff .thumbCross {
+  display: block;
+  color: var(--bg-mod-strong);
+}

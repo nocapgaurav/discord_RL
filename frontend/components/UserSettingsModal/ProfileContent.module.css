@@ -1,0 +1,1287 @@
+/* ── Tabs — matches real Discord .s10 ──────────────────────────────────────── */
+.tabBar {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--divider);
+  margin-bottom: 16px;
+}
+
+.tab {
+  position: relative;
+  padding: 0 0 16px;
+  margin-right: 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--interactive-normal);
+  line-height: 14px;
+  white-space: nowrap;
+  transition: color 0.1s;
+  font-family: var(--font-sans);
+}
+
+.tab:hover {
+  color: var(--interactive-hover);
+}
+
+.tabActive {
+  color: var(--brand-500);
+}
+
+.tabActive::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--brand-500);
+  border-radius: 2px 2px 0 0;
+}
+
+/* ── Shop promo banner ────────────────────────────────────────────────────── */
+.promoBanner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: linear-gradient(90deg, var(--brand-560) 0%, var(--brand-500) 50%, var(--brand-legacy) 100%);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  min-height: 100px;
+}
+
+.promoBannerImg {
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.promoBannerText {
+  flex: 1;
+  padding: 16px;
+  color: #fff;
+}
+
+.promoBannerTitle {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 24px;
+  margin-bottom: 4px;
+}
+
+.promoBannerDesc {
+  font-size: 14px;
+  line-height: 18px;
+  opacity: 0.9;
+}
+
+.promoBannerBtn {
+  flex-shrink: 0;
+  margin-right: 24px;
+  height: 38px;
+  padding: 0 16px;
+  background: #fff;
+  color: #000;
+  border: 1px solid rgba(151, 151, 159, 0.12);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: not-allowed;
+  opacity: 0.7;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+
+/* ── 2-column grid — matches real Discord .s24 ─────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: 360px 300px;
+  grid-template-areas: "form preview";
+  gap: 36px;
+  align-items: start;
+}
+
+/* ── Preview column ───────────────────────────────────────────────────────── */
+.previewCol {
+  grid-area: preview;
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.previewLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+  margin-bottom: 8px;
+}
+
+/* ── Profile preview card ─────────────────────────────────────────────────── */
+.previewCard {
+  background: var(--bg-floating);
+  border-radius: 8px;
+  box-shadow: rgba(255,255,255,0.08) 0 0 0 1px, rgba(0,0,0,0.24) 0 12px 24px;
+  overflow: hidden;
+}
+
+.previewBanner {
+  width: 100%;
+  height: 105px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.previewBannerInner {
+  width: 100%;
+  height: 105px;
+}
+
+/* Change Banner hover button */
+.changeBannerBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  transition: background 0.15s;
+}
+
+.changeBannerBtn:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* Avatar edit overlay */
+.avatarEditOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+/* Avatar dropdown menu */
+.avatarMenu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 170px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  overflow: hidden;
+}
+
+.avatarMenuItem {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 14px;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.avatarMenuItem:hover:not(:disabled) {
+  background: var(--brand-500);
+  color: #fff;
+}
+
+.avatarMenuItemDisabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.previewAvatarRow {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 16px;
+  margin-top: -40px;
+}
+
+.previewAvatarWrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.previewAvatarRing {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 6px solid var(--bg-floating);
+  background: var(--brand-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.previewAvatarInitial {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.previewAvatarFallback {
+  color: #fff;
+}
+
+.previewAvatarImg {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.previewStatusDot {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--green-360);
+  border: 3px solid var(--bg-floating);
+}
+
+.previewEditPen {
+  position: absolute;
+  bottom: 0;
+  right: -12px;
+  width: 20px;
+  height: 20px;
+  background: var(--bg-secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.previewAddStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(151,151,159,0.06);
+  border-radius: 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+  font-family: var(--font-sans);
+}
+
+.previewAddStatus:hover {
+  background: var(--bg-modifier-hover);
+  color: var(--text-normal);
+}
+
+.previewInfo {
+  padding: 8px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.previewDisplayName {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary);
+  overflow-wrap: anywhere;
+  max-height: 72px;
+  overflow: hidden;
+}
+
+.previewUsernameRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.previewUsername {
+  font-size: 14px;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.previewLegacyBadge {
+  width: 20px;
+  height: 20px;
+  background: var(--brand-500);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #fff;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.previewBio {
+  margin: 12px 0 4px;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--text-normal);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.previewExampleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--brand-500);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: default;
+  font-family: var(--font-sans);
+}
+
+/* Nameplate preview */
+.nameplateLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+  margin-bottom: 8px;
+}
+
+.nameplateRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  height: 42px;
+  background: rgba(151,151,159,0.16);
+  border-radius: 8px;
+}
+
+.nameplateAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.nameplateAvatarImg {
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.nameplateUsername {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Form column ─────────────────────────────────────────────────────────── */
+.formCol {
+  grid-area: form;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.formCol > .fieldGroup:first-child {
+  padding-top: 0;
+}
+
+/* ── Field group ─────────────────────────────────────────────────────────── */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.fieldLabel {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--header-primary);
+}
+
+.fieldInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(0,0,0,0.3);
+  border-radius: 8px;
+  color: var(--text-normal);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.fieldInput:focus {
+  border-color: var(--brand-500);
+}
+
+.fieldInput::placeholder {
+  color: var(--input-placeholder);
+}
+
+.fieldTextarea {
+  width: 100%;
+  min-height: 136px;
+  padding: 10px 36px 28px 10px;
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(0,0,0,0.3);
+  border-radius: 8px;
+  color: var(--text-normal);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  outline: none;
+  resize: none;
+  transition: border-color 0.15s;
+}
+
+.fieldTextarea:focus {
+  border-color: var(--brand-500);
+}
+
+.fieldSubText {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: -4px;
+}
+
+.charCount {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: -4px;
+}
+
+.charCountOver {
+  color: var(--text-danger);
+}
+
+.textareaWrap {
+  position: relative;
+}
+
+.textareaEmoji {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: var(--text-muted);
+  cursor: default;
+  opacity: 0.7;
+}
+
+.textareaCharCount {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* ── Button variants ─────────────────────────────────────────────────────── */
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 16px;
+  background: var(--brand-500);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.btnPrimary:hover {
+  background: var(--brand-560);
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 16px;
+  background: #4e5058;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.btnSecondary:hover {
+  background: #6d6f78;
+}
+
+.btnDisabled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 16px;
+  background: var(--brand-500);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: not-allowed;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  opacity: 0.5;
+}
+
+.btnRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── Toggle switch ────────────────────────────────────────────────────────── */
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.toggleLeft {
+  flex: 1;
+  min-width: 0;
+}
+
+.toggleTitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--header-primary);
+  margin-bottom: 2px;
+}
+
+.toggleDesc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.toggleLabel {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.toggleInput {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.toggleSlider {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+
+.toggleSlider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.toggleInput:checked + .toggleSlider {
+  background: var(--brand-500);
+}
+
+.toggleInput:checked + .toggleSlider::before {
+  transform: translateX(16px);
+}
+
+/* ── Select (server tag) ──────────────────────────────────────────────────── */
+.fieldSelect {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(0,0,0,0.3);
+  border-radius: 8px;
+  color: var(--text-normal);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none'%3E%3Cpath fill='%2380848e' d='M3.3 8.3a1 1 0 0 1 1.4 0l7.3 7.29 7.3-7.3a1 1 0 1 1 1.4 1.42l-8 8a1 1 0 0 1-1.4 0l-8-8a1 1 0 0 1 0-1.42Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 36px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.fieldSelect:focus {
+  border-color: var(--brand-500);
+}
+
+.fieldSelect:disabled {
+  cursor: default;
+}
+
+/* Server Tag is intentionally disabled — dimmed to read as non-interactive. */
+.serverTagDisabled {
+  opacity: 0.5;
+}
+
+.fieldSelect option {
+  background: var(--bg-tertiary);
+  color: var(--text-normal);
+}
+
+/* ── Divider ─────────────────────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--divider);
+  margin: 0;
+}
+
+.dividerLine {
+  height: 1px;
+  background: var(--divider);
+  margin: 24px 0 20px;
+}
+
+/* ── Nitro upsell section ─────────────────────────────────────────────────── */
+.nitroSection {
+  margin-top: 20px;
+  border: 1px solid var(--brand-500);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nitroHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nitroTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-primary);
+  margin-bottom: 4px;
+}
+
+.nitroDesc {
+  font-size: 14px;
+  color: var(--text-normal);
+}
+
+.nitroPreviewLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--header-secondary);
+  margin-bottom: 8px;
+}
+
+.nitroThemeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nitroColorSwatch {
+  width: 48px;
+  height: 32px;
+  border-radius: 4px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 3px;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.nitroColorLabel {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 4px;
+}
+
+.nitroColorGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nitroUnlockBtn {
+  align-self: flex-start;
+}
+
+.nitroPreviewBtn {
+  gap: 6px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nitroPreviewBtnStar {
+  font-size: 12px;
+}
+
+.nitroSwatchPrimary {
+  background-color: #7b2d8b;
+}
+
+.nitroSwatchAccent {
+  background-color: #2d6e3e;
+}
+
+.nitroGetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 20px;
+  background: transparent;
+  color: var(--header-primary);
+  border: 2px solid var(--bg-tertiary);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: not-allowed;
+  opacity: 0.7;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+
+.nitroFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+
+.nitroFooterText {
+  font-size: 14px;
+  color: var(--text-normal);
+}
+
+.nitroLink {
+  color: var(--text-link);
+}
+
+/* ── Sticky save bar ─────────────────────────────────────────────────────── */
+.saveBar {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-tertiary);
+  border-radius: 5px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  animation: slide-up 0.18s ease;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.saveBarHint {
+  font-size: 14px;
+  color: var(--text-normal);
+}
+
+.saveBarActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.saveBarReset {
+  background: transparent;
+  border: none;
+  color: var(--text-normal);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  padding: 0 8px;
+  height: 32px;
+  border-radius: 4px;
+  transition: color 0.1s;
+}
+
+.saveBarReset:hover {
+  color: var(--header-primary);
+  text-decoration: underline;
+}
+
+.saveBarSave {
+  height: 32px;
+  padding: 0 16px;
+  background: var(--green-360);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: opacity 0.15s;
+}
+
+.saveBarSave:hover {
+  opacity: 0.85;
+}
+
+.saveBarSave:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Profile wrapper — constrains inner content to match real Discord (.s59) ─ */
+.profileWrapper {
+  max-width: 728px;
+  padding: 0 16px;
+  margin: 0 auto;
+}
+
+/* ── Per-server tab — matches real Discord .s42 ────────────────────────────── */
+.perServerGrid {
+  display: grid;
+  grid-template-columns: 360px 300px;
+  grid-template-areas: "form preview";
+  gap: 36px;
+  align-items: start;
+}
+
+/* Per-server fields — match real Discord .s90: bottom-border divider + padding-bottom */
+.perServerGrid .fieldGroup {
+  border-bottom: 1px solid var(--divider);
+  padding: 0 0 24px;
+  margin-bottom: 24px;
+  gap: 8px;
+}
+
+/* Last field group in the form column has no trailing divider */
+.perServerGrid .formCol > .fieldGroup:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+/* Separator shown only after "Choose a Server" */
+.perServerSeparator {
+  height: 1px;
+  background: var(--divider);
+  margin: 8px 0 20px;
+}
+
+.perServerDesc {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+/* ── Full-width "Choose a Server" section — matches real Discord .s22 ─────── */
+.perServerChooseWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.nitroLockedField {
+  opacity: 0.5;
+}
+
+.nitroLockLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nitroLockIcon {
+  color: var(--text-muted);
+}
+
+/* ── Nitro 2-column layout ────────────────────────────────────────────────── */
+.nitroTwoCol {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 20px;
+  align-items: start;
+}
+
+.nitroControls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nitroThemeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 14px;
+  background: var(--bg-floating);
+  color: var(--text-normal);
+  border: none;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: not-allowed;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+/* ── Nitro mini preview card ─────────────────────────────────────────────── */
+.nitroPreviewPanel {
+  flex-shrink: 0;
+}
+
+.nitroMiniCard {
+  background: var(--bg-floating);
+  border-radius: 8px;
+  overflow: hidden;
+  width: 180px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.nitroMiniBanner {
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(135deg, #7b2d8b 0%, #4752c4 100%);
+}
+
+.nitroMiniAvatarRow {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 10px;
+  margin-top: -22px;
+  gap: 6px;
+}
+
+.nitroMiniAvatarWrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.nitroMiniAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 4px solid var(--bg-floating);
+  background: linear-gradient(135deg, #7b2d8b, #2d6e3e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nitroMiniInitial {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.nitroMiniStatusDot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green-360);
+  border: 2px solid var(--bg-floating);
+}
+
+.nitroMiniAddStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 4px;
+  padding: 3px 7px;
+  background: var(--bg-tertiary);
+  border-radius: 10px;
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.nitroMiniInfo {
+  padding: 6px 10px 10px;
+}
+
+.nitroMiniName {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.nitroMiniUsername {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── Disabled states ──────────────────────────────────────────────────────── */
+.btnPrimary:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  color: #fff;
+}
+
+.btnSecondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ── Per-server field label — sentence-case, no uppercase transform ─────── */
+.perServerLabel {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--header-primary);
+}
+
+/* ── Custom server dropdown ──────────────────────────────────────────────── */
+.serverDropdownWrap {
+  position: relative;
+  width: 100%;
+}
+
+.serverDropdownTrigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  color: var(--text-normal);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s;
+}
+
+.serverDropdownTrigger:focus {
+  outline: none;
+  border-color: var(--brand-500);
+}
+
+.serverDropdownTriggerOpen {
+  border-color: var(--brand-500);
+}
+
+.serverDropdownPlaceholder {
+  flex: 1;
+  color: var(--input-placeholder);
+}
+
+.serverDropdownChevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--interactive-normal);
+  transition: transform 0.15s;
+}
+
+.serverDropdownChevronOpen {
+  transform: rotate(180deg);
+}
+
+.serverDropdownMenu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  overflow-y: auto;
+  max-height: 220px;
+}
+
+.serverDropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 14px;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.serverDropdownItem:hover {
+  background: var(--bg-modifier-hover);
+}
+
+.serverDropdownItemActive {
+  background: var(--brand-500) !important;
+  color: #fff !important;
+}
+
+.serverIconWrap {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--brand-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.serverIconImg {
+  object-fit: cover;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.serverIconInitial {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ── Display Name Styles options (Nitro locked) ──────────────────────────── */
+.displayNameStylesOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.displayNameStylesOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+.displayNameStylesRadio {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--interactive-normal);
+  flex-shrink: 0;
+}
+
+.displayNameStylesRadioSelected {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+}
+
+.displayNameStylesText {
+  font-size: 14px;
+  color: var(--header-primary);
+}

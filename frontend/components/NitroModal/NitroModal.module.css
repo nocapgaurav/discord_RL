@@ -1,0 +1,536 @@
+/* ── Overlay ──────────────────────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background-color: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* ── Modal shell ──────────────────────────────────────────────────────────── */
+.modal {
+  position: relative;
+  width: 520px;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  background-color: var(--bg-secondary);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 48px var(--modal-shadow);
+}
+.modalTall {
+  width: 540px;
+  max-height: calc(100vh - 48px);
+}
+
+/* ── Close (select-plan step) ─────────────────────────────────────────────── */
+.closeBtn,
+.closeOnHeader {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+  opacity: 0.7;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+.closeBtn:hover,
+.closeOnHeader:hover { opacity: 1; background: rgba(255, 255, 255, 0.08); }
+.closeOnHeader {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+}
+
+/* ── Select Plan step ─────────────────────────────────────────────────────── */
+.selectHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 12px;
+}
+.selectTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+.planList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px 16px;
+  overflow-y: auto;
+}
+
+/* Plan card (button) — Nitro purple / Basic teal */
+.planCard {
+  position: relative;
+  text-align: left;
+  border: 0;
+  border-radius: 12px;
+  padding: 24px 24px 20px;
+  cursor: pointer;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  transition: transform 0.08s ease;
+}
+.planCard:hover { transform: translateY(-1px); }
+.planCardNitro {
+  background:
+    radial-gradient(80% 60% at 80% 0%, rgba(168, 85, 247, 0.55), transparent 70%),
+    linear-gradient(180deg, #3b1c5a 0%, #1a1226 100%);
+}
+.planCardBasic {
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(34, 197, 94, 0.45), transparent 70%),
+    linear-gradient(180deg, #0f3b3a 0%, #0d1a30 100%);
+}
+.popularPill {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #1f1530;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.6);
+}
+.cardMascot {
+  position: absolute;
+  right: 8px;
+  top: 18px;
+  width: 140px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 20px rgba(167, 139, 250, 0.55));
+}
+.cardTier {
+  font-size: 28px;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.cardPriceRow { display: flex; align-items: baseline; gap: 4px; }
+.cardPrice { font-size: 38px; font-weight: 800; color: white; }
+.cardPriceUnit { font-size: 14px; color: rgba(255, 255, 255, 0.7); }
+.cardYearly { font-size: 14px; color: rgba(255, 255, 255, 0.65); }
+.cardDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 16px 0 8px;
+}
+.cardFeatures {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cardFeatures li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: white;
+}
+.cardFeatureIcon {
+  width: 22px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ── Plan header (steps 2–5) ──────────────────────────────────────────────── */
+.planHeader {
+  position: relative;
+  padding: 20px 24px 24px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.planHeaderNitro {
+  background:
+    radial-gradient(70% 90% at 90% 0%, rgba(168, 85, 247, 0.55), transparent 70%),
+    linear-gradient(180deg, #3b1c5a 0%, #1a1226 100%);
+}
+.planHeaderBasic {
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgba(34, 197, 94, 0.4), transparent 70%),
+    linear-gradient(180deg, #15384a 0%, #0f1a2a 100%);
+}
+.planHeaderClouds {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(40px 18px at 20% 30%, rgba(255, 255, 255, 0.08), transparent),
+    radial-gradient(60px 22px at 40% 60%, rgba(255, 255, 255, 0.07), transparent),
+    radial-gradient(50px 20px at 60% 25%, rgba(255, 255, 255, 0.06), transparent);
+  pointer-events: none;
+}
+.planHeaderMascot {
+  position: absolute;
+  right: 16px;
+  top: 0;
+  width: 140px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.35));
+}
+.planHeaderTitle {
+  position: relative;
+  margin: 80px 0 0;
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: white;
+}
+
+/* ── Body (shared for steps 2–5) ──────────────────────────────────────────── */
+.body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+.bodyHeading {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+
+/* ── Breadcrumb ───────────────────────────────────────────────────────────── */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.crumbActive { color: white; font-weight: 600; }
+.crumbInactive { color: rgba(255, 255, 255, 0.45); }
+.crumbSep { color: rgba(255, 255, 255, 0.45); }
+
+/* ── Radio rows (yearly / monthly) ────────────────────────────────────────── */
+.chooseLabel {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+}
+.radioRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  padding: 10px 4px;
+  cursor: pointer;
+  color: white;
+  font-size: 16px;
+  width: 100%;
+  text-align: left;
+}
+.radioBox {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.radioBoxOn {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+}
+.radioLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  flex: 1;
+}
+.radioRight {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+.savePill {
+  background: var(--green-360);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Total row + Info ─────────────────────────────────────────────────────── */
+.totalRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 16px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.totalLabel { font-size: 18px; font-weight: 700; color: white; }
+.totalAmount { font-size: 28px; font-weight: 800; color: white; }
+.totalUnit { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.7); }
+
+.infoRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+}
+.infoBadge {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--yellow-300);
+  color: #1a1226;
+  font-size: 12px;
+  font-weight: 800;
+  font-style: italic;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.infoLink { color: var(--text-link); text-decoration: none; }
+.infoLink:hover { text-decoration: underline; }
+
+/* ── Payment type tiles ───────────────────────────────────────────────────── */
+.sectionLabel { font-size: 15px; font-weight: 700; color: white; }
+.paymentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.paymentTile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 56px;
+  border-radius: 10px;
+  background: var(--brand-500);
+  border: 0;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.paymentTile:hover { background: var(--brand-560); }
+.paymentTileDisabled,
+.paymentTileDisabled:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.35);
+  cursor: not-allowed;
+}
+.paymentTileDisabled .paypalSwatch { opacity: 0.5; }
+.paymentIcon {
+  width: 32px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cardSwatch {
+  display: inline-block;
+  width: 28px;
+  height: 20px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f5c54a 0%, #d18d2d 100%);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.18);
+}
+.paypalSwatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: white;
+  color: #003087;
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 18px;
+}
+.paymentLabel { font-size: 16px; font-weight: 600; }
+
+/* ── PayPal step ──────────────────────────────────────────────────────────── */
+.paypalRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--input-background);
+  border-radius: 8px;
+}
+.paypalText { color: rgba(255, 255, 255, 0.6); font-size: 15px; }
+
+/* ── Card step ────────────────────────────────────────────────────────────── */
+.cardFieldHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.fieldLabel {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+}
+.brandStrip { display: inline-flex; gap: 4px; }
+.brandPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 2px;
+  background: white;
+  color: #16161a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.cardInputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--input-background);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.cardSwatchInline {
+  display: inline-block;
+  width: 28px;
+  height: 20px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #f5c54a 0%, #d18d2d 100%);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.18);
+}
+.cardInput,
+.textInput {
+  background: var(--input-background);
+  border: 0;
+  outline: 0;
+  color: white;
+  font-size: 16px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+.cardInput {
+  padding: 0;
+  background: transparent;
+  flex: 1;
+}
+.cardInput::placeholder,
+.textInput::placeholder { color: var(--input-placeholder); }
+.autofillPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0e1a17;
+  color: #b6f3c0;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.linkBadge {
+  background: #1f3c2a;
+  color: #58d68d;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.twoFieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.fieldCol { display: flex; flex-direction: column; }
+
+/* ── Footer (Back / Secure / Primary) ─────────────────────────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  gap: 12px;
+}
+.footerRight { display: inline-flex; align-items: center; gap: 16px; }
+.backBtn {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 4px;
+}
+.backBtn:hover { color: var(--text-link); }
+.secure {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+.primaryBtn {
+  height: 40px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--brand-500);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.primaryBtn:hover:not(:disabled) { background: var(--brand-560); }
+.primaryBtn:disabled { opacity: 0.5; cursor: not-allowed; }

@@ -1,0 +1,62 @@
+/* Floats at the bottom of the nearest positioned ancestor (settings content
+   region), so it never overlaps the sidebar. */
+.container {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 20px 20px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 700px;
+  min-height: 54px;
+  margin: 0 auto;
+  padding: 10px 10px 10px 16px;
+  background-color: var(--channel-textarea);
+  border: 1px solid rgba(151, 153, 159, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  pointer-events: auto;
+}
+
+.message {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.reset {
+  min-width: 60px;
+  min-height: 32px;
+  padding: 3px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--brand-link-soft);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+  cursor: pointer;
+}
+.reset:hover { text-decoration: underline; }

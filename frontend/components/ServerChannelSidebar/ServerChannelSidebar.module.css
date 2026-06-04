@@ -1,0 +1,406 @@
+/* ── Server channel sidebar — 240px bg-secondary column ─────────────────── */
+.sidebar {
+  position: relative;
+  width: 240px;
+  min-width: 240px;
+  height: 100%;
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  /* High Contrast Mode — white box around the channel sidebar column. */
+  outline: var(--hc-outline, none);
+  outline-offset: -1px;
+}
+
+/* ── Server header (name dropdown + invite) ─────────────────────────────── */
+.serverHeader {
+  position: relative;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 1px 0 var(--channel-header-shadow);
+  flex-shrink: 0;
+}
+.serverNameBtn {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(100% - 40px);
+  margin-right: auto;
+  height: 32px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+.serverNameBtn:hover {
+  background-color: var(--bg-modifier-hover);
+}
+.serverName {
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.headerChevron {
+  color: var(--header-primary);
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+.headerChevronOpen {
+  transform: rotate(180deg);
+}
+.headerAction {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+.headerAction:hover {
+  color: var(--interactive-hover);
+  background-color: var(--bg-modifier-hover);
+}
+/* Tooltip trigger wrapper for a possibly-disabled header action — keeps hover
+   events flowing so the tooltip shows even when the inner button is disabled. */
+.headerActionWrap {
+  display: inline-flex;
+}
+
+/* ── Channel list scroll area ───────────────────────────────────────────── */
+.channelList {
+  flex: 1;
+  overflow-y: auto;
+  /* Bottom space reserves room for the user-panel overlay (rendered at
+     `.body` level, pinned bottom:0). Without it the last channels sit behind
+     the panel and can never scroll into view. Matches DMSidebar's reserve. */
+  padding: 8px 8px 72px;
+  min-height: 0;
+}
+.channelList::-webkit-scrollbar { width: 4px; }
+.channelList::-webkit-scrollbar-thumb { background: var(--scrollbar-thin-thumb); border-radius: 2px; }
+
+/* Channel group wrapper (uncategorized zone + each category block). */
+.group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 4px;
+}
+
+/* ── Meta rows (Events / Server Boosts) ─────────────────────────────────── */
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--density-channel-item-height, 34px);
+  padding: 0 8px;
+  margin: 1px 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.metaRow:hover { background-color: var(--bg-modifier-hover); }
+.metaRow:hover .metaLabel { color: var(--interactive-hover); }
+.metaIcon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--interactive-normal);
+}
+.metaLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--interactive-normal);
+}
+
+/* ── Divider between meta rows and categories ───────────────────────────── */
+.divider {
+  height: 1px;
+  background-color: var(--bg-modifier-selected);
+  margin: 8px 10px 4px;
+  list-style: none;
+}
+
+/* Empty uncategorized zone becomes droppable while a channel is being dragged. */
+.dropZoneActive { min-height: 12px; }
+
+/* ── Category header (name + chevron, with create-channel +) ────────────── */
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  padding: var(--density-channel-category-pt, 16px) 4px 4px 8px;
+  list-style: none;
+  border-radius: 4px;
+}
+.categoryToggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.categoryChevron {
+  color: var(--header-secondary);
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+.chevronCollapsed { transform: rotate(-90deg); }
+.categoryName {
+  flex: 1;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--header-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.categoryToggle:hover .categoryName,
+.categoryToggle:hover .categoryChevron {
+  color: var(--interactive-hover);
+}
+.categoryAdd {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--header-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+}
+.categoryHeader:hover .categoryAdd { opacity: 1; }
+.categoryAdd:hover { color: var(--interactive-hover); }
+
+/* ── Drag-and-drop hints ────────────────────────────────────────────────── */
+/* Channel drag-reorder indicator — Discord uses a green line (top = drop-before,
+   bottom = drop-after / append-to-end-of-category). */
+.dropBefore { box-shadow: inset 0 2px 0 var(--green-360); }
+.dropAfter { box-shadow: inset 0 -2px 0 var(--green-360); }
+.dropInto { background-color: var(--bg-modifier-hover); box-shadow: inset 0 0 0 1px var(--green-360); }
+
+/* ── Channel row ────────────────────────────────────────────────────────── */
+/* Wrapper carries the row's hover/active background; the <a> and the action
+   buttons sit inside it as flex siblings (buttons can't nest in an anchor). */
+.channelRowWrap {
+  display: flex;
+  align-items: center;
+  height: var(--density-channel-item-height, 34px);
+  padding: 0 8px;
+  margin: 1px 0;
+  border-radius: 8px;
+}
+.channelRowWrap:hover { background-color: var(--bg-modifier-hover); }
+/* Unmuted channel name brightens to pure white on hover. */
+.channelRowWrap:hover .channelName { color: var(--white); }
+.channelRowWrap:hover .channelIcon { color: var(--interactive-hover); }
+.channelRowWrapActive { background-color: var(--bg-modifier-selected); }
+.channelRowWrapActive .channelName,
+.channelRowWrapActive .channelIcon { color: var(--interactive-active); }
+
+/* Unread channel — bright white name + a white pill on the left edge of the
+   row (Discord's unread indicator). */
+.channelRowWrapUnread .channelName { color: var(--interactive-active); font-weight: 600; }
+.channelRowWrapUnread .channelIcon { color: var(--interactive-active); }
+
+/* Muted channel — fully de-emphasized, overriding ALL unread emphasis (Discord
+   shows a muted channel as plain dim text even when it has unread activity or
+   mentions). The dimmer name does NOT brighten on hover. Declared AFTER the
+   unread rules so it wins on equal specificity. */
+.channelRowWrapMuted:not(.channelRowWrapActive) .channelName {
+  color: var(--channel-name-muted);
+  font-weight: 500; /* drop the unread bold */
+}
+.channelRowWrapMuted:not(.channelRowWrapActive):hover .channelName {
+  color: var(--channel-name-muted-hover);
+}
+.channelRowWrapMuted:not(.channelRowWrapActive) .channelIcon {
+  color: var(--channel-name-muted);
+}
+/* No white unread pill on a muted channel… */
+.channelRowWrapMuted.channelRowWrapUnread::before { display: none; }
+/* …and no red mention-count badge. */
+.channelRowWrapMuted .mentionBadge { display: none; }
+/* …and no blue "N New" label on a muted forum. */
+.channelRowWrapMuted .forumNewLabel { display: none; }
+.channelRowWrapUnread::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 8px;
+  border-radius: 0 4px 4px 0;
+  background: var(--interactive-active);
+}
+.channelRowWrap { position: relative; }
+
+/* Red mention pill — count of unread @-mentions, right-aligned. Hidden on row
+   hover so the Invite / Edit action buttons take its place (Discord behavior). */
+.channelRowWrap:hover .mentionBadge { display: none; }
+.mentionBadge {
+  flex-shrink: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--red-400);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Forum "N New" label — blurple text, right-aligned. Replaces the white-dot /
+   red-pill unread model for forum channels (Discord forum-sidebar behavior).
+   Hidden on row hover so the Invite / Edit action buttons take its place. */
+.channelRowWrap:hover .forumNewLabel { display: none; }
+.forumNewLabel {
+  flex-shrink: 0;
+  margin-left: 4px;
+  color: var(--brand-link-soft);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.channelRow {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.channelIconWrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.channelIcon {
+  color: var(--channels-default);
+  flex-shrink: 0;
+}
+.nsfwBadge {
+  position: absolute;
+  right: -2px;
+  bottom: -1px;
+  color: var(--yellow-300);
+}
+.lockBadge {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  color: var(--interactive-muted);
+}
+.channelRowWrap:hover .lockBadge { color: var(--interactive-normal); }
+.channelRowWrapActive .lockBadge { color: var(--interactive-active); }
+.channelName {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--channel-name);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Nested thread row (shown under its parent channel while open full-page) */
+.threadRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin: 1px 8px 1px 0;
+  padding: 0 8px 0 12px;
+  border-radius: 4px;
+  color: var(--interactive-normal);
+  text-decoration: none;
+}
+.threadRow:hover { background-color: var(--bg-modifier-hover); }
+.threadRowActive { background-color: var(--bg-modifier-selected); }
+.threadRowActive .threadRowName { color: var(--interactive-active); }
+/* L-connector from the parent channel down into the thread row. */
+.threadSpine {
+  width: 16px;
+  height: 18px;
+  flex-shrink: 0;
+  border-left: 2px solid var(--interactive-muted);
+  border-bottom: 2px solid var(--interactive-muted);
+  border-bottom-left-radius: 8px;
+  margin-top: -12px;
+}
+.threadLock {
+  flex-shrink: 0;
+  color: var(--interactive-muted);
+}
+.threadRow:hover .threadLock { color: var(--interactive-normal); }
+.threadRowActive .threadLock { color: var(--interactive-active); }
+.threadRowName {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--interactive-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Trailing action buttons — revealed on hover / when active. Collapsed to zero
+   width at rest so the mention badge occupies the trailing slot (where the
+   gear sits); on hover the actions expand into that slot and the badge hides. */
+.channelActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+.channelRowWrap:hover .channelActions,
+.channelRowWrapActive .channelActions { width: auto; overflow: visible; opacity: 1; }
+.channelAction {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.channelAction:hover { color: var(--interactive-hover); }

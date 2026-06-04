@@ -1,0 +1,115 @@
+/* The members grid. `--member-cols` is the single source of truth for the
+   8-track column layout; it's inherited by every MemberRow (`.row` reads
+   `var(--member-cols)`), so header + body stay perfectly aligned. */
+
+.table {
+  /* FIXED column widths (no fr) sized for Discord's ~1600px settings viewport:
+     at that width the visible area cuts through the SIGNALS column, with the
+     rest (SIGNALS tail + row actions) reachable by the page's horizontal
+     scroll. Header + body share this template via `--member-cols`. */
+  --member-cols: 40px 240px 120px 120px 145px 165px 120px 80px;
+  display: flex;
+  flex-direction: column;
+}
+
+.headerRow {
+  display: grid;
+  grid-template-columns: var(--member-cols);
+  align-items: center;
+  column-gap: 16px;
+  height: 40px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.headCheck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--checkbox-border);
+  border-radius: 4px;
+  background-color: var(--members-control-bg);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.checkbox:hover {
+  border-color: var(--interactive-hover);
+}
+.checkbox:checked {
+  background-color: var(--brand-500);
+  border-color: var(--brand-500);
+}
+.checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 3px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.checkbox:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 1px;
+}
+.checkbox:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.headCell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.headLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.filterBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.filterBtn:hover {
+  color: var(--interactive-hover);
+}
+
+/* Highlighted slider when that column has an active filter. */
+.filterBtnActive,
+.filterBtnActive:hover {
+  color: var(--brand-link-soft);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,37 @@
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.searchWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.clearBtn {
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-link, #00a8fc);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.clearBtn:hover {
+  text-decoration: underline;
+}
+
+.message {
+  padding: 24px 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}

@@ -1,0 +1,273 @@
+/* Discord forum post card — full-width row in the forum feed. */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 16px;
+  background-color: var(--bg-secondary, #2b2d31);
+  border: 1px solid rgba(151, 153, 159, 0.16);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  transition: background-color 80ms ease-out;
+}
+
+/* Pinned badge — blurple circle overlapping the card's top-left corner. */
+.pinBadge {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--brand-500, #5865f2);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover {
+  background-color: var(--bg-modifier-hover, rgba(78, 80, 88, 0.32));
+}
+
+/* ── Title (line 1) ─────────────────────────────────────────────────────── */
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--header-primary, #f2f3f5);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+/* Read-state coloring for the post title + first-post preview:
+   unread → white (bright); acknowledged → muted gray (--posts-read-text). */
+.cardUnread .title,
+.cardUnread .preview {
+  color: var(--white);
+}
+.cardRead .title,
+.cardRead .preview {
+  color: var(--posts-read-text);
+}
+
+/* "NEW" pill — blurple chip trailing the title while the post is unread.
+   Clears when the post is opened (read marker advances → SWR revalidates). */
+.newPill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 8px;
+  border-radius: 9px;
+  background: var(--brand-link-soft);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ── Preview (line 2): "Author: <op message>" clamped to one line ───────── */
+.preview {
+  margin: 0;
+  color: var(--text-normal, #dbdee1);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.author {
+  color: var(--header-secondary, #b5bac1);
+  font-weight: 600;
+}
+
+/* MessageContent wraps its body in a block <div> with block-level <span> lines
+   and pre-wrap whitespace. Flatten all of it to a single inline run so the
+   author label + preview render on one clamped line, like Discord's list view. */
+.previewBody {
+  display: inline;
+}
+
+.previewBody :global(div) {
+  display: inline;
+  white-space: nowrap;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.previewBody :global(span) {
+  display: inline;
+}
+
+/* ── Footer (line 3): reply count · time · trailing tags ────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  min-height: 22px;
+}
+
+.replies {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--interactive-normal, #b5bac1);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  flex-shrink: 0;
+}
+
+.dot {
+  color: var(--text-muted, #80848e);
+  font-weight: 700;
+}
+
+.time {
+  color: var(--text-muted, #80848e);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  flex-shrink: 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  margin-left: 4px;
+}
+
+/* ── Gallery view — tall card with a framed body box ────────────────────── */
+
+/* Read-state coloring for the gallery title, mirroring .cardUnread/.cardRead. */
+.galleryCardUnread .galleryTitle {
+  color: var(--white);
+}
+.galleryCardRead .galleryTitle {
+  color: var(--posts-read-text);
+}
+
+/* Title row — title + optional "New" pill, same layout as the list titleRow. */
+.galleryTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.galleryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 320px;
+  padding: 16px;
+  background-color: var(--bg-secondary, #2b2d31);
+  border: 1px solid rgba(151, 153, 159, 0.16);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  transition: background-color 80ms ease-out;
+}
+
+.galleryCard:hover {
+  background-color: var(--bg-modifier-hover, rgba(78, 80, 88, 0.32));
+}
+
+.galleryHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.galleryAuthor {
+  color: var(--header-primary, #f2f3f5);
+  font-weight: 700;
+}
+
+.galleryPosted {
+  color: var(--text-muted, #80848e);
+  font-weight: 500;
+}
+
+.galleryTitle {
+  margin: 0;
+  color: var(--header-primary, #f2f3f5);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+/* The framed body box fills the remaining height (like Discord's gallery). */
+.galleryBody {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  background-color: var(--bg-primary, #1e1f22);
+  border: 1px solid rgba(151, 153, 159, 0.12);
+  border-radius: 8px;
+  color: var(--text-normal, #dbdee1);
+  font-size: 14px;
+  line-height: 18px;
+  overflow: hidden;
+}
+
+/* Pin badge — blurple circle pinned to the body box's bottom-left. */
+.galleryPinBadge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--brand-500, #5865f2);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.galleryFooter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+}

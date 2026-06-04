@@ -1,0 +1,53 @@
+/* Discord forum tag pill — emoji + label inside a rounded surface. */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  font-family: var(--font-sans, "gg sans"), "Noto Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  border-radius: 6px;
+  border: 0;
+  color: var(--header-secondary, #b5bac1);
+  background-color: rgba(255, 255, 255, 0.06);
+  cursor: default;
+  max-width: 100%;
+}
+
+.applied {
+  /* identical to base — applied tags use the dimmer surface */
+}
+
+.picker {
+  cursor: pointer;
+  background-color: var(--bg-modifier-hover, rgba(78, 80, 88, 0.32));
+  color: var(--header-primary, #f2f3f5);
+}
+
+.picker:hover {
+  background-color: var(--bg-modifier-active, rgba(78, 80, 88, 0.48));
+}
+
+.picker.selected {
+  background-color: var(--brand-500, #5865f2);
+  color: var(--white, #ffffff);
+}
+
+.emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 16px;
+  flex-shrink: 0;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

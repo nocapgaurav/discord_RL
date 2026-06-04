@@ -1,0 +1,43 @@
+.body {
+  display: flex;
+  flex-direction: column;
+}
+.prompt {
+  margin: 0;
+  color: var(--header-secondary);
+  font-size: 16px;
+  line-height: 20px;
+}
+.strong {
+  font-weight: 600;
+  color: var(--header-secondary);
+}
+.label {
+  margin: 20px 0 8px;
+  color: var(--header-primary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.input {
+  height: 40px;
+  padding: 0 10px;
+  background-color: var(--input-wrap-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 3px;
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+}
+.input:focus-visible {
+  outline: none;
+  border-color: var(--brand-500);
+}
+.error {
+  margin: 8px 0 0;
+  color: var(--text-danger);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}

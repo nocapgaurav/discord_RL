@@ -1,0 +1,171 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  padding: 0 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--header-primary);
+}
+
+/* Green insertion line shown at the row's top/bottom edge while a dragged role
+ * hovers over it — Discord's drop indicator. */
+.dropLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--green-360, #23a55a);
+  pointer-events: none;
+  z-index: 2;
+}
+.dropLineBefore { top: -1px; }
+.dropLineAfter { bottom: -1px; }
+
+.row:hover {
+  background: var(--bg-modifier-hover);
+}
+
+/* Drag handle is the whole row; the pointer sensor's distance constraint keeps
+ * a plain click (open editor) distinct from a drag (reorder). @dnd-kit requires
+ * `touch-action: none` (else the browser treats the gesture as a scroll) and
+ * `user-select: none` (else a press-and-drag selects the role-name text instead
+ * of dragging) — mirrors the working server-rail drag (ServerRail/dnd). */
+.draggable {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.dragging {
+  cursor: grabbing;
+}
+
+.nameCol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Fixed-width name column: the member count then sits mid-row and the action
+     buttons (which flex-grow) push to the far right — matching Discord. */
+  flex: 0 0 273px;
+  min-width: 0;
+}
+
+.shield {
+  flex-shrink: 0;
+}
+
+.lock {
+  flex-shrink: 0;
+  margin-left: -2px;
+  color: var(--interactive-normal);
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--header-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.memberCol {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  flex: 0 0 112px;
+  margin-left: 16px;
+  color: var(--text-muted);
+}
+
+.memberBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.count {
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.memberIcon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* Tight wrapper around the count people-icon so the hint is anchored to (and
+   triggered by) the icon itself, not the whole count/row. */
+.iconWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* "View members" hint pill — fades in only while the count icon is hovered,
+   anchored to its right. Rendered in the row's non-hovered surface colour so it
+   reads as a chip against the (hovered) row behind it. */
+.viewMembersPill {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 8px;
+  padding: 4px 8px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--text-normal);
+  background: var(--settings-content-bg, #36373e);
+  border-radius: 6px;
+  box-shadow: var(--elevation-low, 0 2px 6px rgba(0, 0, 0, 0.3));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+  z-index: 3;
+}
+
+.iconWrap:hover .viewMembersPill {
+  opacity: 1;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  /* Grow to absorb the row's slack so the buttons pin to the far right. */
+  flex: 1 0 88px;
+  margin-left: 16px;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-modifier-faint);
+  color: var(--interactive-normal);
+  cursor: pointer;
+}
+
+.actionBtn:hover {
+  background: var(--bg-modifier-hover);
+  color: var(--interactive-hover);
+}

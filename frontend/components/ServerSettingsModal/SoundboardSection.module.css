@@ -1,0 +1,182 @@
+/* ════════════ Soundboard section — table + slot counter + upload row ═══════ */
+
+/* "Upload custom sound reactions…" copy directly below the section heading.
+   sectionHeading already supplies the 20px/600 heading above; this is the
+   8px-top / 16px-bottom body copy beneath it. */
+.intro {
+  margin: 8px 0 16px;
+  color: var(--header-primary);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* The upload-sound row hosts a single Button. The toon shows a 20px gap on a
+   single-button row — keep the flex container so a future "Browse Sounds"
+   button could land beside it without restructuring. */
+.uploadRow {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+/* Full-width 1px rule with 24px margin on each side, sitting between the
+   upload block and the slot counter. Matches the toon's `.s354`. */
+.soundboardDivider {
+  margin: 24px 0;
+  height: 1px;
+  background-color: var(--divider-subtle);
+}
+
+/* "N Slots of M available" counter — white, bold, 16px. */
+.slotCount {
+  margin: 0 0 24px;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+/* CSS-grid table: emoji (60px) | name (328px) | uploader (200px) | actions (24px).
+   Header strip + sound rows share the same column track, so columns stay aligned
+   even as row heights differ. */
+.table {
+  display: grid;
+  grid-template-columns: 60px 1fr 200px 24px;
+  column-gap: 8px;
+  align-items: stretch;
+}
+
+/* Column-header strip. 18px tall, separated from the first row by the row's
+   own top padding. */
+.headerCell {
+  align-self: center;
+  color: var(--header-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
+/* Sound row — every row contributes 4 grid cells via `display: contents`, so
+   the parent grid lays them out as a single contiguous row. The bottom border
+   draws the row separator visible in the toon. */
+.row {
+  display: contents;
+}
+
+/* Each cell in the row gets the shared row-separator border + min height so
+   that empty cells still occupy the full row. */
+.cell {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--divider-subtle);
+}
+
+/* Empty-state row shown when the server has no uploaded sounds. Spans all
+   four grid columns so the message sits centered beneath the column headers. */
+.emptyRow {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 16px 0;
+  color: var(--header-secondary);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* Emoji column — 22x22 image centered in the cell. */
+.emojiCell {
+  justify-content: flex-start;
+}
+.emoji {
+  width: 22px;
+  height: 22px;
+  display: inline-block;
+  font-size: 22px;
+  line-height: 22px;
+  text-align: center;
+}
+
+/* Name cell hosts the speaker (preview) button + the sound's display name. */
+.nameCell {
+  gap: 8px;
+}
+.playButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.playButton:hover {
+  color: var(--interactive-hover);
+}
+.soundName {
+  color: var(--header-primary);
+  font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Uploader cell — 24px avatar + username, 4px gap. */
+.uploaderCell {
+  gap: 4px;
+}
+.uploaderName {
+  color: var(--header-primary);
+  font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Action cell — stacks the edit + remove pill-buttons vertically. */
+.actionsCell {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* Round pill icon-buttons in the action column. `actionRemove` recolors the
+   glyph red while keeping the same shape. */
+.iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background-color: var(--bg-mod-strong);
+  color: var(--interactive-normal);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow:
+    rgba(2, 2, 3, 0.2) 0 1px 0 0,
+    rgba(5, 5, 6, 0.05) 0 1.5px 0 0,
+    rgba(2, 2, 3, 0.05) 0 2px 0 0,
+    rgba(2, 2, 3, 0.15) 0 0 0 1px;
+}
+.iconButton:hover {
+  color: var(--interactive-hover);
+}
+.actionRemove {
+  color: var(--text-danger);
+}
+.actionRemove:hover {
+  color: var(--text-danger);
+}

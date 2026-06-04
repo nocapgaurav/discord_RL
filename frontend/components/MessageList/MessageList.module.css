@@ -1,0 +1,204 @@
+/* Wrapper keeps MessageList as a single flex child for ServerView /
+   ThreadPanel hosts, AND provides a positioning context for the absolute-
+   positioned "Viewing Older Messages" pill that overlays the scroll
+   container at its bottom edge. */
+.wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  /* Headroom so the first message's hover toolbar (which sits -16px above the
+     row) isn't clipped by the scroll container's top edge. */
+  padding-top: 20px;
+  padding-bottom: 24px;
+  min-height: 0;
+}
+.scroll::-webkit-scrollbar { width: 16px; }
+.scroll::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Highlight band wrapping an expanded run of blocked messages (the divider in
+   "Hide" state plus the revealed messages). Matches Discord's faint grey band. */
+.blockedBand {
+  background-color: var(--bg-modifier-faint);
+}
+
+/* Anchor for the transient block/unblock confirmation pill — pinned just below
+   the full-width top bar (the centered server name), centered across the whole
+   window, above the feed and non-interactive. */
+.toastAnchor {
+  position: fixed;
+  top: calc(var(--top-bar-height) + 8px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.welcome { padding: 24px 16px 8px; margin-top: auto; }
+.welcomeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background-color: var(--bg-modifier-hover);
+  color: var(--header-primary);
+}
+.welcomeTitle { font-size: 32px; font-weight: 800; color: var(--header-primary); }
+.welcomeSub { margin-top: 4px; font-size: 16px; color: var(--text-muted); }
+.welcomeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.welcomeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-modifier-hover);
+  color: var(--text-normal);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.welcomeBtn:hover { background-color: var(--bg-modifier-active); }
+
+.status { padding: 12px 16px; color: var(--text-muted); font-size: 14px; }
+
+.daySeparator {
+  display: flex;
+  align-items: center;
+  margin: 16px 16px 8px;
+  border-top: 1px solid var(--divider);
+}
+.dayLabel {
+  margin: 0 auto;
+  transform: translateY(-50%);
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--bg-primary);
+}
+
+/* Combined day-separator + NEW divider — used when the first unread message is
+   also the day's first message. Red rule, red centered date label, NEW pill at
+   the right end (matches Discord). The date stays centered exactly like a plain
+   day separator: the NEW pill is absolutely positioned so it does NOT consume
+   flex space and shift the label. */
+.daySeparatorNew {
+  position: relative;
+  border-top-color: var(--red-400);
+}
+.daySeparatorNew .dayLabel {
+  color: var(--red-400);
+}
+.daySeparatorNew .newPill {
+  position: absolute;
+  right: 0;
+  top: 0;
+  margin-left: 0; /* override the inline-flow auto-margin from .newPill */
+}
+
+
+/* Brief highlight applied to a message row when jumped-to (pin / search /
+   notification deep-link). Mirrors MessageItem's reply-jump flash. */
+.flash { animation: flash 1.6s ease-out; }
+@keyframes flash {
+  0%, 30% { background-color: var(--brand-500-alpha-15); }
+  100% { background-color: transparent; }
+}
+
+/* ── Inline "NEW" divider ─────────────────────────────────────────────────
+   Red horizontal rule marking the boundary between the last-read and the
+   first-unread message, with a right-aligned "NEW" pill. Mirrors Discord's
+   new-messages divider. Sits inline in the message flow above the first
+   unread row. */
+.newDivider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* Top gap separates the marker from the previous message. The negative bottom
+     margin absorbs most of the unread MessageItem's `--message-group-gap` (16px
+     when it's a group leader) so the message sits close under the line instead
+     of being pushed ~16px down. */
+  margin: 12px 16px -21px;
+  border-top: 1px solid var(--red-400);
+}
+.newPill {
+  margin-left: auto;
+  transform: translateY(-50%);
+  padding: 1px 4px;
+  border-radius: 0 0 4px 4px;
+  background-color: var(--red-400);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+/* ── "You're Viewing Older Messages" floating pill ────────────────────────
+   Shown only when the user has scrolled away from the present (see
+   isFarFromBottom logic in MessageList.tsx). Sits 16px above the bottom of
+   the scroll viewport, centered horizontally. */
+.olderPrompt {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 16px;
+  background-color: var(--bg-floating);
+  border: 1px solid var(--app-frame-border);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px var(--elevation-low);
+  max-width: calc(100% - 32px);
+}
+.olderPromptText {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--header-primary);
+  white-space: nowrap;
+}
+.jumpToPresent {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--brand-500);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+.jumpToPresent:hover { background-color: var(--brand-560); }
+.jumpToPresent:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 2px;
+}

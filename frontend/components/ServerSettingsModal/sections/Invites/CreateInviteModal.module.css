@@ -1,0 +1,226 @@
+/* "Invite friends to {server}" modal — overlay/modal/header/friendList come
+   from GroupDMCreateModal.module.css (reused). These are the invite-specific
+   additions (channel tag, search box, per-friend row + Invite button, the
+   invite-link footer, and the Edit-invite-link panel). Mirrors capture 29. */
+
+/* The Server Settings shell sits at z-index 1200; this modal is opened from
+   inside it, so it must stack above. (base.overlay defaults to 1000.) */
+.overlayBoost {
+  z-index: 1300;
+}
+
+.channelTag {
+  color: var(--header-primary, #f2f3f5);
+  font-weight: 600;
+}
+
+.searchBox {
+  width: 100%;
+  height: 40px;
+  margin: 12px 0;
+  padding: 0 12px;
+  box-sizing: border-box;
+  background-color: var(--input-background, #1e1f22);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text-normal, #dbdee1);
+  font-family: var(--font-sans);
+  font-size: 15px;
+}
+
+.searchBox:focus-visible {
+  outline: none;
+  border-color: var(--brand-500, #5865f2);
+}
+
+.searchBox::placeholder {
+  color: var(--text-muted, #87898c);
+}
+
+.friendRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 8px;
+  border-radius: 8px;
+}
+
+.friendRow:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+.friendName {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--header-primary, #f2f3f5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.friendHandle {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-muted, #949ba4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inviteBtn {
+  flex-shrink: 0;
+  min-width: 72px;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--brand-500, #5865f2);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--header-primary, #f2f3f5);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.inviteBtn:hover:not(:disabled) {
+  background-color: var(--brand-500, #5865f2);
+}
+
+.inviteBtnDone {
+  border-color: var(--input-border, #4e5058);
+  color: var(--text-muted, #949ba4);
+  cursor: default;
+}
+
+/* ── Invite-link footer ─────────────────────────────────────────────────── */
+.linkSection {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--perm-row-border);
+}
+
+.linkLabel {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--header-secondary, #b5bac1);
+}
+
+.linkRow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background-color: var(--input-background, #1e1f22);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.linkInput {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  background: transparent;
+  border: 0;
+  color: var(--text-normal, #dbdee1);
+  font-family: var(--font-sans);
+  font-size: 15px;
+}
+
+.linkInput:focus-visible {
+  outline: none;
+}
+
+.copyBtn {
+  flex-shrink: 0;
+  min-width: 72px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background-color: var(--brand-500, #5865f2);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.copyBtn:hover:not(:disabled) {
+  background-color: var(--brand-560, #4752c4);
+}
+
+.copyBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.linkFootnote {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-muted, #949ba4);
+}
+
+.editLink {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text-link, #00a8fc);
+  font: inherit;
+  cursor: pointer;
+}
+
+.editLink:hover {
+  text-decoration: underline;
+}
+
+/* ── Edit invite link panel ─────────────────────────────────────────────── */
+.editPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 16px;
+  background-color: var(--settings-section-bg);
+  border-radius: 8px;
+}
+
+.editLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--header-secondary, #b5bac1);
+}
+
+.editLabel:not(:first-child) {
+  margin-top: 8px;
+}
+
+.generateBtn {
+  align-self: flex-start;
+  margin-top: 12px;
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--brand-500, #5865f2);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.generateBtn:hover:not(:disabled) {
+  background-color: var(--brand-560, #4752c4);
+}
+
+.generateBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

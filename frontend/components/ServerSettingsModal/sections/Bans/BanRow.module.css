@@ -1,0 +1,59 @@
+/* Single ban row — avatar + display name + handle. Clickable, opens the
+   detail dialog. Layout per design toon (component (19).toon, .s28). */
+
+.row {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  margin-bottom: 4px;
+  background-color: var(--bg-modifier-faint);
+  border-radius: 8px;
+  cursor: pointer;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  /* Subtle inner top-line per the toon (rgba(255,255,255,0.04) 0 1px 0 0) */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.row:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.identity {
+  flex: 1;
+  min-width: 0;
+  padding-left: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.displayName {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.handle {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
